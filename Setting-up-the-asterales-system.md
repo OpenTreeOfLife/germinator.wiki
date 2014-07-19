@@ -42,7 +42,7 @@ Convenient abbreviation:
     pushd taxomachine
     alias taxo='java -Xmx10g -XX:-UseConcMarkSweepGC -jar target/taxomachine-0.0.1-SNAPSHOT-jar-with-dependencies.jar
 
-Create the taxomachine database: [the treemachine README](https://github.com/OpenTreeOfLife/taxomachine/blob/master/README.md):
+Create the taxomachine database: (cf. [the treemachine README](https://github.com/OpenTreeOfLife/taxomachine/blob/master/README.md))
 
     taxo loadtaxsyn ott aster/taxonomy.tsv aster/synonyms.tsv taxomachine.db
     taxo makecontexts taxomachine.db
