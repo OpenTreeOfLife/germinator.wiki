@@ -4,7 +4,7 @@ You will need Java and Python on your local machine.
 
 ### Prepare a subset taxonomy
 
-There is an old taxonomy in the gcmdr repository, and another at http://files.opentreeoflife.org/ott/aster.tgz, or you can clone the reference-taxonomy repo and do
+There is an old Asterales-only taxonomy in the gcmdr repository, and another at http://files.opentreeoflife.org/ott/aster.tgz, or you can clone the reference-taxonomy repo and do
 
     git clone git@github.com:OpenTreeOfLife/reference-taxonomy.git
     export TARDIR=$PWD
