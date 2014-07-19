@@ -53,6 +53,8 @@ Create the taxomachine database: (cf. [the treemachine README](https://github.co
 
 Currently ot17.opentreeoflife.org is reserved for this purpose, but you can run it anywhere you like (any GNU/Linux setup, at least).
 
+All of this ought to work on a VM, but this hasn't been attempted yet.
+
 ### Deploy software
 
 You may want to make your own configuration file(s).  These instructions assume you are using ot17.
