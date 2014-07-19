@@ -1,10 +1,6 @@
 ### Before you start
 
-You will need on your local machine:
-
-1. local repository clones as needed: reference-taxonomy, gcmdr, treemachine, taxomachine, opentree
-1. smasher (if building taxonomy)
-1. neo4j (if building neo4j databases)
+You will need Java and Python on your local machine.
 
 ### Prepare a subset taxonomy
 
