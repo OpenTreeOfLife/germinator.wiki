@@ -5,9 +5,10 @@ There is an old one in the gcmdr repository, or you can check out the reference-
 ### Prepare a synthetic tree
 
 Do this in the gcmdr repo:
+
     python run-asterales-example.py 
 
-Suppose for the below that the tarball is 'treemachine.db.tgz'.
+Suppose for the commands below that the tarball is 'treemachine.db.tgz'.
 
 ### Prepare a taxomachine database
 
@@ -32,7 +33,12 @@ You may want to make your own configuration file(s).  These instructions assume 
 
 ### Deploy oti database
 
-    ./push.sh -c ../../deployed-systems/asterales/ot17.config install-db taxomachine.db.tgz
+    ./push.sh -c ../../deployed-systems/asterales/ot17.config install-db taxomachine.db.tgz oti
+
+### Index the studies
+
+    ./push.sh -c ../../deployed-systems/asterales/ot17.config index
 
 ### Test
 
+    See files in this repo (otb)
