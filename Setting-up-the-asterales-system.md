@@ -1,20 +1,33 @@
+### Before you start
+
+You will need on your local machine:
+
+1. local repository clones as needed
+1. neo4j (if building neo4j databases)
+1. smasher (if building taxonomy)
+
 ### Prepare a taxonomy
 
-There is an old one in the gcmdr repository, or you can check out the reference-taxonomy repo and do 'make test' (?).
+There is an old taxonomy in the gcmdr repository, or you can check out the reference-taxonomy repo and do 'make test' (?).
 
-### Prepare a synthetic tree
+### Prepare a synthetic tree database
 
 Do this in the gcmdr repo:
 
     python run-asterales-example.py 
 
-Suppose for the commands below that the tarball is 'treemachine.db.tgz'.
+    tar czf taxomachine.db.tgz treemachine.db
 
 ### Prepare a taxomachine database
 
 (TBD, probably described in the README for the taxomachine repo?)
 
-Suppose for the below that the tarball is 'taxomachine.db.tgz'.
+    alias taxo='java -Xmx10g -XX:-UseConcMarkSweepGC -jar target/taxomachine-0.0.1-SNAPSHOT-jar-with-dependencies.jar
+From (here)[https://github.com/OpenTreeOfLife/taxomachine/blob/master/README.md]:
+    taxo loadtaxsyn ott aster/taxonomy.tsv aster/synonyms.tsv taxomachine.db
+    taxo makecontexts taxomachine.db
+    taxo makegenusindexes taxomachine.db
+    tar czf taxomachine.db.tgz taxomachine.db
 
 ### Choose a machine for deployment
 
