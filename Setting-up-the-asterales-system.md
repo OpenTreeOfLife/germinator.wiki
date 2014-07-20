@@ -2,7 +2,7 @@
 
 You will need Java, Python, gnu make, and bash on your local machine.
 
-_WORK IN PROGRESS - this won't work yet because there's no specialize phylesystem repo set up for the purpose -_
+_WORK IN PROGRESS - this won't work yet because there's no specialized phylesystem repo set up for the purpose -_
 
 ### Prepare a subset taxonomy
 
