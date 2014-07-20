@@ -1,46 +1,49 @@
 ### Before you start
 
-You will need Java and Python on your local machine.
+You will need Java, Python, gnu make, and bash on your local machine.
+
+_WORK IN PROGRESS - this won't work yet because there's no specialize phylesystem repo set up for the purpose -_
 
 ### Prepare a subset taxonomy
 
-There is an old Asterales-only taxonomy in the gcmdr repository, and another at http://files.opentreeoflife.org/ott/aster.tgz, or you can clone the reference-taxonomy repo and do
+You can either use an Asterales-only taxonomy that someone else has made, or you can make your own from NCBI Taxonomy and the GBIF backbone.
+
+There is an old Asterales-only taxonomy in the gcmdr repository, and another at http://files.opentreeoflife.org/ott/aster.tgz.
+
+To make your own, you can clone the reference-taxonomy repo and do
 
     git clone git@github.com:OpenTreeOfLife/reference-taxonomy.git
     export TARDIR=$PWD
-    pushd reference-taxonomy
-    make aster-tarball
-    popd
+    (cd reference-taxonomy; make aster-tarball)
 
 ### Prepare a synthetic tree database
 
 Build treemachine:
 
     git clone git@github.com:OpenTreeOfLife/treemachine.git
+    (cd treemachine; ./mvn_cmdline.sh)
+
+Clone the gcmdr repo and put the Asterales taxonomy in it (if you aren't using the one that's already there):
+
+    tar xzf aster.tgz
     git clone git@github.com:OpenTreeOfLife/gcmdr.git
-    pushd treemachine
-    ./mvn_cmdline.sh
-
-Clone the gcmdr repo and put the asterales taxonomy (if you created one) in it:
-
     cd ../gcmdr
-    tar xzf ../aster.tgz
-    mv aster/*.tsv ???  [TBD]
+    cp -p ../aster/* example/aster/
 
-Build the treemachine database: [INCORRECT LOCATION OF .db DIRECTORY, FIX]
+Build the treemachine database:
 
     cp -p ../treemachine/target/*.jar ./
     python run-asterales-example.py 
-    tar czf taxomachine.db.tgz treemachine.db
+    tar czf ../taxomachine.db.tgz -C example/ asterales_taxonomy.db
     popd
 
 ### Prepare a taxomachine database
 
-Convenient abbreviation:
+First, set up repo and define a convenient abbreviation:
 
     git clone git@github.com:OpenTreeOfLife/taxomachine.git
-    pushd taxomachine
-    alias taxo='java -Xmx10g -XX:-UseConcMarkSweepGC -jar target/taxomachine-0.0.1-SNAPSHOT-jar-with-dependencies.jar
+    (cd taxomachine; ./mvn_cmdline.sh)
+    alias taxo='java -Xmx10g -XX:-UseConcMarkSweepGC -jar taxomachine/target/taxomachine-0.0.1-SNAPSHOT-jar-with-dependencies.jar
 
 Create the taxomachine database: (cf. [the treemachine README](https://github.com/OpenTreeOfLife/taxomachine/blob/master/README.md))
 
@@ -49,29 +52,32 @@ Create the taxomachine database: (cf. [the treemachine README](https://github.co
     taxo makegenusindexes taxomachine.db
     tar czf taxomachine.db.tgz taxomachine.db
 
-### Choose a machine for deployment
+I don't know how much memory is needed to build the Asterales database, but it's probably not 10G.  You could try it with much fewer; let me (JAR) know how that goes.  But note that if you're doing a full Open Tree synthesis, you'll want more than 10G.
+
+### Choose or provision a machine for deployment
 
 Currently ot17.opentreeoflife.org is reserved for this purpose, but you can run it anywhere you like (any GNU/Linux setup, at least).
 
-All of this ought to work on a VM, but this hasn't been attempted yet.
+The entire system ought to work on a VM, but that hasn't been attempted yet.
 
 ### Deploy software
 
-You may want to make your own configuration file(s).  These instructions assume you are using ot17.
+These instructions assume you are using ot17.opentreeoflife.org.  You will have to make your own deployment configuration file(s) if you are setting up somewhere else.
 
     git clone git@github.com:OpenTreeOfLife/opentree.git
+    git clone git@github.com:OpenTreeOfLife/deployed-systems.git
     cd opentree/deploy/
     alias deploy='./push.sh -c ../../deployed-systems/asterales/ot17.config'
     deploy
 
 ### Deploy treemachine and taxomachine neo4j databases
 
-    deploy push-db treemachine.db.tgz
-    deploy push-db taxomachine.db.tgz
+    deploy push-db ../../treemachine.db.tgz
+    deploy push-db ../../taxomachine.db.tgz
 
 ### Initialize oti database
 
-    deploy install-db taxomachine.db.tgz oti
+    deploy install-db downloads/taxomachine.db.tgz oti
 
 ### Index the studies (OTI)
 
@@ -82,3 +88,5 @@ You may want to make your own configuration file(s).  These instructions assume 
     See files in this repo (otb).
 
 ### (Optional) Set up github authorizations
+
+    See [deploy/sample.config](https://github.com/OpenTreeOfLife/taxomachine/blob/master/deploy/sample.config) in the opentree repo if you want to be able to use the curator application to save to github or to use the tree browser to add comments.
