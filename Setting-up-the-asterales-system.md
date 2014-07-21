@@ -58,11 +58,15 @@ I don't know how much memory is needed to build the Asterales database, but it's
 
 _DETAILS TO BE FILLED IN_
 
-List of studies that belong in the phylesystem: https://gist.github.com/jar398/7991001  - pg_ prefixes will have to be added.
+If an Asterales phylesystem repository doesn't exist yet, go to github and create one.  Call it something like phylesystem-aster.
 
-Duke's (quite obsolete) script for creating: https://gist.github.com/leto/7996119
+The list of studies that belong in this phylesystem is here: https://gist.github.com/jar398/7991001  - pg_ prefixes will have to be added.
+
+Duke's (quite obsolete) script for creating the repo: https://gist.github.com/leto/7996119
 
 _The script needs to be updated for the new name (phylesystem instead of treenexus) and directory layout._  Paths will be: study/pg_##/pg_IDHERE/pg_IDHERE.json where ## is the last two digits of the ID.
+
+Set up the studies in a local clone and do 'git push'.
 
 ### Choose or provision a machine for deployment
 
