@@ -54,6 +54,16 @@ Create the taxomachine database: (cf. [the treemachine README](https://github.co
 
 I don't know how much memory is needed to build the Asterales database, but it's probably not 10G.  You could try it with much fewer; let me (JAR) know how that goes.  But note that if you're doing a full Open Tree synthesis, you'll want more than 10G.
 
+### Prepare a subset phylesystem
+
+_DETAILS TO BE FILLED IN_
+
+List of studies that belong in the phylesystem: https://gist.github.com/jar398/7991001  - pg_ prefixes will have to be added.
+
+Duke's (quite obsolete) script for creating: https://gist.github.com/leto/7996119
+
+_The script needs to be updated for the new name (phylesystem instead of treenexus) and directory layout._  Paths will be: study/pg_##/pg_IDHERE/pg_IDHERE.json where ## is the last two digits of the ID.
+
 ### Choose or provision a machine for deployment
 
 Currently ot17.opentreeoflife.org is reserved for this purpose, but you can run it anywhere you like (any GNU/Linux setup, at least).
