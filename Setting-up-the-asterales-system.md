@@ -103,8 +103,8 @@ See also the [deployment system documentation](https://github.com/OpenTreeOfLife
 
 ### Test
 
-    See files in this repo (otb).
+See files in this repo (otb).
 
 ### (Optional) Set up github authorizations
 
-    See [deploy/sample.config](https://github.com/OpenTreeOfLife/taxomachine/blob/master/deploy/sample.config) in the opentree repo if you want to be able to use the curator application to save to github or to use the tree browser to add comments.
+See [deploy/sample.config](https://github.com/OpenTreeOfLife/taxomachine/blob/master/deploy/sample.config) in the opentree repo if you want to be able to use the curator application to save to github or to use the tree browser to add comments.
