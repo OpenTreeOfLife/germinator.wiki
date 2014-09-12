@@ -64,6 +64,10 @@ A script for creating the repo is [here](https://github.com/OpenTreeOfLife/otb/b
 
 Move the contents of the directory that this script creates into a local github working directory and do 'git push' to get it to github.  (Or come up with some other way of setting it up; depending on github seems unfortunate but doing anything else will be more work.)
 
+TO BE DONE: 
+* Strip off the wrapper (commentHTML, branch2sha)
+* Ensure that the correct version of nexson is being fetched (may require passing a parameter)
+
 ### Choose or provision a machine for deployment
 
 Currently ot17.opentreeoflife.org is reserved for this purpose, but you can run it anywhere you like (any GNU/Linux setup, at least).
