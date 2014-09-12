@@ -56,17 +56,13 @@ I don't know how much memory is needed to build the Asterales database, but it's
 
 ### Prepare a subset phylesystem
 
-If an Asterales phylesystem repository doesn't exist yet, go to github and create one.  Call it something like asterales-phylesystem.
+If an Asterales phylesystem repository doesn't exist yet (e.g. [here](https://github.com/OpenTreeOfLife/asterales-phylesystem)), go to github and create one.  Call it something like asterales-phylesystem.
 
 The list of studies that belong in this phylesystem is [here](https://github.com/OpenTreeOfLife/otb/blob/master/integration/asterales_studies.py).
 
 A script for creating the repo is [here](https://github.com/OpenTreeOfLife/otb/blob/master/integration/subset_phylesystem.py).
 
 Move the contents of the directory that this script creates into a local github working directory and do 'git push' to get it to github.  (Or come up with some other way of setting it up; depending on github seems unfortunate but doing anything else will be more work.)
-
-TO BE DONE: 
-* Strip off the wrapper (commentHTML, branch2sha)
-* Ensure that the correct version of nexson is being fetched (may require passing a parameter)
 
 ### Choose or provision a machine for deployment
 
