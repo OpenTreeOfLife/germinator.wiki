@@ -1,1 +1,1 @@
-Welcome to the otb wiki!
+Welcome to the germinator wiki!
