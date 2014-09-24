@@ -2,6 +2,11 @@
 
 You will need Java, Python, gnu make, and bash on your local machine.
 
+### Prepare ot-base
+
+    git clone git@github.com:OpenTreeOfLife/ot-base.git
+    (cd ot-base; ./mvn_install.sh)
+
 ### Prepare a subset taxonomy
 
 You can either use an Asterales-only taxonomy that someone else has made, or you can make your own from NCBI Taxonomy and the GBIF backbone.
@@ -31,7 +36,7 @@ Clone the gcmdr repo and put the Asterales taxonomy in it (if you aren't using t
 Build the treemachine database:
 
     cp -p ../treemachine/target/*.jar ./
-    python run-asterales-example.py 
+    python run_asterales_example.py 
     tar czf ../treemachine.db.tgz -C example/ asterales_taxonomy.db
     popd
 
