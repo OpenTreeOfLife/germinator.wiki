@@ -2,8 +2,6 @@
 
 You will need Java, Python, gnu make, and bash on your local machine.
 
-_WORK IN PROGRESS - this won't work yet because there's no specialized phylesystem repo set up for the purpose -_
-
 ### Prepare a subset taxonomy
 
 You can either use an Asterales-only taxonomy that someone else has made, or you can make your own from NCBI Taxonomy and the GBIF backbone.
@@ -27,7 +25,7 @@ Clone the gcmdr repo and put the Asterales taxonomy in it (if you aren't using t
 
     tar xzf aster.tgz
     git clone git@github.com:OpenTreeOfLife/gcmdr.git
-    cd ../gcmdr
+    cd gcmdr
     cp -p ../aster/* example/aster/
 
 Build the treemachine database:
@@ -58,9 +56,9 @@ I don't know how much memory is needed to build the Asterales database, but it's
 
 If an Asterales phylesystem repository doesn't exist yet (e.g. [here](https://github.com/OpenTreeOfLife/asterales-phylesystem)), go to github and create one.  Call it something like asterales-phylesystem.
 
-The list of studies that belong in this phylesystem is [here](https://github.com/OpenTreeOfLife/otb/blob/master/integration/asterales_studies.py).
+The list of studies that belong in this phylesystem is [here](https://github.com/OpenTreeOfLife/germinator/blob/master/integration/asterales_studies.py).
 
-A script for creating the repo is [here](https://github.com/OpenTreeOfLife/otb/blob/master/integration/subset_phylesystem.py).
+A script for creating the repo is [here](https://github.com/OpenTreeOfLife/germinator/blob/master/integration/subset_phylesystem.py).
 
 Move the contents of the directory that this script creates into a local github working directory and do 'git push' to get it to github.  (Or come up with some other way of setting it up; depending on github seems unfortunate but doing anything else will be more work.)
 
@@ -99,7 +97,7 @@ See also the [deployment system documentation](https://github.com/OpenTreeOfLife
 
 ### Test
 
-See files in this repo (otb).
+See files in this repo (germinator).
 
 ### (Optional) Set up github authorizations
 
