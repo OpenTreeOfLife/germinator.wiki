@@ -2,8 +2,10 @@
 
 You will need Java, Python, gnu make, and bash on your local machine.
 
-### Prepare ot-base
+### Prepare ot-base and jade
 
+    git clone git@github.com:FePhyFoFum/jade.git 
+    (cd jade; ./mvn_install.sh)
     git clone git@github.com:OpenTreeOfLife/ot-base.git
     (cd ot-base; ./mvn_install.sh)
 
