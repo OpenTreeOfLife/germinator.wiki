@@ -79,12 +79,7 @@ You don't need to worry about client ids, secrets, certificates, and so on unles
 
 ### Deploy software (webapps, neo4j, plugins, etc.) and phylesystem clone
 
-These instructions assume you are using ot17.opentreeoflife.org.  You will have to make your own deployment configuration file(s) if you are setting up somewhere else.
-
-See also the [deployment system documentation](https://github.com/OpenTreeOfLife/opentree/blob/master/deploy/README.md).
-
     git clone git@github.com:OpenTreeOfLife/opentree.git
-    git clone git@github.com:OpenTreeOfLife/deployed-systems.git
     cd opentree/deploy/
     alias deploy='./push.sh -c ../../my.config'
     deploy
