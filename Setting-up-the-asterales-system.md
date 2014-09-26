@@ -1,6 +1,16 @@
+### Source and target
+
+There are two computers (or vhosts or VMs) involved in using the deployment system to set up an Open Tree instance.  The source would typically be your favorite local or personal computer.  The target is the computer that is going to run Open Tree.
+
+All of the commands given below run on the source computer.
+
+It is possible for the source and target computers to be the same, but this has not been tested.
+
 ### Before you start
 
 You will need Java, Python, gnu make, and bash on your local machine.
+
+Create or choose a directory in which to work, and cd to that directory.  This directory will contain git repository clones as well as intermediate files such as database dumps.
 
 ### Prepare ot-base and jade
 
