@@ -94,7 +94,7 @@ Copy [the configuration file for asterales.opentreeoflife.org](https://github.co
 * Edit host names and so on as needed (you will probably setting up somewhere other than ot17).  
 * Set the phylesystem repo as specified as above (asterales-phylesystem or whatever you chose).
 * Set OPENTREE_ADMIN to be the admin user on the target (this would be 'admin' on Debian on AWS or 'ubuntu' on Ubuntu on AWS).
-* Set OPENTREE_IDENTITY to be the pathname on the source (local) computer for the ssh private key for the admin user.
+* Set OPENTREE_IDENTITY to be the pathname on the source (local) computer for the ssh private key for the admin user on the target computer.
 
 See the [deployment system documentation](https://github.com/OpenTreeOfLife/opentree/blob/master/deploy/README.md) and [configuration file documentation](https://github.com/OpenTreeOfLife/opentree/blob/master/deploy/sample.config) for detailed configuration instructions.  
 
