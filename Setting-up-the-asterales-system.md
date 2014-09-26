@@ -48,7 +48,7 @@ First, set up repo and define a convenient abbreviation:
 
     git clone git@github.com:OpenTreeOfLife/taxomachine.git
     (cd taxomachine; ./mvn_cmdline.sh)
-    alias taxo='java -Xmx10g -XX:-UseConcMarkSweepGC -jar taxomachine/target/taxomachine-0.0.1-SNAPSHOT-jar-with-dependencies.jar
+    alias taxo='java -Xmx10g -XX:-UseConcMarkSweepGC -jar taxomachine/target/taxomachine-0.0.1-SNAPSHOT-jar-with-dependencies.jar'
 
 Create the taxomachine database: (cf. [the treemachine README](https://github.com/OpenTreeOfLife/taxomachine/blob/master/README.md))
 
@@ -60,6 +60,8 @@ Create the taxomachine database: (cf. [the treemachine README](https://github.co
 I don't know how much memory is needed to build the Asterales database, but it's probably not 10G.  You could try it with much fewer; let me (JAR) know how that goes.  But note that if you're doing a full Open Tree synthesis, you'll want more than 10G.
 
 ### Prepare a subset phylesystem
+
+You can skip this step, because there's a [suitable phylesystem](https://github.com/OpenTreeOfLife/asterales-phylesystem) on github already.
 
 If an Asterales phylesystem repository doesn't exist yet (e.g. [here](https://github.com/OpenTreeOfLife/asterales-phylesystem)), go to github and create one.  Call it something like asterales-phylesystem.
 
@@ -75,7 +77,7 @@ Currently ot17.opentreeoflife.org is reserved for this purpose, but you can run 
 
 The entire system ought to work on a VM, but that hasn't been attempted yet.
 
-Edit the config file so that the phylesystem repo is specified as above (phylesystem-aster or whatever you chose above).
+Edit the config file so that the phylesystem repo is specified as above (asterales-phylesystem or whatever you chose above).
 
 ### Deploy software (webapps, neo4j, plugins, etc.) and phylesystem clone
 
@@ -91,8 +93,8 @@ See also the [deployment system documentation](https://github.com/OpenTreeOfLife
 
 ### Deploy treemachine and taxomachine neo4j databases
 
-    deploy push-db ../../treemachine.db.tgz
-    deploy push-db ../../taxomachine.db.tgz
+    deploy push-db ../../treemachine.db.tgz treemachine
+    deploy push-db ../../taxomachine.db.tgz taxomachine
 
 ### Initialize oti database
 
