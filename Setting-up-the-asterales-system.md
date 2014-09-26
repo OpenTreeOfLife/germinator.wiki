@@ -89,6 +89,8 @@ It is assumed that opentree is not sharing the target machine with anything else
 
 Copy [the configuration file for asterales.opentreeoflife.org](https://github.com/OpenTreeOfLife/deployed-systems/blob/master/asterales/ot17.config) to a local file, say my.config.  Do not use it directly, but rather as a template.  
 
+    curl -o my.config https://raw.githubusercontent.com/OpenTreeOfLife/deployed-systems/master/asterales/ot17.config
+
 * Edit host names and so on as needed (you will probably setting up somewhere other than ot17).  
 * Set the phylesystem repo as specified as above (asterales-phylesystem or whatever you chose).
 * Set OPENTREE_ADMIN to be the admin user on the target (this would be 'admin' on Debian on AWS or 'ubuntu' on Ubuntu on AWS).
