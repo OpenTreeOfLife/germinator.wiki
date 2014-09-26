@@ -105,6 +105,17 @@ You don't need to worry about client ids, secrets, certificates, and so on unles
     git clone git@github.com:OpenTreeOfLife/opentree.git
     cd opentree/deploy/
     alias deploy='./push.sh -c ../../my.config'
+
+Now test to see if you configuration file works (this may install software on the target):
+
+    deploy echo x
+
+If that failed because a password was demanded for sudo, log in to the admin account on the target and do the following:
+
+    bash as-admin.sh
+
+Now install all of the open tree software:
+
     deploy
 
 ### Deploy treemachine and taxomachine neo4j databases
