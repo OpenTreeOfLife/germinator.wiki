@@ -77,13 +77,24 @@ A script for creating the repo is [here](https://github.com/OpenTreeOfLife/germi
 
 Move the contents of the directory that this script creates into a local github working directory and do 'git push' to get it to github.  (Or come up with some other way of setting it up; depending on github seems unfortunate but doing anything else will be more work.)
 
-### Choose or provision a machine for deployment
+### Choose or provision the target machine
 
-Currently ot17.opentreeoflife.org is reserved for this purpose, but you can run it anywhere you like (any GNU/Linux setup, at least).
+If you're an open tree developer, currently ot17.opentreeoflife.org is reserved for this purpose. But you can any GNU/Linux installation for this purpose.
 
-The entire system ought to work on a VM, but that hasn't been attempted yet.
+(The entire system ought to work on a VM, but that hasn't been attempted yet.)
 
-Copy [the configuration file for asterales.opentreeoflife.org](https://github.com/OpenTreeOfLife/deployed-systems/blob/master/asterales/ot17.config) to a local file, say my.config.  Do not use it directly, but rather as a template.  Edit host names and so on as needed (you will probably setting up somewhere other than ot17).  Set the phylesystem repo as specified as above (asterales-phylesystem or whatever you chose above).  See the [deployment system documentation](https://github.com/OpenTreeOfLife/opentree/blob/master/deploy/README.md) and [configuration file documentation](https://github.com/OpenTreeOfLife/opentree/blob/master/deploy/sample.config) for further configuration instructions.  
+The deployment scripts assumes that there is an administrative user with sudo privileges, and when run they will create an 'opentree' user to run all services.
+
+It is assumed that opentree is not sharing the target machine with anything else.  In particular it takes over the apache daemon.
+
+Copy [the configuration file for asterales.opentreeoflife.org](https://github.com/OpenTreeOfLife/deployed-systems/blob/master/asterales/ot17.config) to a local file, say my.config.  Do not use it directly, but rather as a template.  
+
+* Edit host names and so on as needed (you will probably setting up somewhere other than ot17).  
+* Set the phylesystem repo as specified as above (asterales-phylesystem or whatever you chose).
+* Set OPENTREE_ADMIN to be the admin user on the target (this would be 'admin' on Debian on AWS or 'ubuntu' on Ubuntu on AWS).
+* Set OPENTREE_IDENTITY to be the pathname on the source (local) computer for the ssh private key for the admin user.
+
+See the [deployment system documentation](https://github.com/OpenTreeOfLife/opentree/blob/master/deploy/README.md) and [configuration file documentation](https://github.com/OpenTreeOfLife/opentree/blob/master/deploy/sample.config) for detailed configuration instructions.  
 
 You don't need to worry about client ids, secrets, certificates, and so on unless you want to enable study creation and editing in the curation app.
 
