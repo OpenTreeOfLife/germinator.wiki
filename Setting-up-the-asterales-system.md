@@ -86,7 +86,7 @@ See also the [deployment system documentation](https://github.com/OpenTreeOfLife
     git clone git@github.com:OpenTreeOfLife/opentree.git
     git clone git@github.com:OpenTreeOfLife/deployed-systems.git
     cd opentree/deploy/
-    alias deploy='./push.sh -c ../../deployed-systems/asterales/ot17.config'
+    alias deploy='./push.sh -c ../../my.config'
     deploy
 
 ### Deploy treemachine and taxomachine neo4j databases
