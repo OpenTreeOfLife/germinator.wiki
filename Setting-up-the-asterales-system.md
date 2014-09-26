@@ -50,7 +50,7 @@ First, set up repo and define a convenient abbreviation:
     (cd taxomachine; ./mvn_cmdline.sh)
     alias taxo='java -Xmx10g -XX:-UseConcMarkSweepGC -jar taxomachine/target/taxomachine-0.0.1-SNAPSHOT-jar-with-dependencies.jar'
 
-Create the taxomachine database: (cf. [the treemachine README](https://github.com/OpenTreeOfLife/taxomachine/blob/master/README.md))
+Create the taxomachine database: (cf. [the taxomachine README](https://github.com/OpenTreeOfLife/taxomachine/blob/master/README.md))
 
     taxo loadtaxsyn ott aster/taxonomy.tsv aster/synonyms.tsv taxomachine.db
     taxo makecontexts taxomachine.db
