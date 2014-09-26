@@ -39,7 +39,7 @@ Build the treemachine database:
 
     cp -p ../treemachine/target/*.jar ./
     python run_asterales_example.py 
-    tar czf ../treemachine.db.tgz -C example/ asterales_synth.db
+    tar -C example/asterales_synth.db -czf ../treemachine.db.tgz .
     popd
 
 ### Prepare a taxomachine database
