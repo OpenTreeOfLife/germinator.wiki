@@ -114,7 +114,7 @@ If that failed because a password was demanded for sudo, log in to the admin acc
 
     bash as-admin.sh
 
-Now install all of the open tree software:
+Now (back on the source machine) install all of the open tree software:
 
     deploy
 
