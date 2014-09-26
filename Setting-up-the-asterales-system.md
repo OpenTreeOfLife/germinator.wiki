@@ -11,11 +11,7 @@ You will need Java, Python, gnu make, and bash on your local machine.
 
 ### Prepare a subset taxonomy
 
-You can either use an Asterales-only taxonomy that someone else has made, or you can make your own from NCBI Taxonomy and the GBIF backbone.
-
-There is an old Asterales-only taxonomy in the gcmdr repository, and another at http://files.opentreeoflife.org/ott/aster.tgz.
-
-To make your own, you can clone the reference-taxonomy repo and do
+You can get an Asterales-only taxonomy from http://files.opentreeoflife.org/ott/aster.tgz.  I don't recommend building your own taxonomy, since it involves downloading the NCBI and GBIF taxonomies, but if you insist:
 
     git clone git@github.com:OpenTreeOfLife/reference-taxonomy.git
     export TARDIR=$PWD
@@ -32,7 +28,7 @@ Clone the gcmdr repo and put the Asterales taxonomy in it (if you aren't using t
 
     tar xzf aster.tgz
     git clone git@github.com:OpenTreeOfLife/gcmdr.git
-    cd gcmdr
+    pushd gcmdr
     cp -p ../aster/* example/aster/
 
 Build the treemachine database:
