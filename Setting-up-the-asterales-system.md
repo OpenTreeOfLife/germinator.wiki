@@ -77,7 +77,7 @@ Currently ot17.opentreeoflife.org is reserved for this purpose, but you can run 
 
 The entire system ought to work on a VM, but that hasn't been attempted yet.
 
-Edit the config file so that the phylesystem repo is specified as above (asterales-phylesystem or whatever you chose above).
+Edit the config file so that the phylesystem repo is specified as above (asterales-phylesystem or whatever you chose above).  See the [deployment system documentation](https://github.com/OpenTreeOfLife/opentree/blob/master/deploy/README.md) for configuration instructions.  You might want to start with [the configuration file for asterales.opentreeoflife.org](https://github.com/OpenTreeOfLife/deployed-systems/blob/master/asterales/ot17.config) and edit host names and so on as needed.
 
 ### Deploy software (webapps, neo4j, plugins, etc.) and phylesystem clone
 
