@@ -57,7 +57,7 @@ Create the taxomachine database: (cf. [the taxomachine README](https://github.co
     taxo makegenusindexes taxomachine.db
     tar -C taxomachine.db -czf taxomachine.db.tgz .
 
-I don't know how much memory is needed to build the Asterales database, but it's probably not 10G.  You could try it with much fewer; let me (JAR) know how that goes.  But note that if you're doing a full Open Tree synthesis, you'll want more than 10G.
+I don't know how much memory is needed to build the Asterales database, but it's probably not 5G.  You could try it with  less; let me (JAR) know how that goes.  But note that if you're doing a full Open Tree synthesis, you'll want a lot more than 10G.
 
 ### Prepare a subset phylesystem
 
