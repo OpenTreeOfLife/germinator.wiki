@@ -9,14 +9,14 @@ The germinator project now includes scripts that generate json-format statistics
 * nominated_study_count
 * nominated_study_OTU_count
 * nominated_study_unique_OTU_count
-* run_time
+* run_time - ISO elapsed time for processing, including queries
 
 
 ### Fields for synthesis reports
 
-* unique_OTU_count
-* total_OTU_count
-* study_count
-* reported_study_count
-* run_time
+* study_count - integer length of list of studies returned
+* reported_study_count - integer number of studies that returned otus when queried
+* total_OTU_count - integer length of list of all OTUs retrieved by study queries
+* unique_OTU_count - integer length of list without duplicates
+* run_time - ISO elapsed time for processing, including queries
 
