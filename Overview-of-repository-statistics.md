@@ -13,7 +13,7 @@ Both scripts pull data via api calls, accumulate counts of studies and otus with
 ## Report 'push' scripts
 These scripts use rrsync to push the output of the generation scripts to the
 appropriate location in a web2py application running on a server machine.  Use of rrsync requires a web2py
-installation and appropriate ssh public-key configuration.
+installation and appropriate ssh public-key configuration.  The current configuration pushes to a folder called 'statistics', within a web2py installation (e.g., HOST:/home/USER/web2py/applications/opentree/static/).  The push script specifies the statistics folder, and the location on the web2py server is specified in the server's .ssh/authorized_keys file
 
 ##Report Formats
 
