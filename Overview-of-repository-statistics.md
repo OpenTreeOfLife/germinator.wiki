@@ -12,7 +12,8 @@ Both scripts pull data via api calls, accumulate counts of studies and otus with
 
 ## Report 'push' scripts
 These scripts use rrsync to push the output of the generation scripts to the
-appropriate location in a web2py application running on a server machine.
+appropriate location in a web2py application running on a server machine.  Use of rrsync requires a web2py
+installation and appropriate ssh public-key configuration.
 
 ##Report Formats
 
