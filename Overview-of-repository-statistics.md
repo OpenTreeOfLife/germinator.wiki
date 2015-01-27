@@ -50,5 +50,5 @@ As of 2015-01-26 we have taxonomy versions 2.0 through 2.8.
 * taxon_count - total number of taxa including 'hidden' taxa
 * visible_taxon_count - number of taxa exclusive of 'hidden' taxa
 * release page - URL (does this belong with statistics?)
-* download link - URL for compressed tarball - credits are on release page (does this belong with statistics?)
+* download link - URL for compressed tarball, see http://files.opentreeoflife.org/ott/ - credits are on release page (does this belong with statistics?)
 * [other fields TBD]
