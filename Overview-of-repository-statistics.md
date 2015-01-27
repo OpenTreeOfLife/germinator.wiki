@@ -6,8 +6,8 @@ The germinator project now includes scripts that generate json-format statistics
 ## Report generation scripts
 Both scripts pull data via api calls, accumulate counts of studies and otus within the studies and generates a json record.  The record is added to a json structure of records from previous runs, keyed by the time (at end of the analysis).  Time is recorded as ISO 8601 with hour resolution (i.e., formatted '%Y-%m-%dT%HZ').
 
-### phylesystem_stats.py  
-### synthesis_stats.py
+### [phylesystem_stats.py](https://github.com/OpenTreeOfLife/germinator/blob/master/statistics/synthesis_stats.py) 
+### [synthesis_stats.py](https://github.com/OpenTreeOfLife/germinator/blob/master/statistics/synthesis_stats.py)
 
 
 ## Report 'push' scripts
@@ -27,14 +27,26 @@ installation and appropriate ssh public-key configuration.  The current configur
 * nominated\_study\_count - count of 'nominated' studies (= not marked ot:notIntendedForSynthesis)
 * nominated\_study\_OTU\_count - count of OTUs in nominated studies
 * nominated\_study\_unique\_OTU_count - count of OTUs in nominated studies w/o duplicates
-* run_time - elapsed time for processing, including queries
+* run_time - elapsed time for processing, including queries, in seconds [?]
 
 
 ### Fields for synthesis reports
 
-* reported\_study\_count - integer length of list of studies in synthesis returned 
-* study_count - integer number of studies that returned otus when queried (subset of previous)
-* total\_OTU\_count - integer length of list of all OTUs retrieved by study queries
-* unique\_OTU\_count - integer length of list without duplicates
-* run_time - elapsed time for processing, including queries
+As of 2015-01-26 there have only been two synthetic trees, one from April 2014 and one from September 2014.
 
+* date (TO BE DONE) - date of synthesis
+* reported\_study\_count - integer length of list of studies in synthesis returned 
+* study_count - integer number of studies that returned OTUs when queried (subset of previous)
+* total\_OTU\_count - sum of number of OTUs across all studies
+* unique\_OTU\_count - integer length of OTU list without duplicates
+* run_time - elapsed time for processing, including queries, in seconds [?]
+
+
+### Fields for taxonomy reports (WORK IN PROGRESS)
+
+As of 2015-01-26 we have taxonomy versions 2.0 through 2.8.
+
+* date (TO BE DONE) - date of taxonomy release
+* version - a string e.g. "2.8"
+* taxon_count - total number of taxa including 'hidden' taxa
+* [other fields TBD]
