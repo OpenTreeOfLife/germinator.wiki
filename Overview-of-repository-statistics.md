@@ -1,22 +1,39 @@
+# Overview
+
+
 The germinator project now includes scripts that generate json-format statistics for phylesystem instances and for synthetic trees.
+
+## Report generation scripts
+Both scripts pull data via api calls, accumulate counts of studies and otus within the studies and generates a json record.  The record is added to a json structure of records from previous runs, keyed by the time (at end of the analysis).  Time is recorded as ISO 8601 with hour resolution (i.e., formatted '%Y-%m-%dT%HZ').
+
+### phylesystem_stats.py  
+### synthesis_stats.py
+
+
+## Report 'push' scripts
+These scripts use rrsync to push the output of the generation scripts to the
+appropriate location in a web2py application running on a server machine.
+
+##Report Formats
+
 
 ### Fields for phylesystem reports
 
-* study_count 
-* unique_OTU_count
-* OTU_count
-* reported_study_count - integer length of list of studies returned
-* nominated_study_count
-* nominated_study_OTU_count
-* nominated_study_unique_OTU_count
+* reported\_study\_count - integer length of list of studies returned
+* study_count - integer number of studies that returned otus when queried 
+* OTU\_count - integer count of OTUs in studies
+* unique\_OTU\_count - count of OTUs without duplicates
+* nominated\_study\_count - count of 'nominated' studies (= not marked ot:notIntendedForSynthesis)
+* nominated\_study\_OTU\_count - count of OTUs in nominated studies
+* nominated\_study\_unique\_OTU_count - count of OTUs in nominated studies w/o duplicates
 * run_time - elapsed time for processing, including queries
 
 
 ### Fields for synthesis reports
 
-* reported_study_count - integer length of list of studies returned
-* study_count - integer number of studies that returned otus when queried
-* total_OTU_count - integer length of list of all OTUs retrieved by study queries
-* unique_OTU_count - integer length of list without duplicates
+* reported\_study\_count - integer length of list of studies in synthesis returned 
+* study_count - integer number of studies that returned otus when queried (subset of previous)
+* total\_OTU\_count - integer length of list of all OTUs retrieved by study queries
+* unique\_OTU\_count - integer length of list without duplicates
 * run_time - elapsed time for processing, including queries
 
