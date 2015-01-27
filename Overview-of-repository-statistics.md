@@ -48,4 +48,5 @@ As of 2015-01-26 we have taxonomy versions 2.0 through 2.8.
 * date (TO BE DONE) - date of taxonomy release
 * version - a string e.g. "2.8"
 * taxon_count - total number of taxa including 'hidden' taxa
+* visible_taxon_count - number of taxa exclusive of 'hidden' taxa
 * [other fields TBD]
