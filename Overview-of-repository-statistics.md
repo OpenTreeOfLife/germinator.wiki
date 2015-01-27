@@ -26,7 +26,7 @@ installation and appropriate ssh public-key configuration.  The current configur
 * nominated\_study\_count - count of 'nominated' studies (= not marked ot:notIntendedForSynthesis)
 * nominated\_study\_OTU\_count - count of OTUs in nominated studies
 * nominated\_study\_unique\_OTU_count - count of OTUs in nominated studies w/o duplicates
-* run_time - elapsed time for processing, including queries, in seconds [?]
+* run_time - elapsed time for processing, including queries, in seconds
 
 
 ### Fields for synthesis reports
@@ -38,7 +38,7 @@ As of 2015-01-26 there have only been two synthetic trees, one from April 2014 a
 * study_count - integer number of studies that returned OTUs when queried (subset of previous)
 * total\_OTU\_count - sum of number of OTUs across all studies
 * unique\_OTU\_count - integer length of OTU list without duplicates
-* run_time - elapsed time for processing, including queries, in seconds [?]
+* run_time - elapsed time for processing, including queries, in seconds
 
 
 ### Fields for taxonomy reports (WORK IN PROGRESS)
