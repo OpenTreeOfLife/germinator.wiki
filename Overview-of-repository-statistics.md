@@ -7,6 +7,7 @@ The germinator project now includes scripts that generate json-format statistics
 Both scripts pull data via API calls, accumulate counts of studies and OTUs within the studies, and generate a json record.  The record is added to a json structure of records from previous runs, keyed by the time (at end of the analysis).  Time is recorded as ISO 8601 with hour resolution (i.e., formatted '%Y-%m-%dT%HZ').
 
 ### [phylesystem_stats.py](https://github.com/OpenTreeOfLife/germinator/blob/master/statistics/synthesis_stats.py) 
+
 ### [synthesis_stats.py](https://github.com/OpenTreeOfLife/germinator/blob/master/statistics/synthesis_stats.py)
 
 
@@ -23,9 +24,11 @@ installation and appropriate ssh public-key configuration.  The current configur
 * study_count - integer number of studies that returned otus when queried 
 * OTU\_count - integer count of OTUs in studies
 * unique\_OTU\_count - count of OTUs without duplicates
+* unmapped\_OTU\_count - the count of the OTU objects that have not been mapped to OTT.
 * nominated\_study\_count - count of 'nominated' studies (= not marked ot:notIntendedForSynthesis)
 * nominated\_study\_OTU\_count - count of OTUs in nominated studies
 * nominated\_study\_unique\_OTU_count - count of OTUs in nominated studies w/o duplicates
+* nominated\_study\_unmapped\_OTU\_count - the count of the OTU objects in nominated studies that have not been mapped to OTT. 
 * run_time - elapsed time for processing, including queries, in seconds
 
 
