@@ -22,8 +22,8 @@ The scripts take three command line arguments:
 * the target host.  The scripts will authenticate with the user 'opentree' by default.
 
 At present, these scripts are run on crontabs as follows:
-0 0 * * * /home/opentree/statistics/phylesystem_stats.sh devstats devapi.opentreeoflife.org devtree.opentreeoflife.org
-0 0 * * * /home/opentree/statistics/synthesis_stats.sh devstats devapi.opentreeoflife.org devtree.opentreeoflife.org
+    0 0 * * * /home/opentree/statistics/phylesystem_stats.sh devstats devapi.opentreeoflife.org devtree.opentreeoflife.org
+    0 0 * * * /home/opentree/statistics/synthesis_stats.sh devstats devapi.opentreeoflife.org devtree.opentreeoflife.org
  
 
 ### Installation
