@@ -16,6 +16,19 @@ These scripts use rrsync to push the output of the generation scripts to the
 appropriate location in a web2py application running on a server machine.  Use of rrsync requires a web2py
 installation and appropriate ssh public-key configuration.  The current configuration pushes to a folder called 'statistics', within a web2py installation (e.g., HOST:/home/USER/web2py/applications/opentree/static/).  The push script specifies the statistics folder, and the location on the web2py server is specified in the server's .ssh/authorized_keys file
 
+The scripts take three command line arguments:
+* a local folder where the working copy of the report (which is appended to by the python script is found).  There should be a separate folder for each server (e.g. dev, production) being monitored.
+* the api server used to retrieve studies and otus.  This may not be the same as the target host.
+* the target host.  The scripts will authenticate with the user 'opentree' by default.
+
+At present, these scripts are run on crontabs as follows:
+0 0 * * * /home/opentree/statistics/phylesystem_stats.sh devstats devapi.opentreeoflife.org devtree.opentreeoflife.org
+0 0 * * * /home/opentree/statistics/synthesis_stats.sh devstats devapi.opentreeoflife.org devtree.opentreeoflife.org
+ 
+
+### Installation
+
+
 ## Report Formats
 
 ### Fields for phylesystem reports
