@@ -10,7 +10,7 @@ Recall the definitions we've been kicking around:
 
 * A node n in tree t determines a phylogenetic statement ps(n) by
   in(ps(n)) = labels of tips reachable from n, out(ps(n)) = {labels of
-  tips reachable from t} minus in(ps(n))
+  tips in t} minus in(ps(n))
 
 * Phylogenetic statements s1 and s2 are 'merge compatible' if
   in(s1) intersect out(s2) = empty set and out(s1) intersect in(s2) =
