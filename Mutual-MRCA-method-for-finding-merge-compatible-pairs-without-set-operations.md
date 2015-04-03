@@ -1,5 +1,7 @@
 # Computing merge-compatibility between trees
 
+These thoughts arose from thinking about how to improve smasher, but it's possible they might have application elsewhere.
+
 Assume that node sets of trees are disjoint between trees, that
 all tips have labels, and that different tips in the same tree have different labels.
 
@@ -37,7 +39,8 @@ relationships between two trees t1 and t2 as follows:
       and out(ps(n2)) and between in(ps(n2)) and out(ps(n1)).
 
 If N = the number of nodes in a tree, then this method requires N^2
-space and N^5 time (at least).
+space and N^5 time (at least). The use of bit sets makes the constant factors small,
+and this might be practical for small trees. But for the large trees that smasher deals with (e.g. the NCBI and GBIF taxonomies), I don't think this will work.
 
 I want to investigate the possiblity of using common ancestor
 calculations as a substitute for bit-set calculations.
