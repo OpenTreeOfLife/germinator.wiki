@@ -1,7 +1,7 @@
 # Computing merge-compatibility between trees
 
-Assume that node sets of trees are disjoint between trees, and that
-all tips have labels.
+Assume that node sets of trees are disjoint between trees, that
+all tips have labels, and that different tips in the same tree have different labels.
 
 Recall the definitions we've been kicking around:
 
