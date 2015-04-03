@@ -65,7 +65,7 @@ for some tree t.
 Suppose n1 is a clean node in tree t1.
 Let
 
-n2 = nca(Q-labels(n1), t2)
+> n2 = nca(Q-labels(n1), t2)
 
 n2 has all of n1's Q-labels, and maybe more.  If it does not have
 more, then n1 and n2 are merge-compatible.
@@ -78,7 +78,7 @@ Q-labels(n1).  That would be similar to doing bit-set intersections.
 
 But we can do it using common ancestors.  Just reverse the above process:
 
-  m1 = nca(Q-labels(n2), t1)
+> m1 = nca(Q-labels(n2), t1)
 
 This is the mirror image of the above: m1 has all of n2's Q-labels,
 and maybe more.  If it does not have more, then n1 and n2 are
