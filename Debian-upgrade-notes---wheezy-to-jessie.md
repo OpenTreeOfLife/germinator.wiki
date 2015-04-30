@@ -38,4 +38,6 @@ Main part of upgrade (7 minutes):
 
 The instructions recommend upgrading the kernel, but I'm not doing that (now, at least).
 
-Stackoverflow says "The SSLMutex has been Dropped after 2.2", so let's delete it...
+Stackoverflow says "The SSLMutex has been Dropped after 2.2", so let's comment out that line.
+
+    sudo nano /etc/apache2/mods-available/ssl.conf
