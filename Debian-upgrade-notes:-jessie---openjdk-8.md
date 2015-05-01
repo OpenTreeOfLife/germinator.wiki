@@ -38,24 +38,54 @@ Main part of upgrade (7 minutes):
 
     sudo apt-get purge $(dpkg -l | awk '/^rc/ { print $2 }')
 
-The instructions recommend upgrading the kernel, but I'm not doing that (now, at least).
-
-Stackoverflow says "The SSLMutex has been Dropped after 2.2", so let's comment out that line.
-
-    sudo nano /etc/apache2/mods-available/ssl.conf
-
 Some housekeeping
 
     sudo apt-get autoremove
+
+The instructions recommend upgrading the kernel, but I'm not doing that (now, at least).
+
+## Fixing apache2
+
+Stackoverflow says "The SSLMutex has been Dropped after 2.2", so let's comment out the line that elicited the warning above.
+
+    sudo nano /etc/apache2/mods-available/ssl.conf
 
 The upgrade installs Apache 2.4, which is incompatible with Apache 2.2 in two important ways.
 
 First, vhost configuration file names must now end in '.conf'.  So our 000-opentree symbolic link must be changed to 000-opentree.conf.  Similarly for the ssl vhost.
 
-Second, the 'order', 'allow', and 'deny' directives are obsolete, and have been replaced by 'require'.  To allow access, say 'Require all granted', and to deny, say 'Require all denied'.  This affects all three of our vhost configuration files.
+Second, the 'Order', 'Allow', and 'Deny' directives are all obsolete, and have been replaced by 'Require'.  To allow access to something, say 'Require all granted', and to deny, say 'Require all denied'.  (Don't try to read these as English; their English meaning has little relation their Apache meaning.)  This affects all three of our vhost configuration files.
 
 ## Getting openjdk-8
 
 We're going to add the debian unstable branch to /etc/apt/sources.list, but before doing so, we need to create an /etc/apt/preferences file that states our preference for stable packages over unstable ones.
 
-(to be done)
+Following is the /etc/apt/preferences to be installed:
+
+    Package: *
+    Pin: release a=stable
+    Pin-Priority: 700
+
+    Package: *
+    Pin: release a=unstable
+    Pin-Priority: 300
+
+'stable' in this case happens to be jessie; to stay with jessie when stretch becomes the new stable, we should probably say  'release n=jessie' and 'release n=sid' ... but I tested it this way so will stick with it until I test the other...  I find the whole preferences thing sort of weird and unpredictable.
+
+Then add unstable to /etc/apt/sources.list by adding these lines to the end of that file:
+
+    #Unstable
+    deb http://cloudfront.debian.net/debian unstable main
+    deb-src http://cloudfront.debian.net/debian unstable main
+
+Update the local packages database:
+
+    sudo apt-get update
+
+Now if we upgrade or install a package that's in jessie, we would prefer to get the stable version - we don't want to clobber a stable package with an unstable one when we upgrade.  This can be tested as follows:
+
+    apt-cache policy openjdk-7-jre
+    apt-cache policy openjdk-8-jre
+
+For openjdk-7-jre, unstable should have a lower priority than jessie (500 vs. 700).  For openjdk-8-jre, there will be no jessie version, only the low-priority unstable version.
+
