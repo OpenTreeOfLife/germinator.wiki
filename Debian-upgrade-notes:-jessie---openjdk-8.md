@@ -1,4 +1,4 @@
-Objective: make openjdk 8 work.
+Objective: make openjdk 8 work in the opentree EC2 instances.
 
 There are openjdk packages in the 'unstable' (i.e. bleeding edge) Debian, but not in any stable distributions.
 We want to stick to stable distributions both because of QA and because security updates are made available sooner for stable distros vs. unstable.
@@ -44,33 +44,37 @@ Some housekeeping
 
 The instructions recommend upgrading the kernel, but I'm not doing that (now, at least).
 
-## Fixing apache2
+At this point the system is in more or less the state it would be in had we provisioned the EC2 instance with 'jessie' in the first place.
 
-Stackoverflow says "The SSLMutex has been Dropped after 2.2", so let's comment out the line that elicited the warning above.
+## Fixing apache
+
+We got an error in the above upgrade and apache didn't start.  Stackoverflow says "The SSLMutex has been Dropped after 2.2", so let's comment out the line that elicited the warning above.
 
     sudo nano /etc/apache2/mods-available/ssl.conf
 
-The upgrade installs Apache 2.4, which is incompatible with Apache 2.2 in two important ways.
+Apache 2.4 is incompatible with Apache 2.2 in two important ways.
 
 First, vhost configuration file names must now end in '.conf'.  So our 000-opentree symbolic link must be changed to 000-opentree.conf.  Similarly for the ssl vhost.
 
 Second, the 'Order', 'Allow', and 'Deny' directives are all obsolete, and have been replaced by 'Require'.  To allow access to something, say 'Require all granted', and to deny, say 'Require all denied'.  (Don't try to read these as English; their English meaning has little relation their Apache meaning.)  This affects all three of our vhost configuration files.
 
-## Getting openjdk-8
+## Allowing installation of unstable packages
 
-We're going to add the debian unstable branch to /etc/apt/sources.list, but before doing so, we need to create an /etc/apt/preferences file that states our preference for stable packages over unstable ones.
+In the future, Java 8 will be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
+
+We're going to add the unstable branch to /etc/apt/sources.list, but before doing so, we need to create an /etc/apt/preferences file that states our preference for stable packages over unstable ones.
 
 Following is the /etc/apt/preferences to be installed:
 
     Package: *
-    Pin: release a=stable
+    Pin: release n=jessie
     Pin-Priority: 700
 
     Package: *
     Pin: release a=unstable
-    Pin-Priority: 300
+    Pin-Priority: 10
 
-'stable' in this case happens to be jessie; to stay with jessie when stretch becomes the new stable, we should probably say  'release n=jessie' and 'release n=sid' ... but I tested it this way so will stick with it until I test the other...  I find the whole preferences thing sort of weird and unpredictable.
+10 means give lower priority to unstable than to whatever is installed (which gets a priority of 100).
 
 Then add unstable to /etc/apt/sources.list by adding these lines to the end of that file:
 
@@ -89,3 +93,11 @@ Now if we upgrade or install a package that's in jessie, we would prefer to get 
 
 For openjdk-7-jre, unstable should have a lower priority than jessie (500 vs. 700).  For openjdk-8-jre, there will be no jessie version, only the low-priority unstable version.
 
+An upgrade at this point should do nothing.  Check that this is the case:
+
+    apt-get --dry-run upgrade
+
+## Installed Java 8
+
+    sudo apt-get install openjdk-8-jre-headless
+    sudo apt-get install openjdk-8-jdk
