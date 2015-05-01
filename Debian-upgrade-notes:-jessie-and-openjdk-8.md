@@ -56,6 +56,8 @@ First, vhost configuration file names must now end in '.conf'.  So our 000-opent
 
 Second, the 'Order', 'Allow', and 'Deny' directives are all obsolete, and have been replaced by 'Require'.  To allow access to something, say 'Require all granted', and to deny, say 'Require all denied'.  (Don't try to read these as English; their English meaning has little relation their Apache meaning.)  This affects all three of our vhost configuration files.
 
+These two changes should all be taken care of automatically by the deployment system (as-admin.sh).
+
 ## Allowing installation of unstable packages
 
 In the future, Java 8 will be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
@@ -95,7 +97,9 @@ An upgrade at this point should do nothing.  Check that this is the case:
 
     apt-get --dry-run upgrade
 
-## Installed Java 8
+## Install Java 8
+
+The deployment system will do this.
 
     sudo apt-get install openjdk-8-jre-headless
     sudo apt-get install openjdk-8-jdk
