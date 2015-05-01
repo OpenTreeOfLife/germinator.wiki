@@ -35,10 +35,9 @@ Main part of upgrade (7 minutes):
     ... *** ssl.conf (Y/I/N/O/D/Z) [default=N] ? N
     ... some difficulty with SSLMutex when restarting apache ...
 
-    sudo apt-get purge $(dpkg -l | awk '/^rc/ { print $2 }')
-
 Some housekeeping
 
+    sudo apt-get purge $(dpkg -l | awk '/^rc/ { print $2 }')
     sudo apt-get autoremove
 
 The instructions recommend upgrading the kernel, but I'm not doing that (now, at least).
