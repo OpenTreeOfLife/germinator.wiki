@@ -20,7 +20,6 @@ Changes sources lists to point to jessie packages:
     sudo sed -i.bak -e 's/wheezy/jessie/' sources.list
     cd sources.list.d
     sudo sed -i.bak -e 's/wheezy/jessie/' backports.list
-    sudo apt-get upgrade
 
 Preliminary upgrade:
 
