@@ -97,17 +97,23 @@ An upgrade at this point should do nothing.  Check that this is the case:
 
     apt-get --dry-run upgrade
 
-## Install Java 8
+## Installing Java 8
 
 The deployment system will do this.
 
     sudo apt-get install openjdk-8-jre-headless
     sudo apt-get install openjdk-8-jdk
 
-## Set the time zone to UTC
+## Setting the time zone to UTC
 
 If the time zone is Europe/London or anything other than UTC, set it to UTC.
 
     sudo dpkg-reconfigure tzdata
     Geographic area: 13     -- i.e. none of the above
     Time zone: 33           -- UTC
+
+## Upgrading the python virtualenv
+
+The virtualenv stashes versions of python libraries that are now obsolete.  Force a rebuild:
+
+    rm -r ~opentree/venv
