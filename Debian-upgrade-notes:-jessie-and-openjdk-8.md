@@ -56,7 +56,9 @@ First, vhost configuration file names must now end in '.conf'.  So our 000-opent
 
 Second, the 'Order', 'Allow', and 'Deny' directives are all obsolete, and have been replaced by 'Require'.  To allow access to something, say 'Require all granted', and to deny, say 'Require all denied'.  (Don't try to read these as English; their English meaning has little relation their Apache meaning.)  This affects all three of our vhost configuration files.
 
-These two changes should all be taken care of automatically by the deployment system (as-admin.sh).
+There were a few issues related to SSL, see [here](https://github.com/OpenTreeOfLife/opentree/commit/e62b653b82870d1860c832a2bb1c9bb65ebf23b6)
+
+These changes should all be taken care of automatically by the deployment system (as-admin.sh).
 
 ## Allowing installation of unstable packages
 
