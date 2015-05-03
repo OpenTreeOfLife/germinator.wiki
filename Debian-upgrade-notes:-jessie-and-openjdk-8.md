@@ -32,7 +32,7 @@ Main part of upgrade (7 minutes):
 
     sudo apt-get dist-upgrade
     ... Disable SSH password authentication for root? y
-    ... *** ssl.conf (Y/I/N/O/D/Z) [default=N] ? N
+    ... *** ssl.conf (Y/I/N/O/D/Z) [default=N] ? Y
     ... some difficulty with SSLMutex when restarting apache ...
 
 Some housekeeping
@@ -46,23 +46,30 @@ At this point the system is in more or less the state it would be in had we prov
 
 ## Fixing apache
 
-We got an error in the above upgrade and apache didn't start.  Stackoverflow says "The SSLMutex has been Dropped after 2.2", so let's comment out the line that elicited the warning above.
+I got an error in the above upgrade answering 'N' to the ssl question, and apache didn't start.  Stackoverflow says "the SSLMutex has been dropped after 2.2".  Fortunately we have no custom modifications to ssl.conf and can just use the distributed version, i.e. answer 'Y'.  If the answer was 'N' then do the following:
 
-    sudo nano /etc/apache2/mods-available/ssl.conf
+    cd /etc/apache2/mods-available
+    mv ssl.conf.dpkg-dist ssl.conf
 
-Apache 2.4 is incompatible with Apache 2.2 in two important ways.
+Apache 2.4 is incompatible with Apache 2.2 in several ways.
 
 First, vhost configuration file names must now end in '.conf'.  So our 000-opentree symbolic link must be changed to 000-opentree.conf.  Similarly for the ssl vhost.
 
 Second, the 'Order', 'Allow', and 'Deny' directives are all obsolete, and have been replaced by 'Require'.  To allow access to something, say 'Require all granted', and to deny, say 'Require all denied'.  (Don't try to read these as English; their English meaning has little relation their Apache meaning.)  This affects all three of our vhost configuration files.
 
-There were a few issues related to SSL, see [here](https://github.com/OpenTreeOfLife/opentree/commit/e62b653b82870d1860c832a2bb1c9bb65ebf23b6)
+There are a few miscellaneous issues related to SSL, see [here](https://github.com/OpenTreeOfLife/opentree/commit/e62b653b82870d1860c832a2bb1c9bb65ebf23b6).
 
 These changes should all be taken care of automatically by the deployment system (as-admin.sh).
 
+## Upgrading the python virtualenv
+
+The virtualenv stashes versions of python libraries that are now obsolete.  Force a rebuild:
+
+    rm -r ~opentree/venv
+
 ## Allowing installation of unstable packages
 
-In the future, Java 8 will be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
+In the future, Java 8 should be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
 
 We're going to add the unstable branch to /etc/apt/sources.list, but before doing so, we need to create an /etc/apt/preferences file that states our preference for stable packages over unstable ones.
 
@@ -88,7 +95,9 @@ Update the local packages database:
 
     sudo apt-get update
 
-Now if we upgrade or install a package that's in jessie, we would prefer to get the stable version - we don't want to clobber a stable package with an unstable one when we upgrade.  This can be tested as follows:
+These changes are performed by the add-unstable.sh script, which can be transferred manually and then executed using bash.
+
+If we upgrade or install a package that's in jessie, we would prefer to get the stable version - we don't want to clobber a stable package with an unstable one when we upgrade.  This can be tested as follows:
 
     apt-cache policy openjdk-7-jre
     apt-cache policy openjdk-8-jre
@@ -113,9 +122,3 @@ If the time zone is Europe/London or anything other than UTC, set it to UTC.
     sudo dpkg-reconfigure tzdata
     Geographic area: 13     -- i.e. none of the above
     Time zone: 33           -- UTC
-
-## Upgrading the python virtualenv
-
-The virtualenv stashes versions of python libraries that are now obsolete.  Force a rebuild:
-
-    rm -r ~opentree/venv
