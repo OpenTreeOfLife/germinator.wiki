@@ -7,7 +7,7 @@ Note
 
 ## Link to GBIF (not served by open tree)
 
-* http://purl.org/opentree/gbif-backbone-2013-07-02.zip
+* http://purl.org/opentree/gbif-backbone-2013-07-02.zip 
 As of 2015-06-29, this redirects to
 http://rs.gbif.org/datasets/backbone/backbone.zip
 
@@ -18,16 +18,13 @@ http://rs.gbif.org/datasets/backbone/backbone.zip
 * [http://purl.org/opentree/ott/ott2.8/inputs/if-20140514.tgz](http://purl.org/opentree/ott/ott2.8/inputs/if-20140514.tgz)
 * [http://purl.org/opentree/ott/ott2.8/inputs/lamiales-20140118.tsv](http://purl.org/opentree/ott/ott2.8/inputs/lamiales-20140118.tsv)
 * [http://purl.org/opentree/ott/ott2.8/inputs/taxdump-20140611.tgz](http://purl.org/opentree/ott/ott2.8/inputs/taxdump-20140611.tgz)
-* [http://purl.org/opentree/gbif-backbone-2013-07-02.zip](http://purl.org/opentree/gbif-backbone-2013-07-02.zip)
 * [http://purl.org/opentree/ott/ott2.8/inputs/IRMNG\_DWC-2014-01-30.zip](http://purl.org/opentree/ott/ott2.8/inputs/IRMNG_DWC-2014-01-30.zip)
-
 
 ## Mentioned in the OTT 2.6 release notes
 
 * [http://purl.org/opentree/ott2.6-inputs/feed/ncbi/taxdump.tar.gz](http://purl.org/opentree/ott2.6-inputs/feed/ncbi/taxdump.tar.gz)
 * [http://purl.org/opentree/ott2.6-inputs/tax/if/taxonomy.tsv](http://purl.org/opentree/ott2.6-inputs/tax/if/taxonomy.tsv)
 * [http://purl.org/opentree/ott2.6-inputs/tax/if/synonyms.tsv](http://purl.org/opentree/ott2.6-inputs/tax/if/synonyms.tsv)
-* http://purl.org/opentree/ott2.6-inputs/feed/irmng/in/IRMNG_DWC.zip
 * [http://purl.org/opentree/ott2.6-inputs/feed/irmng/in/IRMNG_DWC.zip](http://purl.org/opentree/ott2.6-inputs/feed/irmng/in/IRMNG_DWC.zip)
-    (Jan 13 2014 version, no species)
+    (2014-01-13 version, no species)
 * [http://purl.org/opentree/ott/ott2.5.tgz](http://purl.org/opentree/ott/ott2.5.tgz)
