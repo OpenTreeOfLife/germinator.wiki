@@ -5,6 +5,21 @@ Note
 * It would be to check that this is a complete list but the purl.org web site seems to flakey
 * Maybe we should have a script that checks them all for resolvability
 
+## Various
+
+See https://github.com/OpenTreeOfLife/opentree/issues/338. Jim Allman says:
+
+A quick search (via google) for "purl.org/opentree" yields a few:
+
+http://purl.org/opentree-terms
+URI prefix for NexSON metadata; doesn't resolve as a destination.
+
+http://purl.org/opentree/data-sharing
+Describes prerequisites for submitting data to OpenTree.
+
+http://purl.org/opentree/nexson
+Link to NexSON overview.
+
 ## Link to GBIF (not served by open tree)
 
 * http://purl.org/opentree/gbif-backbone-2013-07-02.zip 
