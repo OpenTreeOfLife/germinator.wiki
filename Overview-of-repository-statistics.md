@@ -42,7 +42,7 @@ At present, these scripts are run on crontabs as follows:
 * nominated\_study\_count - count of 'nominated' studies (= not marked ot:notIntendedForSynthesis)
 * nominated\_study\_OTU\_count - count of OTUs in nominated studies
 * nominated\_study\_unique\_OTU_count - count of OTUs in nominated studies w/o duplicates
-* ~~nominated\_study\_unmapped\_OTU\_count - the count of the OTU objects in nominated studies that have not been mapped to OTT~~ (not currently implemented)
+* nominated\_study\_unmapped\_OTU\_count - the count of the OTU objects in nominated studies that have not been mapped to OTT
 * run_time - elapsed time for processing, including queries, in seconds
 
 
