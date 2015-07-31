@@ -77,9 +77,11 @@ Then teach the system about available backports:
 
     sudo apt-get update
 
+Then install per commands in section after next.
+
 ## Allowing installation of unstable packages
 
-**THERE IS NOT A BACKPORT. SKIP THIS SECTION.** In the future, Java 8 should be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
+**THERE IS NOW A BACKPORT. SKIP THIS SECTION.** In the future, Java 8 should be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
 
 We're going to add the unstable branch to /etc/apt/sources.list, but before doing so, we need to create an /etc/apt/preferences file that states our preference for stable packages over unstable ones.
 
