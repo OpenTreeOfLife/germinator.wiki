@@ -127,6 +127,10 @@ The deployment system will do this.
     sudo apt-get install openjdk-8-jre-headless
     sudo apt-get install openjdk-8-jdk
 
+If Java 7 was installed previously, you will need to change the main 'java' and 'javac' commands to point to Java 8:
+
+    update-java-alternatives -s java-1.8.0-openjdk-amd64
+
 ## Setting the time zone to UTC
 
 If the time zone is Europe/London or anything other than UTC, set it to UTC.
