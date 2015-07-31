@@ -67,9 +67,19 @@ The virtualenv stashes versions of python libraries that are now obsolete.  Forc
 
     rm -r ~opentree/venv
 
+## Configuring to allow installation of backports
+
+As of 31 July 2015 there is a Java 8 backport.  To install it, first add this line at the end of /etc/apt/sources.list:
+
+    deb http://http.debian.net/debian jessie-backports main
+
+Then teach the system about available backports:
+
+    sudo apt-get update
+
 ## Allowing installation of unstable packages
 
-In the future, Java 8 should be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
+**THERE IS NOT A BACKPORT. SKIP THIS SECTION.** In the future, Java 8 should be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
 
 We're going to add the unstable branch to /etc/apt/sources.list, but before doing so, we need to create an /etc/apt/preferences file that states our preference for stable packages over unstable ones.
 
