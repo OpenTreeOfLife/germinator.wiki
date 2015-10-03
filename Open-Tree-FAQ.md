@@ -1,6 +1,6 @@
 Some of these are adapted from [the reddit AMA](https://www.reddit.com/r/askscience/comments/3lxde9/askscience_ama_series_we_are_dr_karen_cranston/).  Others come from the feedback repository.  Others are pulled out of thin air.
 
-### What is special about this tree of life project, compare to all the others, such as [tolweb](http://tolweb.org/tree/) and [timetree](http://www.timetree.org/)?
+### What is special about this tree of life project, compared to all the others, such as [tolweb](http://tolweb.org/tree/) and [timetree](http://www.timetree.org/)?
 
 [stephen had a great answer, I need to find it]
 
