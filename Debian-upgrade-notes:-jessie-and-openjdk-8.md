@@ -138,3 +138,7 @@ If the time zone is Europe/London or anything other than UTC, set it to UTC.
     sudo dpkg-reconfigure tzdata
     Geographic area: 13     -- i.e. none of the above
     Time zone: 33           -- UTC
+
+## Refreshing the venv
+
+It's recommended to refresh the open tree 'virtualenv' on every major Debian upgrade.  Just delete ~/venv and reinstall the webapp(s).  See [this issue](https://github.com/OpenTreeOfLife/opentree/issues/802).
