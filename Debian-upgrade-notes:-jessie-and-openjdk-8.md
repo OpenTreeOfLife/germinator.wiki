@@ -53,7 +53,7 @@ I got an error in the above upgrade answering 'N' to the ssl question, and apach
 
 Apache 2.4 is incompatible with Apache 2.2 in several ways.
 
-First, vhost configuration file names must now end in '.conf'.  So our 000-opentree symbolic link must be changed to 000-opentree.conf.  Similarly for the ssl vhost.
+First, vhost configuration file names must now end in '.conf'.  So our 000-opentree symbolic link in sites-enabled/ must be changed to 000-opentree.conf.  Similarly for the ssl vhost.
 
 Second, the 'Order', 'Allow', and 'Deny' directives are all obsolete, and have been replaced by 'Require'.  To allow access to something, say 'Require all granted', and to deny, say 'Require all denied'.  (Don't try to read these as English; their English meaning has little relation their Apache meaning.)  This affects all three of our vhost configuration files.
 
