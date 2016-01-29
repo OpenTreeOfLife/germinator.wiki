@@ -2,16 +2,20 @@
 
 The Open Tree of Life project centers around a corpus of phylogenetic trees, all aligned to a common reference taxonomy (OTT).
 
-The software is divided into subsystems, each of which has its own github repository.  The germinator repository (and its wiki) holds code, tests, and documentation that spans and connects the various subsystems.
+The software is divided into subsystems, each of which has its own github repository.  The germinator repository (and its wiki) holds code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
 
 The overall software functions are: 
 
-* corpus access, management, and indexing (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
-* user-facing web application for tree curation
-* supertree methods for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112))
+* corpus [management](../../../peyotl), [access](../../../phylesystem-api), and [indexing](../../../oti) (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
+* [user-facing web application for tree curation](../../../opentree)
+* supertree methods ([treemachine](../../../treemachine), [propinquity](https://github.com/mtholder/propinquity)) for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112))
 
 For a list of the repositories with a brief description of each, see [here](http://opentreeoflife.github.io/).
 
-Much of the system-wide documentation of the kind that properly belongs in the germinator repository is currently housed in the [opentree repository wiki](https://github.com/OpenTreeOfLife/opentree/wiki), for historical reasons. The opentree repository holds the code for the web application, but many of these documents cover topics far beyond the web app. It is intended that these documents will move to the germinator repository eventually.
+Some of the system-wide documentation of the kind that properly belongs in the germinator repository is currently housed in the [opentree repository wiki](https://github.com/OpenTreeOfLife/opentree/wiki), for historical reasons. The opentree repository holds the code for the web application, but many of these documents cover topics far beyond the web app. It is intended that these documents will move to the germinator repository eventually.
 
 The '[deployment system](https://github.com/OpenTreeOfLife/opentree/tree/master/deploy)' is also in the opentree repository and needs to be moved here.
+
+## Nexson
+
+Each tree belongs to a published studies, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture. It's derived from [NeXML](http://nexml.org/) and is documented [here](https://www.google.com/url?q=https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON&sa=D&ust=1454095658918000&usg=AFQjCNGSkO6252buCGIwZk-QwdkDBXrW0w).
