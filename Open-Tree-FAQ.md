@@ -1,10 +1,5 @@
 Some of these are adapted from [the reddit AMA](https://www.reddit.com/r/askscience/comments/3lxde9/askscience_ama_series_we_are_dr_karen_cranston/).  Others come from the feedback repository.  Others are pulled out of thin air.
 
-### What is special about this tree of life project, compared to all the others, such as [tolweb](http://tolweb.org/tree/) and [timetree](http://www.timetree.org/)?
-
-[stephen had a great answer, I need to find it]
-
-
 ### Where are branch lengths and/or dates? ###
 
 The synthetic tree does not currently record branch lengths or dates.  The tree is constructed by an automated procedure from information found in published phylogenetic trees.  These trees rarely have branch lengths or dates.  When branch lengths are present, their meaning is variable and it is not clear how one would calibrate them when combining trees.  (JAR)
