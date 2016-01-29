@@ -1,3 +1,5 @@
+= Open Tree of Life: Start here =
+
 The Open Tree of Life project centers around a corpus of phylogenetic trees, all aligned to a common reference taxonomy (OTT).
 
 The software is divided into subsystems, each of which has its own github repository.  The germinator repository (and its wiki) holds code, tests, and documentation that spans and connects the various subsystems.
