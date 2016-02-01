@@ -2,13 +2,15 @@
 
 The Open Tree of Life project centers around a corpus of phylogenetic trees, all aligned to a common reference taxonomy (OTT).
 
+The web application for adding trees to the corpus is accessed [here](https://tree.opentreeoflife.org/curator).
+
 The software is divided into subsystems, each of which has its own github repository.  The germinator repository (and its wiki) holds code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
 
 The overall software functions, with links to repositories, are: 
 
 * corpus [management](../../peyotl), [access](../../phylesystem-api), and [indexing](../../oti) (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
 * [user-facing web application for tree curation](../../opentree)
-* supertree methods ([treemachine](../../treemachine), [propinquity](https://github.com/mtholder/propinquity)) for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112))
+* supertree methods ([treemachine](../../treemachine), [propinquity](https://github.com/mtholder/propinquity)) for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112) and [tree browser web application](https://tree.opentreeoflife.org/)
 * [reference taxonomy](../../reference-taxonomy)
 
 For a list of the repositories with a brief description of each, see [here](http://opentreeoflife.github.io/).
@@ -35,6 +37,8 @@ Each tree belongs to a published studies, so trees belonging to a study are coll
 ## Reference taxonomy
 
 [Reference taxonomy (OTT)](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki)
+
+[Downloads](http://files.opentreeoflife.org/ott/)
 
 ## Internal documentation
 
