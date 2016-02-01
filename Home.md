@@ -37,8 +37,8 @@ The software is divided into subsystems, each of which has its own github reposi
 The main software functions are: 
 
 * corpus management ([peyotl](../../peyotl) repo), access ([phylesystem-api](../../phylesystem-api) repo), and indexing ([oti](../../oti) repo) (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
-* user-facing web application for tree curation ([opentree](../../opentree) repo; access the app [here](https://tree.opentreeoflife.org/curator))
-* supertree methods ([treemachine](../../treemachine) repo, [propinquity](https://github.com/mtholder/propinquity) repo) for making an overall "tree of life" 
+* user-facing web application for tree curation ([opentree](../../opentree) repo)
+* supertree methods ([treemachine](../../treemachine) repo, [propinquity](https://github.com/mtholder/propinquity) repo) for making an all-life supertree 
 * reference taxonomy construction ([reference-taxonomy](../../reference-taxonomy) repo) and taxonomic name resolver ([taxomachine](../../taxomachine) repo)
 
 The germinator repository and its wiki hold code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
