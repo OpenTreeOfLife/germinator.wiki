@@ -4,7 +4,7 @@ The Open Tree of Life project centers around a corpus of phylogenetic trees, all
 
 The software is divided into subsystems, each of which has its own github repository.  The germinator repository (and its wiki) holds code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
 
-The overall software functions are: 
+The overall software functions, with links to repositories, are: 
 
 * corpus [management](../../../peyotl), [access](../../../phylesystem-api), and [indexing](../../../oti) (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
 * [user-facing web application for tree curation](../../../opentree)
@@ -16,11 +16,16 @@ Some of the system-wide documentation of the kind that properly belongs in the g
 
 The '[deployment system](https://github.com/OpenTreeOfLife/opentree/tree/master/deploy)' is also in the opentree repository and needs to be moved here.
 
-## API user documentation
+## Web API user documentation
 
-[API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)
+[V2 API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs) - also obsolete [v1](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1) and under-construction [v3](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
 
 [Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)
+
+## Libraries
+
+[Libraries for working with opentree in various languages (service bindings and wrappers, etc.)]
+(https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.))
 
 ## Nexson
 
@@ -29,3 +34,11 @@ Each tree belongs to a published studies, so trees belonging to a study are coll
 ## Reference taxonomy
 
 [Reference taxonomy (OTT)](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki)
+
+## Internal documentation
+
+[Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
+
+[Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering)
+
+[Phylogenetic graph for the finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
