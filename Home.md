@@ -13,7 +13,7 @@ If you are submitting trees, you are encouraged to read [this documentation](htt
 
 Start the supertree browser web application [here](https://tree.opentreeoflife.org/).  For a description of how the supertree was made, see [this article](http://dx.doi.org/10.1073/pnas.1423041112).
 
-## Documentation for programmers
+## Documentation for user-programmers
 
 There is a web API that enables access to the corpus, and provides other services.
 
@@ -41,8 +41,6 @@ For a list of the repositories with a brief description of each, see [here](http
 
 Some of the system-wide documentation of the kind that properly belongs in the germinator repository is currently housed in the [opentree repository wiki](https://github.com/OpenTreeOfLife/opentree/wiki), for historical reasons. Many of these documents cover topics far beyond the web app. It is intended that these documents will move to the germinator repository eventually.
 
-The '[deployment system](https://github.com/OpenTreeOfLife/opentree/tree/master/deploy)' is also in the opentree repository and needs to be moved here.
-
 ## Nexson
 
 Each tree belongs to a published studies, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture. It's derived from [NeXML](http://nexml.org/) and is documented [here](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON).
@@ -64,3 +62,5 @@ Each tree belongs to a published studies, so trees belonging to a study are coll
 [Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering)
 
 [Phylogenetic graph for the finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
+
+[Deployment system](https://github.com/OpenTreeOfLife/germinator/blob/add-deploy/deploy/README.md)
