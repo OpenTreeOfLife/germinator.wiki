@@ -15,7 +15,7 @@ Start the supertree browser web application [here](https://tree.opentreeoflife.o
 
 ### Reference taxonomy browser
 
-[Reference taxonomy browser](https://tree.opentreeoflife.org/taxonomy/browse?id=93302).
+Browse the reference taxonomy [here](https://tree.opentreeoflife.org/taxonomy/browse?id=93302).  For description of the taxonomy see [here](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/doc/README.md).
 
 ## Documentation for programmers using the phylesystem and Open Tree services
 
@@ -71,4 +71,4 @@ Each tree belongs to a published study, so trees belonging to a study are collec
 
 [Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering) prepared in advance of implementing the phylesystem
 
-[Phylogenetic graph for the finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
+[Phylogenetic graph for finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
