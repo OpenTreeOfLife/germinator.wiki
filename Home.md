@@ -10,7 +10,7 @@ The overall software functions, with links to repositories, are:
 
 * corpus [management](../../peyotl), [access](../../phylesystem-api), and [indexing](../../oti) (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
 * [user-facing web application for tree curation](../../opentree)
-* supertree methods ([treemachine](../../treemachine), [propinquity](https://github.com/mtholder/propinquity)) for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112) and [tree browser web application](https://tree.opentreeoflife.org/)
+* supertree methods ([treemachine](../../treemachine), [propinquity](https://github.com/mtholder/propinquity)) for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112) and [tree browser web application](https://tree.opentreeoflife.org/))
 * [reference taxonomy](../../reference-taxonomy)
 
 For a list of the repositories with a brief description of each, see [here](http://opentreeoflife.github.io/).
