@@ -11,16 +11,13 @@ If you are submitting trees, you are encouraged to read [this documentation](htt
 
 ### Supertree browser
 
-Start the supertree browser web application here](https://tree.opentreeoflife.org/).  For a description of how the supertree was made, see [this PNAS article](http://dx.doi.org/10.1073/pnas.1423041112).
+Start the supertree browser web application [here](https://tree.opentreeoflife.org/).  For a description of how the supertree was made, see [this article](http://dx.doi.org/10.1073/pnas.1423041112).
 
 ## Documentation for programmers
 
 There is a web API that enables access to the corpus, and provides other services.
 
 * [V2 API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)
-* [V1](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1) - obsolete
-* [V3](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
-
 * [Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials) - how to do things with the APIs
 
 There are also some libraries for working with opentree in various languages (service bindings and wrappers, etc.)
@@ -59,6 +56,8 @@ Each tree belongs to a published studies, so trees belonging to a study are coll
 ## Internal documentation
 
 [API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
+
+[Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
 
 [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
 
