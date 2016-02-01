@@ -32,7 +32,7 @@ The '[deployment system](https://github.com/OpenTreeOfLife/opentree/tree/master/
 
 ## Nexson
 
-Each tree belongs to a published studies, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture. It's derived from [NeXML](http://nexml.org/) and is documented [here](https://www.google.com/url?q=https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON&sa=D&ust=1454095658918000&usg=AFQjCNGSkO6252buCGIwZk-QwdkDBXrW0w).
+Each tree belongs to a published studies, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture. It's derived from [NeXML](http://nexml.org/) and is documented [here](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON).
 
 ## Reference taxonomy
 
