@@ -1,6 +1,6 @@
 # Open Tree of Life: Start here
 
-The Open Tree of Life project centers around a corpus of phylogenetic trees (the 'phylesystem'), all aligned to a common reference taxonomy (OTT).  One application of the phylesystem is to provide the inputs for creating a 'supertree' covering all life.
+The Open Tree of Life project centers around a corpus of phylogenetic trees, called the 'phylesystem'.  All trees are aligned to a common reference taxonomy (OTT).  One application of the phylesystem is to provide the inputs for creating a 'supertree' covering all life.
 
 ## Using the web applications
 
@@ -47,23 +47,23 @@ Some of the system-wide documentation of the kind that properly belongs in the g
 
 ## Nexson
 
-Each tree belongs to a published studies, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture. It's derived from [NeXML](http://nexml.org/) and is documented [here](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON).
+Each tree belongs to a published study, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture. It's derived from [NeXML](http://nexml.org/) and is documented [here](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON).
 
 ## Reference taxonomy
 
-[Reference taxonomy (OTT)](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki)
+[Reference taxonomy (OTT) documentation](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki)
 
 [Downloads](http://files.opentreeoflife.org/ott/)
 
 ## Internal documentation
 
-[API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
+[Web API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
 
 [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
 
 [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
 
-[Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering)
+[Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering) prepared in advance of implementing the phylesystem
 
 [Phylogenetic graph for the finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
 
