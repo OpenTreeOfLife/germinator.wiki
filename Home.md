@@ -61,10 +61,12 @@ Each tree belongs to a published study, so trees belonging to a study are collec
 
 [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
 
+[Deployment system](https://github.com/OpenTreeOfLife/germinator/blob/add-deploy/deploy/README.md)
+
 [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
+
+[Phylografter user interviews](https://github.com/OpenTreeOfLife/opentree/wiki/Phylografter-user-interviews)
 
 [Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering) prepared in advance of implementing the phylesystem
 
 [Phylogenetic graph for the finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
-
-[Deployment system](https://github.com/OpenTreeOfLife/germinator/blob/add-deploy/deploy/README.md)
