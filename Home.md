@@ -28,6 +28,8 @@ There are also some libraries for working with opentree in various languages (se
 
 * [Libraries documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.))
 
+* [The peyotl phylesystem management library](http://opentreeoflife.github.io/peyotl/) - you can use it with your own local clone of phylesystem
+
 ## Software overview
 
 The software is divided into subsystems, each of which has its own github repository.
