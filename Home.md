@@ -1,34 +1,50 @@
 # Open Tree of Life: Start here
 
-The Open Tree of Life project centers around a corpus of phylogenetic trees, all aligned to a common reference taxonomy (OTT).
+The Open Tree of Life project centers around a corpus of phylogenetic trees, all aligned to a common reference taxonomy (OTT).  One application of the corpus is to build a 'supertree' covering all life.
 
-The web application for adding trees to the corpus is accessed [here](https://tree.opentreeoflife.org/curator).
+## Using the web applications
 
-The software is divided into subsystems, each of which has its own github repository.  The germinator repository (and its wiki) holds code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
+### Corpus browser and study curation tool
 
-The overall software functions are: 
+Start the corpus browser and curation tool [here](https://tree.opentreeoflife.org/curator).
+If you are submitting trees, you are encouraged to read [this documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Submitting-phylogenies-to-Open-Tree-of-Life) first.
+
+### Supertree browser
+
+Start the supertree browser web application here](https://tree.opentreeoflife.org/).  For a description of how the supertree was made, see [this PNAS article](http://dx.doi.org/10.1073/pnas.1423041112).
+
+## Documentation for programmers
+
+There is a web API that enables access to the corpus, and provides other services.
+
+* [V2 API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)
+* [V1](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1) - obsolete
+* [V3](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
+
+* [Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials) - how to do things with the APIs
+
+There are also some libraries for working with opentree in various languages (service bindings and wrappers, etc.)
+
+* [Libraries documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.))
+
+## Software overview
+
+The software is divided into subsystems, each of which has its own github repository.
+
+The main software functions are: 
 
 * corpus management ([peyotl](../../peyotl) repo), access ([phylesystem-api](../../phylesystem-api) repo), and indexing ([oti](../../oti) repo) (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
-* user-facing web application for tree curation ([opentree](../../opentree) repo)
-* supertree methods ([treemachine](../../treemachine) repo, [propinquity](https://github.com/mtholder/propinquity) repo) for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112) and [tree browser web application](https://tree.opentreeoflife.org/))
-* reference taxonomy construction ([reference-taxonomy](../../reference-taxonomy) repo) and name resolver ([taxomachine](../../taxomachine) repo)
+* user-facing web application for tree curation ([opentree](../../opentree) repo; access the app [here](https://tree.opentreeoflife.org/curator))
+* supertree methods ([treemachine](../../treemachine) repo, [propinquity](https://github.com/mtholder/propinquity) repo) for making an overall "tree of life" 
+* reference taxonomy construction ([reference-taxonomy](../../reference-taxonomy) repo) and taxonomic name resolver ([taxomachine](../../taxomachine) repo)
+
+The germinator repository (and its wiki) holds code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
 
 For a list of the repositories with a brief description of each, see [here](http://opentreeoflife.github.io/).
 
 Some of the system-wide documentation of the kind that properly belongs in the germinator repository is currently housed in the [opentree repository wiki](https://github.com/OpenTreeOfLife/opentree/wiki), for historical reasons. Many of these documents cover topics far beyond the web app. It is intended that these documents will move to the germinator repository eventually.
 
 The '[deployment system](https://github.com/OpenTreeOfLife/opentree/tree/master/deploy)' is also in the opentree repository and needs to be moved here.
-
-## Web API user documentation
-
-[V2 API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs) - also obsolete [v1](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1) and under-construction [v3](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
-
-[Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)
-
-## Libraries
-
-[Libraries for working with opentree in various languages (service bindings and wrappers, etc.)]
-(https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.))
 
 ## Nexson
 
