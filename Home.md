@@ -1,19 +1,23 @@
 # Open Tree of Life: Start here
 
-The Open Tree of Life project centers around a corpus of phylogenetic trees, all aligned to a common reference taxonomy (OTT).  One application of the corpus is to build a 'supertree' covering all life.
+The Open Tree of Life project centers around a corpus of phylogenetic trees (the 'phylesystem'), all aligned to a common reference taxonomy (OTT).  One application of the phylesystem is to provide the inputs for creating a 'supertree' covering all life.
 
 ## Using the web applications
 
 ### Corpus browser and study curation tool
 
-Start the corpus browser and curation tool [here](https://tree.opentreeoflife.org/curator).
-If you are submitting trees, you are encouraged to read [this documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Submitting-phylogenies-to-Open-Tree-of-Life) first.
+Start the phylesystem browser and curation tool [here](https://tree.opentreeoflife.org/curator).
+If you are submitting trees, you are encouraged to read [the tree submission documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Submitting-phylogenies-to-Open-Tree-of-Life) first.
 
 ### Supertree browser
 
-Start the supertree browser web application [here](https://tree.opentreeoflife.org/).  For a description of how the supertree was made, see [this article](http://dx.doi.org/10.1073/pnas.1423041112).
+Start the supertree browser web application [here](https://tree.opentreeoflife.org/).  For a description of how the supertree was made, see the article ["Synthesis of phylogeny and taxonomy into a comprehensive tree of life"](http://dx.doi.org/10.1073/pnas.1423041112).
 
-## Documentation for user-programmers
+### Reference taxonomy browser
+
+[Reference taxonomy browser](https://tree.opentreeoflife.org/taxonomy/browse?id=93302).
+
+## Documentation for programmers using the phylesystem and Open Tree services
 
 There is a web API that enables access to the corpus, and provides other services.
 
@@ -35,7 +39,7 @@ The main software functions are:
 * supertree methods ([treemachine](../../treemachine) repo, [propinquity](https://github.com/mtholder/propinquity) repo) for making an overall "tree of life" 
 * reference taxonomy construction ([reference-taxonomy](../../reference-taxonomy) repo) and taxonomic name resolver ([taxomachine](../../taxomachine) repo)
 
-The germinator repository (and its wiki) holds code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
+The germinator repository and its wiki hold code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
 
 For a list of the repositories with a brief description of each, see [here](http://opentreeoflife.github.io/).
 
