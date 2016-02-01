@@ -6,16 +6,16 @@ The web application for adding trees to the corpus is accessed [here](https://tr
 
 The software is divided into subsystems, each of which has its own github repository.  The germinator repository (and its wiki) holds code, tests, and documentation that relate subsystems to one another, or otherwise don't belong to any particular subsystem.
 
-The overall software functions, with links to repositories, are: 
+The overall software functions are: 
 
-* corpus [management](../../peyotl), [access](../../phylesystem-api), and [indexing](../../oti) (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
-* [user-facing web application for tree curation](../../opentree)
-* supertree methods ([treemachine](../../treemachine), [propinquity](https://github.com/mtholder/propinquity)) for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112) and [tree browser web application](https://tree.opentreeoflife.org/))
-* [reference taxonomy](../../reference-taxonomy)
+* corpus management ([peyotl](../../peyotl) repo), access ([phylesystem-api](../../phylesystem-api) repo), and indexing ([oti](../../oti) repo) (see [article](http://dx.doi.org/10.1093/bioinformatics/btv276))
+* user-facing web application for tree curation ([opentree](../../opentree) repo)
+* supertree methods ([treemachine](../../treemachine) repo, [propinquity](https://github.com/mtholder/propinquity) repo) for making an overall "tree of life" (see [article](http://dx.doi.org/10.1073/pnas.1423041112) and [tree browser web application](https://tree.opentreeoflife.org/))
+* reference taxonomy construction ([reference-taxonomy](../../reference-taxonomy) repo) and name resolver ([taxomachine](../../taxomachine) repo)
 
 For a list of the repositories with a brief description of each, see [here](http://opentreeoflife.github.io/).
 
-Some of the system-wide documentation of the kind that properly belongs in the germinator repository is currently housed in the [opentree repository wiki](https://github.com/OpenTreeOfLife/opentree/wiki), for historical reasons. The opentree repository holds the code for the web application, but many of these documents cover topics far beyond the web app. It is intended that these documents will move to the germinator repository eventually.
+Some of the system-wide documentation of the kind that properly belongs in the germinator repository is currently housed in the [opentree repository wiki](https://github.com/OpenTreeOfLife/opentree/wiki), for historical reasons. Many of these documents cover topics far beyond the web app. It is intended that these documents will move to the germinator repository eventually.
 
 The '[deployment system](https://github.com/OpenTreeOfLife/opentree/tree/master/deploy)' is also in the opentree repository and needs to be moved here.
 
@@ -41,6 +41,8 @@ Each tree belongs to a published studies, so trees belonging to a study are coll
 [Downloads](http://files.opentreeoflife.org/ott/)
 
 ## Internal documentation
+
+[API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
 
 [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
 
