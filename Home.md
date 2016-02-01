@@ -16,6 +16,16 @@ Some of the system-wide documentation of the kind that properly belongs in the g
 
 The '[deployment system](https://github.com/OpenTreeOfLife/opentree/tree/master/deploy)' is also in the opentree repository and needs to be moved here.
 
+## API user documentation
+
+[API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)
+
+[Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)
+
 ## Nexson
 
 Each tree belongs to a published studies, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture. It's derived from [NeXML](http://nexml.org/) and is documented [here](https://www.google.com/url?q=https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON&sa=D&ust=1454095658918000&usg=AFQjCNGSkO6252buCGIwZk-QwdkDBXrW0w).
+
+## Reference taxonomy
+
+[Reference taxonomy (OTT)](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki)
