@@ -26,9 +26,12 @@ There is a web API that enables access to the corpus, and provides other service
 
 There are also some libraries for working with opentree in various languages (service bindings and wrappers, etc.)
 
-* [Libraries documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.))
-
 * [The peyotl phylesystem management library](http://opentreeoflife.github.io/peyotl/) - you can use it with your own local clone of phylesystem
+
+* [rotl](https://github.com/ropensci/rotl) - an R package that wraps the OpenTree APIs
+
+* [Other libraries](https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.)) - packages in R, python, and Ruby developed at a 2014 hackathon
+
 
 ## Software overview
 
