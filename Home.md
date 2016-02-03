@@ -7,6 +7,7 @@ This page is an annotated directory of documentation, software, and other produc
 ## General
 
 * ['About' page](https://tree.opentreeoflife.org/about/open-tree-of-life) - general information about the project, with a list of personnel and further links.
+* [Contact page](https://tree.opentreeoflife.org/contact) - with links to mailing lists and IRC
 * ["Synthesis of phylogeny and taxonomy into a comprehensive tree of life"](http://dx.doi.org/10.1073/pnas.1423041112) - article describing the project.
 
 ## Web applications
@@ -31,8 +32,9 @@ This page is an annotated directory of documentation, software, and other produc
     * [Other libraries](https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.)) - packages in R, python, and Ruby developed at a 2014 hackathon
     * [The peyotl phylesystem management library](http://opentreeoflife.github.io/peyotl/) - you can use it with your own local clone of phylesystem
 
-## Software internals
+## System internals
 
+* [Repository list](http://opentreeoflife.github.io/) - a more complete list of the repositories with a brief description of each
 * Phylesystem management
     * [Article on the design of phylesystem](http://dx.doi.org/10.1093/bioinformatics/btv276))
     * [peyotl](../../peyotl) - library for phylesystem access and update
@@ -41,25 +43,25 @@ This page is an annotated directory of documentation, software, and other produc
     * [oti](../../oti) - phylesystem indexing
     * [Nexson file format](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON) - each tree belongs to a published study, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture.
     * [NeXML](http://nexml.org/) - XML document format on which Nexson is based.
+    * [Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering) prepared in advance of implementing the phylesystem
 * [Web application for tree curation](../../opentree) repo)
+    * [Phylografter (tree curation) user interviews](https://github.com/OpenTreeOfLife/opentree/wiki/Phylografter-user-interviews)
 * Supertree construction methods
     * [treemachine](../../treemachine) - used to create the draft trees up to draftversion4
-    * [propinquity](https://github.com/mtholder/propinquity) - new method under development 
-* Reference taxonomy 
+    * [propinquity](https://github.com/mtholder/propinquity) - new method under development
+    * [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
+    * [Phylogenetic graph for finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
+* Reference taxonomy
     * [reference-taxonomy](../../reference-taxonomy) - taxonomy construction ("smasher")
     * [reference-taxonomy wiki](../../reference-taxonomy/wiki) - taxonomy documentation
     * [taxomachine](../../taxomachine) - taxonomic name resolver (TNRS)
     * [Taxonomy downloads](http://files.opentreeoflife.org/ott/)
+* System integration
+    * [germinator](../) - the germinator repository and its wiki hold code, tests, and documentation that relate subsystems to one another, or that otherwise don't belong to any particular subsystem
+    * [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/add-deploy/deploy/README.md)
+    * [Web API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
+    * [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
 
-* [germinator](../) - the germinator repository and its wiki hold code, tests, and documentation that relate subsystems to one another, or that otherwise don't belong to any particular subsystem.
-* [Repository list](http://opentreeoflife.github.io/) - a more complete list of the repositories with a brief description of each
 
-### Miscellaneous internal documentation
 
-* [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/add-deploy/deploy/README.md)
-* [Web API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
-* [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
-* [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
-* [Phylografter (tree curation) user interviews](https://github.com/OpenTreeOfLife/opentree/wiki/Phylografter-user-interviews)
-* [Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering) prepared in advance of implementing the phylesystem
-* [Phylogenetic graph for finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
+
