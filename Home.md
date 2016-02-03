@@ -32,6 +32,9 @@ This page is an annotated directory of documentation, software, and other produc
     * [rotl](https://github.com/ropensci/rotl) - an R package that wraps the OpenTree APIs
     * [Other libraries](https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.)) - packages in R, python, and Ruby developed at a 2014 hackathon
     * [The peyotl phylesystem management library](http://opentreeoflife.github.io/peyotl/) - you can use it with your own local clone of phylesystem
+* Static files
+    * [Supertree downloads](http://files.opentreeoflife.org/trees)
+    * [Taxonomy downloads](http://files.opentreeoflife.org/ott/)
 
 ## System internals
 
