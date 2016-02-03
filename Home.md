@@ -59,7 +59,7 @@ This page is an annotated directory of documentation, software, and other produc
 * System integration
     * [germinator](../) - the germinator repository and its wiki hold code, tests, and documentation that relate subsystems to one another, or that otherwise don't belong to any single subsystem
     * [Web API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
-    * [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/add-deploy/deploy/README.md)
+    * [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/master/deploy/README.md)
     * [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
 
 
