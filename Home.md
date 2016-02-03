@@ -44,7 +44,7 @@ This page is an annotated directory of documentation, software, and other produc
     * [Nexson file format](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON) - each tree belongs to a published study, so trees belonging to a study are collected together into a 'Nexson file' for the study.  The Nexson format is central to the architecture.
     * [NeXML](http://nexml.org/) - XML document format on which Nexson is based.
     * [Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering) prepared in advance of implementing the phylesystem
-* [Web application for tree curation](../../opentree) repo)
+* [opentree](../../opentree) - web application for tree curation and supertree browsing
     * [Phylografter (tree curation) user interviews](https://github.com/OpenTreeOfLife/opentree/wiki/Phylografter-user-interviews)
 * Supertree construction methods
     * [treemachine](../../treemachine) - used to create the draft trees up to draftversion4
@@ -57,9 +57,9 @@ This page is an annotated directory of documentation, software, and other produc
     * [taxomachine](../../taxomachine) - taxonomic name resolver (TNRS)
     * [Taxonomy downloads](http://files.opentreeoflife.org/ott/)
 * System integration
-    * [germinator](../) - the germinator repository and its wiki hold code, tests, and documentation that relate subsystems to one another, or that otherwise don't belong to any particular subsystem
-    * [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/add-deploy/deploy/README.md)
+    * [germinator](../) - the germinator repository and its wiki hold code, tests, and documentation that relate subsystems to one another, or that otherwise don't belong to any single subsystem
     * [Web API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
+    * [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/add-deploy/deploy/README.md)
     * [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
 
 
