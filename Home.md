@@ -36,7 +36,7 @@ This page is an annotated directory of documentation, software, and other produc
 
 * [Repository list](http://opentreeoflife.github.io/) - a more complete list of the repositories with a brief description of each
 * Phylesystem management
-    * [Article on the design of phylesystem](http://dx.doi.org/10.1093/bioinformatics/btv276))
+    * [Article on the design of phylesystem](http://dx.doi.org/10.1093/bioinformatics/btv276)
     * [peyotl](../../peyotl) - library for phylesystem access and update
         * [peyotl documentation](http://opentreeoflife.github.io/peyotl/)
     * [phylesystem-api](../../phylesystem-api) - Web API for access
