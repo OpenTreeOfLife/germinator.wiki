@@ -21,3 +21,9 @@ Congruence may be further classified as follows:
 In the case of N resolves N', we are usually interested in the smallest N’ that N resolves (or the largest N that resolves N’), since other cases of resolution follow from that one in uninteresting ways. (One might even want a name for this relation: N’ is the shallowest (smallest, least deep) node that N resolves.)
 
 S(N) is [elsewhere](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md#input-tree-edge-bijection-support) written L(N) ∩ L(t’).
+
+Related: RCC-5 articulations, e.g. see [this article](http://dx.doi.org/10.1371/journal.pone.0118247)
+
+Predecessor documents:
+* [google doc on conflict analysis](https://docs.google.com/document/d/1XwOg7em3P2y01L875JsaQLh7qmfxq1YPCkYP4P5xVAE/edit#)
+* [synthesis annotations proposal](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3#conflict-api-response-node-fields)
