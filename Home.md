@@ -9,6 +9,7 @@ This page is an annotated directory of documentation, software, and other produc
 * ['About' page](https://tree.opentreeoflife.org/about/open-tree-of-life) - general information about the project, with a list of personnel and further links.
 * [Contact page](https://tree.opentreeoflife.org/contact) - with links to mailing lists and IRC
 * ["Synthesis of phylogeny and taxonomy into a comprehensive tree of life"](http://dx.doi.org/10.1073/pnas.1423041112) - article describing the project.
+* [Project blog](http://blog.opentreeoflife.org/)
 * [First grant proposal](http://opentree.wikispaces.com/Grant+Proposal)
 * [Trello board for software development](https://trello.com/board/software/4fb665cce706648863c3cc90) - probably quite rusty
 
