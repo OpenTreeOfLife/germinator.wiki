@@ -15,8 +15,9 @@ N _conflicts with_ N’ if S(N) and S(N’) have a nonempty intersection, and ne
 N and N’ are _independent_ if S(N) and S(N’) do not intersect.
 
 Congruence may be further classified as follows:
-N _supports_ N’ if (1) N and N’ are congruent and (2) N is the only node in t congruent with N’ (should be equivalent to definition [here](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md#input-tree-edge-bijection-support))
-N _supports a path_ containing N’ if (1) N and N’ are congruent and (2) N’ is only one of two or more nodes in t’ that N is congruent to (the reverse relation here is called partial_path_of.)
+N _supports_ N’ if (1) N and N’ are congruent and (2) N is the only node in t congruent with N’ (should be equivalent to the definition [here](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md#input-tree-edge-bijection-support))
+N _supports a path_ containing N’ if (1) N and N’ are congruent and (2) N’ is only one of two or more nodes in t’ that N is congruent to (the reverse relation [here](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3#conflict-api-response-node-fields) is called partial_path_of.)
 
-In the case of resolution, we are usually interested in the smallest N’ that N resolves (or the largest N that resolves N’), since other cases of resolution follow from that one in uninteresting ways. (One might even want a name for this relation: N’ is the shallowest (smallest, least deep) node that N resolves.)
+In the case of N resolves N', we are usually interested in the smallest N’ that N resolves (or the largest N that resolves N’), since other cases of resolution follow from that one in uninteresting ways. (One might even want a name for this relation: N’ is the shallowest (smallest, least deep) node that N resolves.)
 
+S(N) is [elsewhere](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md#input-tree-edge-bijection-support) written L(N) ∩ L(t’).
