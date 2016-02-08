@@ -79,47 +79,6 @@ Then teach the system about available backports:
 
 Then install per commands in section after next.
 
-## Allowing installation of unstable packages
-
-**THERE IS NOW A BACKPORT. SKIP THIS SECTION.** In the future, Java 8 should be available in jessie-backports, but that day is not yet.  For now we have to get it from the unstable branch of Debian.
-
-We're going to add the unstable branch to /etc/apt/sources.list, but before doing so, we need to create an /etc/apt/preferences file that states our preference for stable packages over unstable ones.
-
-Following is the /etc/apt/preferences to be installed:
-
-    Package: *
-    Pin: release n=jessie
-    Pin-Priority: 700
-
-    Package: *
-    Pin: release a=unstable
-    Pin-Priority: 10
-
-10 means give lower priority to unstable than to whatever is installed (which gets a priority of 100).
-
-Then add unstable to /etc/apt/sources.list by adding these lines to the end of that file:
-
-    #Unstable
-    deb http://cloudfront.debian.net/debian unstable main
-    deb-src http://cloudfront.debian.net/debian unstable main
-
-Update the local packages database:
-
-    sudo apt-get update
-
-These changes are performed by the add-unstable.sh script, which can be transferred manually and then executed using bash.
-
-If we upgrade or install a package that's in jessie, we would prefer to get the stable version - we don't want to clobber a stable package with an unstable one when we upgrade.  This can be tested as follows:
-
-    apt-cache policy openjdk-7-jre
-    apt-cache policy openjdk-8-jre
-
-For openjdk-7-jre, unstable should have a lower priority than jessie (500 vs. 700).  For openjdk-8-jre, there will be no jessie version, only the low-priority unstable version.
-
-An upgrade at this point should do nothing.  Check that this is the case:
-
-    apt-get --dry-run upgrade
-
 ## Installing Java 8
 
 The deployment system will do this.
@@ -129,7 +88,7 @@ The deployment system will do this.
 
 If Java 7 was installed previously, you will need to change the main 'java' and 'javac' commands to point to Java 8:
 
-    update-java-alternatives -s java-1.8.0-openjdk-amd64
+    sudo /usr/sbin/update-java-alternatives -s java-1.8.0-openjdk-amd64
 
 ## Setting the time zone to UTC
 
