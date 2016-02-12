@@ -4,7 +4,7 @@ There is an unadvertised API method (treemachine/getSyntheticTree) that delivers
 
 (Copied from a google doc)
 
-See http://phylo.bio.ku.edu/ot/getSyntheticTree-out.json for an example for the root, and http://phylo.bio.ku.edu/ot/getSyntheticTree-11-out.json for a call to a node that has a non-empty pathToRoot).
+See http://phylo.bio.ku.edu/ot/getSyntheticTree-out.json for a version 2 example for the root, and http://phylo.bio.ku.edu/ot/getSyntheticTree-11-out.json for a version 2 example of a node that has a non-empty `pathToRoot`).
 
 An ArguSON payload is a set of nested JSON object reflecting the nesting structure of the synthetic tree.  The top-level JSON object corresponds to the requested node.
 
