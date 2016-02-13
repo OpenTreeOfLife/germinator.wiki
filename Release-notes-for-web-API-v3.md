@@ -1,5 +1,9 @@
 _this is work in progress_
 
+This page gives information for users of the Open Tree of Life v2 web API regarding the transition to v3.
+
+Full documentation for the v3 web API is here: [[Open-Tree-of-Life-Web-APIs]]
+
 ## Discontinued features:
 
 * all graph/ methods are discontinued, not available even under their v2/ URLs, with no replacement
