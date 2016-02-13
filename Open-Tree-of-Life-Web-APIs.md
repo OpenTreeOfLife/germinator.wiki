@@ -12,6 +12,5 @@ Actually maybe the 'v3' shouldn't be part of the page names.
 * [[Synthetic tree API v3]]  - synthetic tree services
 * [[Taxonomy API v3]]
 * [[Tree collections API v3]]  - tree collections
-* [[Conflict API v3]]  - tree/tree comparison (need to figure out name and calling conventions)
 
 Maybe list all of the methods here in this file, with hyperlinks to individual method descriptions (in the other files)?
