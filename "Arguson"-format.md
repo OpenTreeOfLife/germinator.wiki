@@ -28,9 +28,8 @@ The “top level” ArguSON node object in a web service call will also have:
 * `path_to_root` (v2: `pathToRoot`) ordered list of brief node info objects (see below) - lineage from parent (first) to root (last).
 * `source_to_meta_map` (v2: `sourceToMetaMap`) key value mapping - For trees, the three fields of each value are `tree_id`, `study_id`, and `git_sha` (the SHA for the study).  When the key is `"taxonomy"` the value has a `version` property.
 
-A "brief" node object in the `path_to_root` list is an object with just the “core” properties (it lacks `children`, `has_children` (which is not needed because it is obviously true), and `leaves_in_view` properties) except that these nodes have:
+A "brief" node object in the `path_to_root` list is an object with just the “core” properties (it lacks `children`, `has_children` (which is not needed because it is obviously true), and `leaves_in_view` properties).  In v2 these nodes had:
 
 * (v2: `supporting_sources` instead of the `supported_by` property of a full ArguSON - in v3, just use `supported_by`)
-* `uniqname` string - from taxonomy column of same name (question: not clear why this would be in the brief node but not in non-brief nodes.  it should be in both or neither.  if not used by tree browser, I suggest neither.  if it is used, then maybe it should be optional when the `uniqname` is the same as the `name`.)
-
+* (v2: `uniqname` string - from `uniqname` taxonomy column.  Not used.  I propose to remove it.)
 
