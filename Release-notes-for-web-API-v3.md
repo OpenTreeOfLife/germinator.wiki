@@ -2,7 +2,7 @@ _this is work in progress_
 
 This page gives information for users of the Open Tree of Life v2 web API regarding the transition to v3.
 
-Full documentation for the v3 web API is here: [[Open-Tree-of-Life-Web-APIs]]
+Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 ## Discontinued features
 
@@ -10,7 +10,7 @@ Full documentation for the v3 web API is here: [[Open-Tree-of-Life-Web-APIs]]
 
 ## Incompatible changes in parameters and results
 
-* Aynthetic tree node ids are written as strings instead of integers
+* Synthetic tree node ids are written as strings instead of integers
 
 ## New features
 
