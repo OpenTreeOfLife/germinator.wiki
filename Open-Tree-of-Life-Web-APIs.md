@@ -1,6 +1,12 @@
 public v3 web APIs - in progress
 
-not sure whether it's singular or plural
+not sure whether API is singular or plural
 
-[doc plan](https://docs.google.com/document/d/17cGJMHBUpofow8-f9ezMyNnMhAwS33xkGlUwicsKNVM/edit#)
+[V3 documentation plan](https://docs.google.com/document/d/17cGJMHBUpofow8-f9ezMyNnMhAwS33xkGlUwicsKNVM/edit#)
 
+* [[Studies API v3]]  - corpus access (phylesystem methods)
+* [[TNRS API v3]]   - taxonomic name resolution
+* [[Synthetic tree API v3]]  - synthetic tree services
+* [[Taxonomy API v3]]
+* [[Collections API v3]]  - tree collections
+* [[Conflict API v3]]  - tree/tree comparison (need to figure out name and calling conventions)
