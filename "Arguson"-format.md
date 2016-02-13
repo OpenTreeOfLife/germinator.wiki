@@ -23,7 +23,7 @@ The core properties of an ArguSON node are:
 The tree-structure-conveying properties are:
 
 * either a `children` list of node objects, or `has_children` (v2: `hasChildren`) boolean  (if the node is in the last level of ArguSON nodes returned),
-* `new name?` (v2: `nleaves`) int - note:  This is not the number of leaves in the synthetic tree under this node, just in this pruned ArguSON sub graph.
+* `leaves_in_view` (v2: `nleaves`) int - note:  This is not the number of leaves in the synthetic tree under this node, just in this pruned ArguSON sub graph.
 
 The “top level” ArguSON node object in a web service call will also have:
 
@@ -31,7 +31,7 @@ The “top level” ArguSON node object in a web service call will also have:
 * `path_to_root` (v2: `pathToRoot`) - ordered list of brief node info objects (see below) from parent (first) to root (last).
 * `source_to_meta_map` (v2: `sourceToMetaMap`) key value mapping. For studies the 3 fields of each value are `git_sha`, `tree_id`, and `study_id`.  When the key is `"taxonomy"` it has a `version` property.
 
-A brief node object in the `path_to_root` list is an object with just the “core” properties (it lacks `children`, `has_children` (which is not needed because it is obviously true), and `nleaves (replacement)` properties) except that these nodes have:
+A brief node object in the `path_to_root` list is an object with just the “core” properties (it lacks `children`, `has_children` (which is not needed because it is obviously true), and `leaves_in_view` properties) except that these nodes have:
 
 * (v2: `supporting_sources` instead of the `supported_by` property of a full ArguSON - in v3, use `supported_by`)
 * `uniqname` string from taxonomy column of same name
