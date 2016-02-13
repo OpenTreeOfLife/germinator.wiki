@@ -33,3 +33,4 @@ A "brief" node object in the `path_to_root` list is an object with just the “c
 * (v2: `supporting_sources` instead of the `supported_by` property of a full ArguSON - in v3, just use `supported_by`)
 * (v2: `uniqname` string - from `uniqname` taxonomy column.  Not used.  I propose to remove it.)
 
+???? What abut `source_id_map` - sourceToMetaMap  - need documentation
