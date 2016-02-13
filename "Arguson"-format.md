@@ -14,7 +14,7 @@ The core properties of an ArguSON node object are:
 * `supported_by` (v2: `supportedBy`) - list of strings. Each string is either “taxonomy” or an opaque key into the `sourceToMetaMap` object.
 * `ott_id` (v2: `ottId`) optional string.  This is redundant with `node_id` in that if if `node_id` has the form `"ott1234"` then `ott_id` will be `"1234"`, but I think it's a good idea if clients don't need to know this convention.
 * `name` optional string - taxonomic name, if any
-* `tax_sources` optional list of string - list of taxonomic sources e.g. `["ncbi:123", "h2007:", "http://dx.doi.org/10.1186/1471-2148-14-23"]`.  Each source is given as an RDFa [CURIEorURI](https://www.w3.org/TR/2011/WD-rdfa-core-20110331/#dfn-curieoruri). (v2: `taxSource` string - comma-separated sequence of taxonomic sources)
+* `tax_sources` optional list of string - list of taxonomic sources e.g. `["ncbi:123", "h2007:", "http://dx.doi.org/10.1186/1471-2148-14-23"]`.  Each source is given as an RDFa [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#dfn-curieoriri).  See also [here](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Interim-taxonomy-file-format). (v2: `taxSource` string - comma-separated sequence of taxonomic sources)
 * `tax_rank` (v2: `taxRank`) optional string - taxonomic rank, e.g. "species"
 
 The tree-structure-conveying properties are:
