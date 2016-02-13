@@ -2,7 +2,8 @@ public v3 web APIs - in progress
 
 not sure whether API is singular or plural
 
-[V3 documentation plan](https://docs.google.com/document/d/17cGJMHBUpofow8-f9ezMyNnMhAwS33xkGlUwicsKNVM/edit#)
+* [[Release notes for web API v3]] for users of v2
+* [V3 documentation plan](https://docs.google.com/document/d/17cGJMHBUpofow8-f9ezMyNnMhAwS33xkGlUwicsKNVM/edit#)
 
 Actually maybe the 'v3' shouldn't be part of the page names.
 
@@ -12,3 +13,5 @@ Actually maybe the 'v3' shouldn't be part of the page names.
 * [[Taxonomy API v3]]
 * [[Collections API v3]]  - tree collections
 * [[Conflict API v3]]  - tree/tree comparison (need to figure out name and calling conventions)
+
+Maybe list all of the methods here in this file, with hyperlinks to individual method descriptions (in the other files)?
