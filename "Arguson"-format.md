@@ -8,17 +8,14 @@ See http://phylo.bio.ku.edu/ot/getSyntheticTree-out.json for a version 2 example
 
 An ArguSON payload is a set of nested JSON object reflecting the nesting structure of the synthetic tree.  The top-level JSON object corresponds to the requested node.
 
-The core properties of an ArguSON node are:
+The core properties of an ArguSON node object are:
 
-* `name` - string
-* `node_id` - string node id (document me)
-* v2: `nodeid` - integer neo4j node ID  - support discontinued on v3 release
-* `tax_sources` - list of taxonomic sources e.g. ["ncbi:123", "gbif:456"].  Each source string is an RDFa [CURIEorURI](https://www.w3.org/TR/2011/WD-rdfa-core-20110331/#dfn-curieoruri).
-* v2: `taxSource` - string. comma-separated sequence of taxonomic sources e.g. `"ncbi:123,gbif:456"
-* `tax_rank` - taxonomic rank as a string, e.g. "species".  Optional
-* v2: `taxRank` - optional string
-* v2: `ottId` - optional string
+* `node_id` string - id of synthetic tree node (v2: `nodeid` integer - neo4j node ID)
 * `supported_by` (v2: `supportedBy`) - list of strings. Each string is either “taxonomy” or an opaque key into the `sourceToMetaMap` object.
+* `ott_id` (v2: `ottId`) optional string
+* `name` optional string - taxonomic name, if any
+* `tax_sources` optional list of string - list of taxonomic sources e.g. ["ncbi:123", "gbif:456"].  Each source is given as an RDFa [CURIEorURI](https://www.w3.org/TR/2011/WD-rdfa-core-20110331/#dfn-curieoruri). (v2: `taxSource` string - comma-separated sequence of taxonomic sources)
+* `tax_rank` (v2: `taxRank`) optional string - taxonomic rank, e.g. "species"
 
 The tree-structure-conveying properties are:
 
@@ -28,12 +25,12 @@ The tree-structure-conveying properties are:
 The “top level” ArguSON node object in a web service call will also have:
 
 * `max_node_depth` (v2: `maxnodedepth`) int - info on the pruning level
-* `path_to_root` (v2: `pathToRoot`) - ordered list of brief node info objects (see below) from parent (first) to root (last).
-* `source_to_meta_map` (v2: `sourceToMetaMap`) key value mapping. For studies the 3 fields of each value are `git_sha`, `tree_id`, and `study_id`.  When the key is `"taxonomy"` it has a `version` property.
+* `path_to_root` (v2: `pathToRoot`) ordered list of brief node info objects (see below) - lineage from parent (first) to root (last).
+* `source_to_meta_map` (v2: `sourceToMetaMap`) key value mapping - For trees, the three fields of each value are `tree_id`, `study_id`, and `git_sha` (the SHA for the study).  When the key is `"taxonomy"` the value has a `version` property.
 
-A brief node object in the `path_to_root` list is an object with just the “core” properties (it lacks `children`, `has_children` (which is not needed because it is obviously true), and `leaves_in_view` properties) except that these nodes have:
+A "brief" node object in the `path_to_root` list is an object with just the “core” properties (it lacks `children`, `has_children` (which is not needed because it is obviously true), and `leaves_in_view` properties) except that these nodes have:
 
-* (v2: `supporting_sources` instead of the `supported_by` property of a full ArguSON - in v3, use `supported_by`)
-* `uniqname` string from taxonomy column of same name
+* (v2: `supporting_sources` instead of the `supported_by` property of a full ArguSON - in v3, just use `supported_by`)
+* `uniqname` string - from taxonomy column of same name
 
 
