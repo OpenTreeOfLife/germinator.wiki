@@ -1,15 +1,20 @@
-WORK IN PROGRESS
+_this is work in progress_
 
-* all graph/ methods are discontinued, not available (even under their v2/ URLs)
+## Discontinued features:
+
+* all graph/ methods are discontinued, not available even under their v2/ URLs, with no replacement
+
+## Incompatible changes in parameters and results
+
 * synthetic tree node ids are written as strings instead of integers
 
-### NEW FEATURES:
+## New features
 
 * `include_children` boolean parameter to taxonomy/taxon and `children` (list of taxon descriptions similar to `include_lineage`) in result
 
-### WE ARE CONSIDERING:
+## Things we are considering
 
 * parameter and output field names normalized.
     * "ott_id" rather than "ottID" (in taxonomy/taxon)
     * "tax_rank" rather than "rank" (in taxonomy/taxon)
-* what else?
+* what else?  see [google doc](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.4ivkyme9dyfw)
