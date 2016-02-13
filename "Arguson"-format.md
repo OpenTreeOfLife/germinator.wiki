@@ -12,7 +12,7 @@ The core properties of an ArguSON node object are:
 
 * `node_id` string - id of synthetic tree node (v2: `nodeid` integer - neo4j node ID)
 * `supported_by` (v2: `supportedBy`) - list of strings. Each string is either “taxonomy” or an opaque key into the `sourceToMetaMap` object.
-* `ott_id` (v2: `ottId`) optional string.  This is redundant with `node_id` in that if if `node_id` has the form `ott`_nnnn_ then `ott_id` will be _nnnn_, but I think it's a good idea if clients don't need to know this convention.
+* `ott_id` (v2: `ottId`) optional string.  This is redundant with `node_id` in that if if `node_id` has the form `"ott1234"` then `ott_id` will be `"1234"`, but I think it's a good idea if clients don't need to know this convention.
 * `name` optional string - taxonomic name, if any
 * `tax_sources` optional list of string - list of taxonomic sources e.g. `["ncbi:123", "h2007:", "http://dx.doi.org/10.1186/1471-2148-14-23"].  Each source is given as an RDFa [CURIEorURI](https://www.w3.org/TR/2011/WD-rdfa-core-20110331/#dfn-curieoruri). (v2: `taxSource` string - comma-separated sequence of taxonomic sources)
 * `tax_rank` (v2: `taxRank`) optional string - taxonomic rank, e.g. "species"
@@ -20,7 +20,7 @@ The core properties of an ArguSON node object are:
 The tree-structure-conveying properties are:
 
 * either a `children` list of node objects, or `has_children` (v2: `hasChildren`) boolean  (if the node is in the last level of ArguSON nodes returned),
-* `leaves_in_view` (v2: `nleaves`) int - note:  This is not the number of leaves in the synthetic tree under this node, just in this pruned ArguSON sub graph.
+* `leaves_in_view` (v2: `nleaves`) int - note:  This is not the number of leaves in the synthetic tree under this node, just in this pruned ArguSON subtree in this ArguSON document.
 
 The “top level” ArguSON node object in a web service call will also have:
 
