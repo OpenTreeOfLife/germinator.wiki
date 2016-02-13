@@ -31,6 +31,6 @@ The “top level” ArguSON node object in a web service call will also have:
 A "brief" node object in the `path_to_root` list is an object with just the “core” properties (it lacks `children`, `has_children` (which is not needed because it is obviously true), and `leaves_in_view` properties) except that these nodes have:
 
 * (v2: `supporting_sources` instead of the `supported_by` property of a full ArguSON - in v3, just use `supported_by`)
-* `uniqname` string - from taxonomy column of same name
+* `uniqname` string - from taxonomy column of same name (question: not clear why this would be in the brief node but not in non-brief nodes.  it should be in both or neither.  if not used by tree browser, I suggest neither.  if it is used, then maybe it should be optional when the `uniqname` is the same as the `name`.)
 
 
