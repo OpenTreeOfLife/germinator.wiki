@@ -48,7 +48,7 @@ $ curl -X POST https://api.opentreeoflife.org/v2/tree_of_life/about -H "content-
   "root_taxon_name" : "cellular organisms",
   "num_source_studies" : 477,
   "root_node_id" : "ott60302",    # in v2 this was an integer
-  "root_ott_id" : 93302
+  "root_ott_id" : 60302
 }
 ```
 
