@@ -21,4 +21,6 @@ Full documentation for the v3 web API is here: [[Open-Tree-of-Life-Web-APIs]]
 * parameter and output field names normalized.
     * "ott_id" rather than "ottID" (in taxonomy/taxon) and "ot:ottId" (in tnrs/ methods)
     * "tax_rank" rather than "rank" (in taxonomy/taxon)
+    * "name" or "tax_name" rather than "ot:ottTaxonName" (Arguson currently uses "name")
+    * but note that the phylesystem methods use camelCase ... that's unfortunate
 * what else?  see [google doc](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.4ivkyme9dyfw)
