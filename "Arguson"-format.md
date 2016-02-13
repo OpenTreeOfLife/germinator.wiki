@@ -14,7 +14,7 @@ The core properties of an ArguSON node object are:
 * `supported_by` (v2: `supportedBy`) - list of strings. Each string is either “taxonomy” or an opaque key into the `sourceToMetaMap` object.
 * `ott_id` (v2: `ottId`) optional string
 * `name` optional string - taxonomic name, if any
-* `tax_sources` optional list of string - list of taxonomic sources e.g. ["ncbi:123", "gbif:456"].  Each source is given as an RDFa [CURIEorURI](https://www.w3.org/TR/2011/WD-rdfa-core-20110331/#dfn-curieoruri). (v2: `taxSource` string - comma-separated sequence of taxonomic sources)
+* `tax_sources` optional list of string - list of taxonomic sources e.g. `["ncbi:123", "h2007:", "http://dx.doi.org/10.1186/1471-2148-14-23"].  Each source is given as an RDFa [CURIEorURI](https://www.w3.org/TR/2011/WD-rdfa-core-20110331/#dfn-curieoruri). (v2: `taxSource` string - comma-separated sequence of taxonomic sources)
 * `tax_rank` (v2: `taxRank`) optional string - taxonomic rank, e.g. "species"
 
 The tree-structure-conveying properties are:
