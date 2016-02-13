@@ -19,6 +19,6 @@ Full documentation for the v3 web API is here: [[Open-Tree-of-Life-Web-APIs]]
 ## Things we are considering
 
 * parameter and output field names normalized.
-    * "ott_id" rather than "ottID" (in taxonomy/taxon)
+    * "ott_id" rather than "ottID" (in taxonomy/taxon) and "ot:ottId" (in tnrs/ methods)
     * "tax_rank" rather than "rank" (in taxonomy/taxon)
 * what else?  see [google doc](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.4ivkyme9dyfw)
