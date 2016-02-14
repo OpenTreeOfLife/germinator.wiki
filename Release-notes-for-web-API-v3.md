@@ -37,3 +37,5 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 * advertised conflict report generator
 * new study/tree index (OTI replacement) using GET instead of POST etc.
+
+ArguSON is not necessarily ready for outside users.  Changes to ArguSON are given here: [["Arguson" format]]
