@@ -6,7 +6,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 ## Discontinued features
 
-* All `graph/` methods are discontinued, not available even under their v2/ URLs, with no replacement
+* All `graph/` methods are discontinued, not available even under their v2/ URLs, with no replacement (with the exception of `graph/node_info` which is now `tree_of_life/node_info`)
 
 ## Incompatible changes in parameters and results
 
@@ -16,7 +16,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 * `include_children` boolean parameter to the `taxonomy/taxon` method, and `children` in result (list of taxon descriptions similar to `include_lineage`; compare arguson) 
 
-## Changes under consideration (decisions to be made!)
+## Cosmetic changes under consideration (decisions to be made!)
 
 * Rename `taxonomy/taxon` method to `taxonomy/taxon_info` for consistency with `tree_of_life/node_info`
 * Parameter and output field names normalization:
