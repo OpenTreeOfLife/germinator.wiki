@@ -1,6 +1,6 @@
 _this is work in progress_
 
-This page gives information for users of the Open Tree of Life v2 web API regarding the transition to v3.
+This page gives information for users of the [Open Tree of Life v2 web API](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs) regarding the transition to v3.
 
 Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
