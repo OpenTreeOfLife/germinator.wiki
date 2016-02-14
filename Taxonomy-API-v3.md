@@ -74,16 +74,19 @@ $ curl -X POST https://api.opentreeoflife.org/v2/taxonomy/lica \
   "lica" : {
     "tax_sources" : [ "ncbi:4209", "worms:234044", "gbif:414", "irmng:10011" ],
     "unique_name" : "",
-    "ot:ottId" : 1042120,
+    "ott_id" : 1042120,
     "synonyms" : [ "Asterales" ],
     "flags" : [ ],
     "rank" : "order",
-    "ot:ottTaxonName" : "Asterales",
-    "node_id" : 3468117
+    "name" : "Asterales",
   },
   "ott_ids_not_found" : [ 409712 ]
 }
 ```
+
+v2 to v3 renamings: `ot:ottId` to `ott_id`, maybe `rank` to `tax_rank`, maybe `ot:ottTaxonName` to `name` or `tax_name` (but not `flags` to `tax_flags` ... ?)
+
+`node_id` removed (was taxomachine neo4j node id, unrelated to treemachine neo4j node id)
 
 ### <a name="subtree_taxonomy"></a>subtree (taxonomy)
 
@@ -157,11 +160,10 @@ $ curl -X POST https://api.opentreeoflife.org/v2/taxonomy/taxon \
 {
   "tax_sources" : [ "ncbi:4237", "gbif:3105285", "irmng:1046392" ],
   "unique_name" : "",
-  "ot:ottId" : 515698,
+  "ott_id" : 515698,
   "synonyms" : [ "Barnadesia", "Barnadesia Mutis" ],
   "flags" : [ ],
   "rank" : "genus",
-  "ot:ottTaxonName" : "Barnadesia",
-  "node_id" : 3472412
+  "name" : "Barnadesia",
 }
 ```
