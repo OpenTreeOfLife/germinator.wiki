@@ -11,6 +11,7 @@ Detailed descriptions for each method follow below the summary table.
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/tree_of_life/about`](#about_tree) | POST | Return information about the current draft tree itself. |
+|[`/tree_of_life/node_info`](#node_info) | POST | Return information about a node in the tree. |
 |[`/tree_of_life/mrca`](#mrca) | POST | Return the most recent common ancestor of a set of nodes in the draft tree. |
 |[`/tree_of_life/subtree`](#subtree_tree) | POST | Return the complete subtree below a given node. |
 |[`/tree_of_life/induced_subtree`](#induced_subtree) | POST | Return the induced subtree on the draft tree that relates a set of nodes. |
