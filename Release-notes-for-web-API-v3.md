@@ -12,10 +12,6 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 * Synthetic tree node ids are written as strings instead of integers
 
-## New features
-
-* `include_children` boolean parameter to the `taxonomy/taxon` method, and `children` in result (list of taxon descriptions similar to `include_lineage`; compare arguson) 
-
 ## Cosmetic changes under consideration (decisions to be made!)
 
 * Rename `taxonomy/taxon` method to `taxonomy/taxon_info` for consistency with `tree_of_life/node_info`
@@ -29,6 +25,10 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * It's proposed to split `date` in `tree_of_life/about` into `date_created` and `date_deployed` - are both pieces of information available now?
 * It's been suggested to write `taxon_id` instead of `ott_id`
 * It's been noted that `tree_id` is used in two different ways: for synthetic tree labels (arbitrary strings) and for source tree ids (must be XML ids).  Might be better to have distinct names for the two.
+
+## New features
+
+* `include_children` boolean parameter to the `taxonomy/taxon` method, and `children` in result (list of taxon descriptions similar to `include_lineage`; compare arguson) 
 
 ## New features under consideration
 
