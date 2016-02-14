@@ -14,7 +14,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 ## New features
 
-* `include_children` boolean parameter to taxonomy/taxon and `children` (list of taxon descriptions similar to `include_lineage`) in result
+* `include_children` boolean parameter to the `taxonomy/taxon` method, and `children` in result (list of taxon descriptions similar to `include_lineage`; compare arguson) 
 
 ## Changes / additions under consideration
 
