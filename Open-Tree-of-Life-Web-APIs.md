@@ -8,10 +8,10 @@ This page is under construction and will describe the not-yet-released v3 APIs.
 Table of contents:
 
 * [[Studies API v3]]  - corpus access (phylesystem methods)
-* [[TNRS API v3]]   - taxonomic name resolution
 * [[Synthetic tree API v3]]  - synthetic tree services
+* [[TNRS API v3]]   - taxonomic name resolution
 * [[Taxonomy API v3]]
-* [[Tree collections API v3]]  - tree collections
+* [[Tree collections API v3]]
 
 Maybe list all of the methods here in this file, with hyperlinks to individual method descriptions (in the other files)?
 
