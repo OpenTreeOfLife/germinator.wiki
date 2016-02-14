@@ -53,6 +53,61 @@ $ curl -X POST https://api.opentreeoflife.org/v2/tree_of_life/about -H "content-
 }
 ```
 
+### <a name="node_info"></a>node_info
+
+*Get information about a node in the tree.*
+
+```
+POST    /tree_of_life/node_info
+```
+
+Returns summary information about a node in the graph. The node of interest may be specified using *either* a node id or an taxon id, **but not both**. If the specified node or OTT id is not in the graph, an error will be returned.
+
+##### Parameters:
+
+*Parameters with bold type definitions are required.*
+
+```node_id``` : string<br/>
+The node id of the node of interest. This argument may not be combined with `ott_id`.
+
+```ott_id``` : long<br/>
+The ott id of the node of interest. This argument may not be combined with `node_id`.
+
+```include_lineage``` : boolean<br/>
+Include the ancestral lineage of the node in the draft tree. If this argument is `true`, then a list of all the ancestors of this node in the draft tree, down to the root of the tree itself, will be included in the results. Higher list indices correspond to more inclusive (i.e. deeper) ancestors, with the immediate parent of the specified node occupying position 0 in the list.
+
+*Example command:*
+
+```bash
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "content-type:application/json" -d '{"ott_id":810751}'
+```
+
+*Example result:*    
+```json
+{
+  "tree_id" : "opentree4.0",
+  "num_synth_tips" : 388,
+  "name" : "Trochilidae",
+  "rank" : "family",
+  "ott_id" : 810751,
+  "num_tips" : 388,
+  "tree_sources" : [ {
+    "git_sha" : "",
+    "tree_id" : "",
+    "study_id" : "taxonomy"
+  } ],
+  "tax_sources" : [ "ncbi:9242", "gbif:5289", "irmng:104628" ],
+  "synth_sources" : [ {
+    "git_sha" : "",
+    "tree_id" : "",
+    "study_id" : "taxonomy"
+  } ],
+  "node_id" : "mrcaott14137ott46,
+  "in_synth_tree" : true
+}
+```
+(sorry, what do these things e.g. `tree_sources` and `synth_sources` mean?)
+
 ### <a name="mrca"></a>mrca
 
 *Return the most recent common ancestor of a set of nodes in the draft tree.*
