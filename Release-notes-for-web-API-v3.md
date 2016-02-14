@@ -27,6 +27,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * Rename `taxonomy/lica` method to `taxonomy/mrca`
 * It's proposed to split `date` in `tree_of_life/about` into `date_created` and `date_deployed` - are both pieces of information available now?
 * It's been suggested to write `taxon_id` instead of `ott_id`
+* It's been noted that `tree_id` is used in two different ways: for synthetic tree labels (arbitrary strings) and for source tree ids (must be XML ids).  Might be better to have distinct names for the two.
 
 ## New features under consideration
 
