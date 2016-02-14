@@ -6,7 +6,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 ## Discontinued features
 
-* All graph/ methods are discontinued, not available even under their v2/ URLs, with no replacement
+* All `graph/` methods are discontinued, not available even under their v2/ URLs, with no replacement
 
 ## Incompatible changes in parameters and results
 
