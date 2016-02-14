@@ -24,6 +24,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
     * `name` or `tax_name` rather than `ot:ottTaxonName` (ArguSON currently uses `name`)
     * `tax_sources` instead of `tax_source`
     * `tax_rank` rather than `rank` in `taxonomy/taxon`, or else change `tax_rank` to `rank` ArguSON. Should be consistent
+* In `node_info`, the sources are returned as `tax_sources` whose value is a list of strings
 * Rename `taxonomy/lica` method to `taxonomy/mrca`
 * It's proposed to split `date` in `tree_of_life/about` into `date_created` and `date_deployed` - are both pieces of information available now?
 * It's been suggested to write `taxon_id` instead of `ott_id`
