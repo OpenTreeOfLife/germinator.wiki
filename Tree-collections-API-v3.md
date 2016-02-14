@@ -25,7 +25,7 @@ POST    /collections/find_collections
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/collections/find_collections \
+$ curl -X POST https://api.opentreeoflife.org/v3/collections/find_collections \
 -H "content-type:application/json" -d \
 '{"property":"ot:collectionId","value":"pg_719","verbose":true}'
 ```
@@ -52,7 +52,7 @@ POST    /collections/properties
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/collections/properties
+$ curl -X POST https://api.opentreeoflife.org/v3/collections/properties
 ```
 
 *Example result:*    
@@ -77,7 +77,7 @@ Given an OpenTree userid and "slugified" collection name, return the collection 
 *Example command:*
 
 ```bash
-$ curl https://api.opentreeoflife.org/v2/collection/cdarwin/trees-about-bees
+$ curl https://api.opentreeoflife.org/v3/collection/cdarwin/trees-about-bees
 ```
 
 *Example result:*    
