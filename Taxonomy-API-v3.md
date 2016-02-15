@@ -127,7 +127,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/subtree \
 *Given an ott id, return information about the specified taxon.*
 
 ```
-POST    /taxonomy/taxon
+POST    /taxonomy/taxon_info
 ```
 
 Get information about a known taxon in the taxonomy.
@@ -151,7 +151,7 @@ Provide a list of terminal OTT ids contained by this taxon.
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/taxon \
+$ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/taxon_info \
 -H 'content-type:application/json' -d '{"ott_id":515698}'
 ```
 
