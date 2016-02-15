@@ -1,4 +1,4 @@
-*Copied from v2 doc, to be updated for v3*
+*Copied from v2 doc, in progress of being updated for v3*
 
 
 ## <a name='taxonomy'></a>Taxonomy
@@ -28,7 +28,7 @@ Return metadata and information about the taxonomy itself. Currently the availab
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/taxonomy/about
+$ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/about
 ```
 
 *Example result:*    
@@ -63,7 +63,7 @@ Whether or not to include information about the higher level taxa that include t
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/taxonomy/lica \
+$ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/lica \
 -H 'content-type:application/json' -d \
 '{"ott_ids":[515698,590452,409712,643717]}'
 ```
@@ -111,7 +111,7 @@ The format for the labels. If provided, this must be one of the options: ["name"
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/taxonomy/subtree \
+$ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/subtree \
 -H 'Content-type:application/json' -d '{"ott_id":515698}'
 ```
 
@@ -151,7 +151,7 @@ Provide a list of terminal OTT ids contained by this taxon.
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/taxonomy/taxon \
+$ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/taxon \
 -H 'content-type:application/json' -d '{"ott_id":515698}'
 ```
 
