@@ -1,4 +1,4 @@
-(The following was simply copied from the v2 doc and needs to be reviewed. E.g. should OTT ids be strings? Or should they be changed to integers everywhere else (taxonomy, argus)?)
+(The following was simply copied and modified from the v2 doc and needs to be reviewed. E.g. should OTT ids be strings? Or should they be changed to integers everywhere else (taxonomy, argus)?)
 
 Part of [[Open Tree of Life Web APIs]]
 
@@ -36,7 +36,7 @@ Return a list of source studies
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/tree_of_life/about -H "content-type:application/json"  -d '{"study_list":false}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json"  -d '{"study_list":false}'
 
 ```
 
@@ -132,7 +132,7 @@ A set of ott ids
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/tree_of_life/mrca -H "content-type:application/json" -d '{"ott_ids":[412129, 536234]}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-type:application/json" -d '{"ott_ids":[412129, 536234]}'
 ```
 
 *Example result:*    
@@ -182,7 +182,7 @@ The identifier for the synthesis tree. We currently only support a single draft 
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/tree_of_life/subtree -H "content-type:application/json" -d '{"ott_id":3599390}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/subtree -H "content-type:application/json" -d '{"ott_id":3599390}'
 ```
 
 *Example result:*    
@@ -218,7 +218,7 @@ OTT ids indicating nodes to be used as tips in the induced tree
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/tree_of_life/induced_subtree -H "content-type:application/json" -d '{"ott_ids":[292466, 501678, 267845, 666104, 316878, 102710, 176458]}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/induced_subtree -H "content-type:application/json" -d '{"ott_ids":[292466, 501678, 267845, 666104, 316878, 102710, 176458]}'
 ```
 
 *Example result:*    
