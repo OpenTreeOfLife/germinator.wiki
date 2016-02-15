@@ -35,6 +35,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * Considering: `/studies/all_studies` (list of ids for all studies) - we have the method, just a matter of exposing and documenting it
 * Method for getting a subtree of the synthetic tree (exists, but with odd name and calling convention)
 * Optional argument to `tree_of_life/` methods specifying which synthetic tree to use (currently there's only one, but in future there could be several) (this might already be implemented in tm-lite)
+* If a request cannot be satisfied, an HTTP 4xx response is returned instead of a 200 with `{"error":...}`. (In v2 we have a mix of the two conventions.)
 * what else?  see [google doc](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.4ivkyme9dyfw)
 
 ## Probably not ready yet
