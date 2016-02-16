@@ -63,6 +63,6 @@ Methods for accessing collections - curated lists of study trees from phylesyste
 
 | URL                                        | Summary                |
 | -------------------------------------------|------------------------|
-|[`/collections/find_collections`](#find_collections) | Return a list of collections that match a given property. |
-|[`/collections/properties`](#properties) | Return a list of properties that can be used to search collections. |
-|[`/collection/{OWNER_ID}/{COLLECTION_NAME}`](#collection) | Return a collection. |
+|[`/collections/find_collections`](https://github.com/OpenTreeOfLife/germinator/wiki/Tree-collections-API-v3#find_collections) | Return a list of collections that match a given property. |
+|[`/collections/properties`](https://github.com/OpenTreeOfLife/germinator/wiki/Tree-collections-API-v3##properties) | Return a list of properties that can be used to search collections. |
+|[`/collection/{OWNER_ID}/{COLLECTION_NAME}`](https://github.com/OpenTreeOfLife/germinator/wiki/Tree-collections-API-v3##collection) | Return a collection. |
