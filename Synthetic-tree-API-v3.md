@@ -50,7 +50,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-
 *Example result:*    
 ```json
 {
-  "tree_id" : "opentree4.1",
+  "synth_id" : "opentree4.1",
   "root_node_id" : "ott93302",    # in v2 this was an integer
   "num_source_trees" : 484,
   "date_completed" : "2016-02-09 18:14:43",
