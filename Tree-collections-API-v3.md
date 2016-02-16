@@ -1,3 +1,4 @@
+**_This is draft documentation for the not-yet-released v3 APIs. Maybe you are looking for the [current API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)?_**
 
 Many practical applications using OpenTree data (including [synthesis of the draft tree](http://www.biorxiv.org/content/early/2014/12/05/012260)) begin with a curated collection of trees. A collection is a ranked list of trees, with rationale for each included tree. The code for this API is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api).
 
