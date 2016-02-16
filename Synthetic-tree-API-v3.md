@@ -89,34 +89,53 @@ Include the ancestral lineage of the node in the draft tree. If this argument is
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "content-type:application/json" -d '{"ott_id":810751}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "content-type:application/json" -d '{"ott_id":81461}'
 ```
 
 *Example result:*    
 ```json
 {
-  "tree_id" : "opentree4.0",
-  "num_synth_tips" : 388,
-  "name" : "Trochilidae",
-  "rank" : "family",
-  "ott_id" : 810751,
-  "num_tips" : 388,
-  "tree_sources" : [ {
-    "git_sha" : "",
-    "tree_id" : "",
-    "study_id" : "taxonomy"
-  } ],
-  "tax_sources" : [ "ncbi:9242", "gbif:5289", "irmng:104628" ],
-  "synth_sources" : [ {
-    "git_sha" : "",
-    "tree_id" : "",
-    "study_id" : "taxonomy"
-  } ],
-  "node_id" : "mrcaott14137ott46,
-  "in_synth_tree" : true
+  "tax_sources" : {
+    "irmng" : "1142",
+    "worms" : "1836",
+    "gbif" : "212",
+    "ncbi" : "8782"
+  },
+  "unique_name" : "Aves",
+  "name" : "Aves",
+  "rank" : "class",
+  "ott_id" : 81461,
+  "opentree4.1" : {
+    "partial_path_of" : {
+      "pg_2573_tree5959" : "node1011373"
+    },
+    "supported_by" : {
+      "taxonomy" : "2.9draft12"
+    },
+    "source_id_map" : {
+      "pg_2573_tree5959" : {
+        "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
+        "tree_id" : "tree5959",
+        "study_id" : "pg_2573"
+      },
+      "pg_2822_tree6569" : {
+        "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
+        "tree_id" : "tree6569",
+        "study_id" : "pg_2822"
+      },
+      "taxonomy" : {
+        "name" : "ott",
+        "version" : "2.9draft12"
+      }
+    },
+    "terminal" : {
+      "pg_2822_tree6569" : "ott696271"
+    },
+    "tip_descendants" : 14302
+  },
+  "node_id" : "ott81461"
 }
 ```
-(sorry, what do these things e.g. `tree_sources` and `synth_sources` mean?)
 
 ### <a name="mrca"></a>mrca
 
