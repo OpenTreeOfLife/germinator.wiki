@@ -1,8 +1,13 @@
 *Copied from v2 APIs doc. To be updated for v3.*
 
-Part of [[Open Tree of Life Web APIs]]
-
 Methods for resolving taxonomic names to Open Tree of Life Taxonomy identifiers (ott ids), including finding synonyms / honomyms and performing fuzzy string matching (for matching misspelled names). These methods can use information about taxonomic context to limit search scope and thereby improve performance (e.g. 'search only plants').
+
+The base URL for all services:
+
+	https://api.opentreeoflife.org/v3/
+
+This page is part of the [[Open Tree of Life Web APIs]].
+
 
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|

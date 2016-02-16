@@ -1,8 +1,11 @@
-*Copied from v2 doc, in progress of being updated for v3*
-
-
 ## <a name='taxonomy'></a>Taxonomy
 Methods for accessing information about the current Open Tree of Life taxonomy. These methods require Open Tree of Life Taxonomy identifiers (ott ids), which can be determined using the [tnrs](#tnrs) to match against taxon names.
+
+The base URL for all services:
+
+	https://api.opentreeoflife.org/v3/
+
+This page is part of the [[Open Tree of Life Web APIs]].
 
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|

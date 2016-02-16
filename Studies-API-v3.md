@@ -1,8 +1,10 @@
-*Copied from v2 API doc, to be updated for v3*
-
-Part of [[Open Tree of Life Web APIs]]
-
 Source trees are associated with studies (publications), and one study can contain multiple trees. OpenTree uses a Git repository of NexSON files as the central datastore, called [phylesystem](https://github.com/OpenTreeOfLife/phylesystem). Code for an API for the OpenTree treestore is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api) and there is detailed [documentation of the datastore API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md). We also have a study index in neo4j that provides methods that search across studies.
+
+The base URL for all services:
+
+	https://api.opentreeoflife.org/v3/
+
+This page is part of the [[Open Tree of Life Web APIs]].
 
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
@@ -141,7 +143,7 @@ GET    /study/{STUDY_ID}
 ```
 
 Given a studyID, return a JSON object. The 'data' property of that
-object will hold the [NexSON](http://purl.org/opentree/nexson) of that study. 
+object will hold the [NexSON](http://purl.org/opentree/nexson) of that study.
 More detailed documentation of the possible arguments and return values (including as NeXML, NEXUS, or newick) are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md#fetch-a-study)
 
 ##### Parameters:

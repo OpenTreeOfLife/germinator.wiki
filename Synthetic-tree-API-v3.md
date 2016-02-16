@@ -1,10 +1,15 @@
 (The following was simply copied and modified from the v2 doc and needs to be reviewed. E.g. should OTT ids be strings? Or should they be changed to integers everywhere else (taxonomy, argus)?)
 
-Part of [[Open Tree of Life Web APIs]]
-
 Methods to access information about and representations of the (current) draft synthetic tree of life. These methods do not accept taxon names as input, but instead require either:
 - Open Tree Taxonomy identifiers (OTT ids), which can be determined by using the [taxonomic name resolution services](#tnrs), or
 - synthetic tree node ids, which can be determined using various methods such as [mrca](#mrca).
+
+The base URL for all services:
+
+	https://api.opentreeoflife.org/v3/
+
+This page is part of the [[Open Tree of Life Web APIs]].
+
 
 Detailed descriptions for each method follow below the summary table.
 

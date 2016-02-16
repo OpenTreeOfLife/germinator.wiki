@@ -10,6 +10,10 @@ There are methods for the various OpenTree components:
 * [studies (phylesystem)](#study-methods)
 * [tree collections](#tree-collection-methods)
 
+The base URL for all services:
+
+	https://api.opentreeoflife.org/v3/
+  
 ## Synthetic tree methods
 
 Methods for accessing the synthetic tree of life. For details, see the [[Synthetic tree API v3]] page, or click on any method name.

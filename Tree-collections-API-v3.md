@@ -1,6 +1,11 @@
-*Requires update for v3*
 
-Many practical applications using OpenTree data (including [synthesis of the draft tree](http://www.biorxiv.org/content/early/2014/12/05/012260)) begin with a curated collection of trees. This is a ranked list of suitable trees, with ranking and rationale for each included tree. The code for this API is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api).
+Many practical applications using OpenTree data (including [synthesis of the draft tree](http://www.biorxiv.org/content/early/2014/12/05/012260)) begin with a curated collection of trees. A collection is a ranked list of trees, with rationale for each included tree. The code for this API is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api).
+
+The base URL for all services:
+
+	https://api.opentreeoflife.org/v3/
+
+This page is part of the [[Open Tree of Life Web APIs]].
 
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
