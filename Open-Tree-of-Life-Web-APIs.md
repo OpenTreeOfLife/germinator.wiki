@@ -1,4 +1,4 @@
-This documentation describes the draft v3 APIs. If you are looking for documentation on the current APIs, [see the v2 page](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs).
+**_This is draft documentation for the not-yet-released v3 APIs. Maybe you are looking for the [current API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)?_**
 
 * [[Release notes for web API v3]] for users of v2
 * [V3 release plan](https://docs.google.com/document/d/17cGJMHBUpofow8-f9ezMyNnMhAwS33xkGlUwicsKNVM/edit#) (google doc)
