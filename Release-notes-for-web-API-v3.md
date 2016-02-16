@@ -20,12 +20,11 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * Rename `taxonomy/taxon` method to `taxonomy/taxon_info` for consistency with `tree_of_life/node_info`
 * Rename `taxonomy/lica` method to `taxonomy/mrca`
 * New boolean parameter `include_children` for the `taxonomy/taxon_info` method, returns `children` in result (list of taxon descriptions similar to `include_lineage`) 
-
+* In all `tree-of-life` methods, `tree_id` refers to a source tree and `synth_id` refers to the version of the synthetic tree (previously, we used `tree_id` for both). 
 
 ## New features under consideration
 * It's proposed to split `date` in `tree_of_life/about` into `date_created` and `date_deployed` - are both pieces of information available now?
 * It's been suggested to write `taxon_id` instead of `ott_id`
-* It's been noted that `tree_id` is used in two different ways: for synthetic tree labels (arbitrary strings) and for source tree ids (must be XML ids).  Might be better to have distinct names for the two.
 * Optional argument to `tree_of_life/` methods specifying which synthetic tree to use (currently there's only one, but in future there could be several) (this might already be implemented in tm-lite)
 * If a request cannot be satisfied, an HTTP 4xx response is returned instead of a 200 with `{"error":...}`. (In v2 we have a mix of the two conventions.)
 * what else?  see [google doc](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.4ivkyme9dyfw)
