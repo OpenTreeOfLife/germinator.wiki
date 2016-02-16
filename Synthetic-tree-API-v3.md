@@ -154,7 +154,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
     "unique_name" : "Aves",
     "name" : "Aves",
     "rank" : "class",
-    "ott_id" : "81461",
+    "ott_id" : 81461,
     "node_id" : "ott81461"
   },
   "synth_id" : "opentree4.1"
