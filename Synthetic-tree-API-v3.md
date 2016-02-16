@@ -35,27 +35,29 @@ Returns summary information about the current draft tree of life, including info
 
 *Parameters with bold type definitions are required.*
 
-```study_list``` : boolean<br/>
-Return a list of source studies
+```source_list``` : boolean<br/>
+Return an ordered list of source trees
 
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json"  -d '{"study_list":false}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json"  -d '{"source_list":false}'
 
 ```
 
 *Example result:*    
 ```json
 {
-  "date" : "2015-10-25 01:29:22.431",
-  "tree_id" : "opentree4.0",
+  "tree_id" : "opentree4.1",
+  "root_node_id" : "ott93302",    # in v2 this was an integer
+  "num_source_trees" : 484,
+  "date_completed" : "2016-02-09 18:14:43",
   "taxonomy_version" : "2.9draft12",
   "num_tips" : 2424255,
   "root_taxon_name" : "cellular organisms",
-  "num_source_studies" : 477,
-  "root_node_id" : "ott60302",    # in v2 this was an integer
-  "root_ott_id" : 60302
+  "num_source_studies" : 478,
+  "filtered_flags" : [ "major_rank_conflict", "major_rank_conflict_inherited", "environmental", "unclassified_inherited", "unclassified", "viral", "barren", "not_otu", "incertae_sedis", "incertae_sedis_inherited", "extinct_inherited", "extinct", "hidden", "unplaced", "unplaced_inherited", "was_container", "inconsistent", "hybrid", "merged" ],
+  "root_ott_id" : 93302
 }
 ```
 
