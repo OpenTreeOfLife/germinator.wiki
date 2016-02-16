@@ -6,7 +6,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 ## Major changes
 * The new base URL for all v3 services is `https://api.opentreeoflife.org/v3/`
-* for all [tree-of-life methods](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3), that return a node ID for a node in the synthetic tree, the result is a string (not a long). These IDs should also either transfer well or fail gracefully for future versions of the tree (previously, some node IDs were re-minted for new versions of the tree and may have transferred poorly). 
+* for all `tree-of-life` methods, that return a node ID for a node in the synthetic tree, the result is a string (not a long). These IDs should also either transfer well or fail gracefully for future versions of the tree (previously, some node IDs were re-minted for new versions of the tree and may have transferred poorly). 
 * All `graph/` methods are discontinued, not available even under their v2/ URLs, with no replacement (with the exception of `graph/node_info` which is now `tree_of_life/node_info`)
 
 ## Minor changes
