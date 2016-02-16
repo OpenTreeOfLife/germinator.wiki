@@ -33,7 +33,7 @@ Methods for accessing information about the Open Tree Taxonomy (OTT). For detail
 | URL                                        | Summary                |
 | -------------------------------------------|------------------------|
 |[`/taxonomy/about`](https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3#about_taxonomy) | Return information about the taxonomy, including version. |
-|[`/taxonomy/lica`](https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3#mrca) | Return the taxon that is the  most recent common ancestor (MRCA) of a set of taxa. |
+|[`/taxonomy/mrca`](https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3#mrca) | Return the taxon that is the  most recent common ancestor (MRCA) of a set of taxa. |
 |[`/taxonomy/subtree`](https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3#subtree_taxonomy) | Return the taxonomy subtree descended from specified taxon. |
 |[`/taxonomy/taxon_info`](https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3#taxon) | Return information about a specified taxon. |
 
