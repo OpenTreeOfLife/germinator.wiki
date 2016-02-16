@@ -9,7 +9,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * for all `tree-of-life` methods that return a node ID for a node in the synthetic tree, the result is a string (not a long). These IDs should also either transfer well or fail gracefully for future versions of the tree (previously, some node IDs were re-minted for new versions of the tree and may have transferred poorly). 
 * All `graph/` methods are discontinued, not available even under their v2/ URLs, with no replacement (with the exception of `graph/node_info` which is now `tree_of_life/node_info`)
 
-## Detailed changes
+## Other changes
 
 * Rename `taxonomy/taxon` method to `taxonomy/taxon_info` for consistency with `tree_of_life/node_info`
 * Rename `taxonomy/lica` method to `taxonomy/mrca`
