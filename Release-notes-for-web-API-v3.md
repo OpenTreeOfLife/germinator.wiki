@@ -29,12 +29,13 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * If a request cannot be satisfied, an HTTP 4xx response is returned instead of a 200 with `{"error":...}`. (In v2 we have a mix of the two conventions.)
 * what else?  see [google doc](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.4ivkyme9dyfw)
 
-## Probably not ready yet
+## Changes being proposed for v4
 
-* use GET instead of POST where possible
-* advertised conflict report generator (we have one, but name and calling conventions are unsettled)
-* new study/tree index (OTI replacement)
+This list just FYI, and should not be considered final. Feedback welcome, though!
 
-ArguSON is not necessarily ready for outside users.  Changes to ArguSON are given here: [["Arguson" format]]
-
-The phylesystem-api methods use camelCase.  We're probably not going to be able to make this consistent, this time around at least.
+* use GET instead of POST where possible (for example, `study` methods)
+* new service for generating conflict report (we have one, but name and calling conventions are unsettled)
+* new study/tree index (OTI replacement; new searchable properties for studies and trees)
+* make official services for the previously-undocumented [["Arguson" format]]
+* Change phylesystem-api methods to underscores from camelCase for consistency
+* new service to translate between various taxonomy identifers (i.e. NCBI ID to GBIF ID)
