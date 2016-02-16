@@ -141,27 +141,23 @@ A set of ott ids
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-type:application/json" -d '{"ott_ids":[412129, 536234]}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-type:application/json" -d '{"node_ids":["ott501678", "ott267845"], "ott_ids":[292466,10101010]}'
 ```
 
 *Example result:*    
 ```json
 {
-  "mrca_rank" : "",
-  "mrca_name" : "",
-  "nearest_taxon_mrca_node_id" : "ott34567",  # v2: an int
-  "invalid_node_ids" : [ ],
-  "tree_id" : "opentree4.0",
-  "ott_id" : "null",             # JAR: this is very weird
-  "mrca_unique_name" : "",
-  "node_ids_not_in_tree" : [ ],
-  "nearest_taxon_mrca_unique_name" : "Neognathae",
-  "nearest_taxon_mrca_ott_id" : 241846,
-  "ott_ids_not_in_tree" : [ ],
-  "nearest_taxon_mrca_name" : "Neognathae",
-  "invalid_ott_ids" : [ ],
-  "mrca_node_id" : "mrcaott123ott456",
-  "nearest_taxon_mrca_rank" : "superorder"
+  "node_ids_not_in_tree" : [ "ott501678" ],
+  "ott_ids_not_in_tree" : [ 10101010 ],
+  "mrca_node_id" : "ott81461",
+  "nearest_taxon" : {
+    "unique_name" : "Aves",
+    "name" : "Aves",
+    "rank" : "class",
+    "ott_id" : "81461",
+    "node_id" : "ott81461"
+  },
+  "synth_id" : "opentree4.1"
 }
 ```
 
