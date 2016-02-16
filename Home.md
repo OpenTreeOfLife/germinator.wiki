@@ -8,21 +8,19 @@ This page is an annotated directory of documentation, software, and other produc
 
 * ['About' page](https://tree.opentreeoflife.org/about/open-tree-of-life) - general information about the project, with a list of personnel and further links.
 * [Contact page](https://tree.opentreeoflife.org/contact) - with links to mailing lists and IRC
-* ["Synthesis of phylogeny and taxonomy into a comprehensive tree of life"](http://dx.doi.org/10.1073/pnas.1423041112) - article describing the project.
+* ["Synthesis of phylogeny and taxonomy into a comprehensive tree of life"](http://dx.doi.org/10.1073/pnas.1423041112) - PNAS article describing the project.
 * [Project blog](http://blog.opentreeoflife.org/)
 * [First grant proposal](http://opentree.wikispaces.com/Grant+Proposal)
 * [Trello board for software development](https://trello.com/board/software/4fb665cce706648863c3cc90) - probably quite rusty
 
 ## Web applications
+We have web applications for browsing the synthetic tree, browsing the Open Tree Taxonomy (OTT), and a curation application for browsing the phylesystem and imputting published phylogenies.
 
-* Corpus browser and study curation tool
-    * [Phylesystem browser and curation tool](https://tree.opentreeoflife.org/curator)
-    * [Instructions for submitting phylogenetic trees](https://github.com/OpenTreeOfLife/opentree/wiki/Submitting-phylogenies-to-Open-Tree-of-Life) using the curation tool
-* Supertree browser
-    * [Supertree browser web application](https://tree.opentreeoflife.org/)
-    * [How the supertree was made: "Synthesis of phylogeny and taxonomy into a comprehensive tree of life"](http://dx.doi.org/10.1073/pnas.1423041112)
-* Reference taxonomy browser
-    * [Reference taxonomy browser](https://tree.opentreeoflife.org/taxonomy/browse?id=93302)
+* [Phylesystem browser and curation tool](https://tree.opentreeoflife.org/curator)
+    * [Instructions for submitting phylogenetic trees](https://github.com/OpenTreeOfLife/opentree/wiki/Submitting-phylogenies-to-Open-Tree-of-Life)
+* [Synthetic tree browser](https://tree.opentreeoflife.org/)
+    * See [PNAS article](http://dx.doi.org/10.1073/pnas.1423041112) for how we made the tree
+* [Reference taxonomy (OTT) browser](https://tree.opentreeoflife.org/taxonomy/browse?id=93302)
     * [Description of the reference taxonomy](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/doc/README.md)
 
 ## Documentation for programmers using the phylesystem and Open Tree services
@@ -31,9 +29,9 @@ This page is an annotated directory of documentation, software, and other produc
     * [Web API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs) - the web API enables access to the corpus, and provides other services
     * [Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials) - how to do things with the APIs
 * Libraries (service bindings and wrappers, etc.)
+    * [The peyotl phylesystem management library](http://opentreeoflife.github.io/peyotl/) - you can use it with the APIs or your own local clone of phylesystem
     * [rotl](https://github.com/ropensci/rotl) - an R package that wraps the OpenTree APIs
     * [Other libraries](https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.)) - packages in R, python, and Ruby developed at a 2014 hackathon
-    * [The peyotl phylesystem management library](http://opentreeoflife.github.io/peyotl/) - you can use it with your own local clone of phylesystem
 * Static files
     * [Supertree downloads](http://files.opentreeoflife.org/trees)
     * [Taxonomy downloads](http://files.opentreeoflife.org/ott/)
@@ -42,7 +40,7 @@ This page is an annotated directory of documentation, software, and other produc
 
 * [Repository list](http://opentreeoflife.github.io/) - a more complete list of the repositories with a brief description of each
 * Phylesystem management
-    * [Article on the design of phylesystem](http://dx.doi.org/10.1093/bioinformatics/btv276)
+    * [Bioinformatics publication on  phylesystem](http://dx.doi.org/10.1093/bioinformatics/btv276)
     * [peyotl](../../peyotl) - library for phylesystem access and update
         * [peyotl documentation](http://opentreeoflife.github.io/peyotl/)
     * [phylesystem-api](../../phylesystem-api) - Web API for access
@@ -68,7 +66,3 @@ This page is an annotated directory of documentation, software, and other produc
     * [Web API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
     * [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/master/deploy/README.md)
     * [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
-
-
-
-
