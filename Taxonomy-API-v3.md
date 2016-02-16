@@ -7,7 +7,7 @@ Methods for accessing information about the current Open Tree of Life taxonomy. 
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/taxonomy/about`](#about_taxonomy) | POST | Return information about the taxonomy, including version. |
-|[`/taxonomy/lica`](#lica) | POST | Given a set of ott ids, get the taxon that is the least inclusive common ancestor (the LICA) of all the identified taxa. |
+|[`/taxonomy/mrca`](#mrca) | POST | Given a set of ott ids, get the taxon that is the most recent common ancestor (the MRCA) of all the identified taxa. |
 |[`/taxonomy/subtree`](#subtree_taxonomy) | POST | Given an ott id, return complete taxonomy subtree descended from specified taxon. |
 |[`/taxonomy/taxon_info`](#taxon) | POST | Given an ott id, return information about the specified taxon. |
 
