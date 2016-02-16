@@ -38,7 +38,7 @@ Returns summary information about the current draft tree of life, including info
 *Parameters with bold type definitions are required.*
 
 ```source_list``` : boolean<br/>
-Return an ordered list of source trees
+Return an ordered list of source trees (default = false)
 
 *Example command:*
 
