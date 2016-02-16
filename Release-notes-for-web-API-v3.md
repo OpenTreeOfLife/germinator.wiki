@@ -29,7 +29,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * If a request cannot be satisfied, an HTTP 4xx response is returned instead of a 200 with `{"error":...}`. (In v2 we have a mix of the two conventions.)
 * what else?  see [google doc](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.4ivkyme9dyfw)
 
-## Changes being proposed for v4
+## Changes being proposed for next version (v4) of APIs
 
 This list just FYI, and should not be considered final. Feedback welcome, though!
 
