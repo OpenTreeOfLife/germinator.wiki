@@ -17,8 +17,10 @@ The core properties of an ArguSON node object are:
 * `ott_id` (v2: `ottId`) optional integer (still string in implementation?).  This is redundant with `node_id` in that if if `node_id` has the form `"ott1234"` then `ott_id` will be `1234`, but I think it's a good idea if clients don't need to know this convention.
 * `name` optional string - taxonomic name, if any
 * `tax_sources` optional list of string - list of taxonomic sources e.g. `["ncbi:123", "h2007:", "http://dx.doi.org/10.1186/1471-2148-14-23"]`.  Each source is given as an RDFa [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#dfn-curieoriri).  See also [here](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Interim-taxonomy-file-format). (v2: `taxSource` string - comma-separated sequence of taxonomic sources)
-* `tax_rank` (v2: `taxRank`) optional string - taxonomic rank, e.g. "species"
+* `tax_rank` (v2: `taxRank`) (should be `rank` for consistency with `v3/tree_of_life` optional string - taxonomic rank, e.g. "species"
 * (Considering: `unique_name` - the tree browser does not use this, so probably not)
+
+(To be consistent with the v3 API, all the taxon-specific fields (everything other than `node_id`) should be gathered together into a blob under the `taxon` key.)
 
 The tree-structure-conveying properties are:
 
@@ -29,7 +31,7 @@ The “top level” ArguSON node object in a web service call will also have:
 
 * `max_node_depth` (v2: `maxnodedepth`) int - info on the pruning level
 * `path_to_root` (v2: `pathToRoot`) ordered list of brief node info objects (see below) - lineage from parent (first) to root (last).
-* `source_to_meta_map` or `source_id_map` (v2: `sourceToMetaMap`) key value mapping - For trees, the three fields of each value are `tree_id`, `study_id`, and `git_sha` (the SHA for the study).  When the key is `"taxonomy"` the value has a `version` property.
+* `source_id_map` (`source_to_meta_map`?) (v2: `sourceToMetaMap`) key value mapping - For trees, the three fields of each value are `tree_id`, `study_id`, and `git_sha` (the SHA for the study).  When the key is `"taxonomy"` the value has a `version` property.
 
 A "brief" node object in the `path_to_root` list is an object with just the “core” properties (it lacks `children`, `has_children` (which is not needed because it is obviously true), and `leaves_in_view` properties).  In v2 these nodes had:
 
