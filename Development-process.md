@@ -4,13 +4,13 @@ In particulars, public APIs should be developed with special care to how they ch
 
 Changes are of two kinds:
 * Compatible changes
-    * addition of new methods (this includes the addition of a new API version)
+    * addition of new methods (this includes the addition of a new API version, i.e. `v4/foo` is a different method from `v5/foo`)
     * addition of new optional arguments
     * adding information to blobs under keys that weren't there before
 * Removal of methods after a deprecation period (at least a couple of months)
 
 There should be no incompatible changes (changes that could break a client) 
-to a methods in a particular API version.
+to a method in a particular API version.
 
 Any addition should follow these steps:
 * Develop proposal(s)
@@ -31,3 +31,5 @@ These don't have to be heavyweight steps; 'develop proposal' and 'obtain consens
 The only incompatible public changes should be removals, i.e. the removal of formerly supported methods.  Removals should only follow a deprecation period (after the method's successor has been out for a while).  We should never have an incompatible change in the behavior of a method - one that could break a client - other than complete failure due to removal.  Note that advancing API versions is a compatible change, since the URLs change (all the methods are new).
 
 Flag days, i.e. a zero-length deprecation period, are to be avoided.
+
+A new API version should be at least as functional as the previous one before being announced.  I.e. users shouldn't have to mix API versions (even though they _can_, during the deprecation period).
