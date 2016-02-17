@@ -19,9 +19,7 @@ Any addition should follow these steps:
 1. Create documentation wiki page or google doc (if too complex to be included in github issue description)
 1. Create github issue or (for simple things) extend an existing one
 1. Implement tests
-1. Implement features (tests passing)
-1. Deploy to development server(s)
-1. Test again
+1. Implement features (tests passing on development server(s))
 1. Create pull request for review by our usual process
 1. Deploy to production server(s)
 1. Update public documentation (reachable from [[Open Tree of Life Web APIs]])
@@ -31,6 +29,6 @@ These don't have to be heavyweight steps; 'develop proposal' and 'obtain consens
 
 The only incompatible public changes should be removals, i.e. the removal of formerly supported methods.  Removals should only follow a deprecation period (after the method's successor has been out for a while).  We should never have an incompatible change in the behavior of a method - one that could break a client - other than complete failure due to removal.  Note that advancing API versions is a compatible change, since the URLs change (all the methods are new).
 
-Flag days, i.e. a zero-length deprecation period, are to be avoided.
+Flag days, i.e. a zero-length deprecation period, are to be avoided. They require a more delicate process.
 
-A new API version should be at least as functional as the previous one before being announced.  I.e. users shouldn't have to mix API versions (even though they _can_, during the deprecation period).
+A new API version should be at least as functional as the previous one before being announced.  I.e. users shouldn't have to mix API versions (even though they _can_, during the deprecation period).  Public review prior to release is a very good idea (this is mandatory in the case of a flag day).
