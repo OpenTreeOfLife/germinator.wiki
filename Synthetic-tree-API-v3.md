@@ -171,7 +171,6 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
 {
   "node_ids_not_in_tree" : [ "ott501678" ],
   "ott_ids_not_in_tree" : [ 10101010 ],
-  "node_id" : "ott81461",    # in v2 this was an integer
   "nearest_taxon" : {
     "unique_name" : "Aves",
     "name" : "Aves",
@@ -179,7 +178,8 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
     "ott_id" : 81461,
     "node_id" : "ott81461"
   },
-  "synth_id" : "opentree4.1"
+  "synth_id" : "opentree4.1",
+  "node_id" : "ott81461"
 }
 ```
 
