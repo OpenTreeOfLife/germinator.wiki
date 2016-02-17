@@ -20,7 +20,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
     * `tax_rank` rather than `rank` in `taxonomy/taxon`, or else change `tax_rank` to `rank` ArguSON. Should be consistent
     * `tree-of-life/node_info`: the sources are returned as `tax_sources` whose value is a list of strings (in v2 it was  `tax_source` and a single string)
     * nww boolean parameter `include_children` for the `taxonomy/taxon_info` method, returns `children` in result (list of taxon descriptions similar to `include_lineage`) 
-    * in all `tree-of-life` methods, `tree_id` refers to a source tree and `synth_id` refers to the version of the synthetic tree (previously, we used `tree_id` for both). 
+    * in all `tree_of_life` methods, `tree_id` refers to a source tree and `synth_id` refers to the version of the synthetic tree (previously, we used `tree_id` for both). 
 
 ## New features under consideration
 * It's proposed to split `date` in `tree_of_life/about` into `date_created` and `date_deployed` - are both pieces of information available now?
