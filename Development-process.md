@@ -13,6 +13,7 @@ There should be no incompatible changes (changes that could break a client)
 to a method in a particular API version.
 
 Any addition should follow these steps:
+
 1. Develop proposal(s)
 1. Obtain consensus - this should include project manager
 1. Create documentation wiki page or google doc (if too complex to be included in github issue description)
