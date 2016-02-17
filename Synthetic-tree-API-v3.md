@@ -40,10 +40,13 @@ Returns summary information about the current draft tree of life, including info
 ```source_list``` : boolean<br/>
 Return an ordered list of source trees (default = false)
 
+```synth_id``` : string<br/>
+The identifier for the synthesis tree. We currently only support a single draft tree in the db at a time, so this argument is superfluous and may be safely ignored.
+
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json"  -d '{"source_list":false}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json" -d '{"source_list":false}'
 
 ```
 
@@ -244,6 +247,9 @@ Node ids indicating nodes to be used as tips in the induced tree
 
 ```ott_ids``` : longs<br/>
 OTT ids indicating nodes to be used as tips in the induced tree
+
+```synth_id``` : string<br/>
+The identifier for the synthesis tree. We currently only support a single draft tree in the db at a time, so this argument is superfluous and may be safely ignored.
 
 *Example command:*
 
