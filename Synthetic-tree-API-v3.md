@@ -157,6 +157,9 @@ A set of node ids (v2: integers)
 ```ott_ids``` : ints<br/>
 A set of ott ids
 
+```synth_id``` : string<br/>
+The identifier for the synthesis tree. We currently only support a single draft tree in the db at a time, so this argument is superfluous and may be safely ignored.
+
 *Example command:*
 
 ```bash
