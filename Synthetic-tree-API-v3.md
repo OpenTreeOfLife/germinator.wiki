@@ -95,17 +95,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
 *Example result:*    
 ```json
 {
-  "tax_sources" : {
-    "irmng" : "1142",
-    "worms" : "1836",
-    "gbif" : "212",
-    "ncbi" : "8782"
-  },
-  "unique_name" : "Aves",
-  "name" : "Aves",
-  "rank" : "class",
-  "ott_id" : 81461,
-  "opentree4.1" : {
+  "synth_data" : {
     "partial_path_of" : {
       "pg_2573_tree5959" : "node1011373"
     },
@@ -131,9 +121,22 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
     "terminal" : {
       "pg_2822_tree6569" : "ott696271"
     },
-    "tip_descendants" : 14302
+    "tip_descendants" : 14302,
+    "synth_id" : "opentree4.1"
   },
-  "node_id" : "ott81461"    # in v2 this was an integer
+  "taxon" : {
+    "tax_sources" : {
+      "irmng" : "1142",
+      "worms" : "1836",
+      "gbif" : "212",
+      "ncbi" : "8782"
+    },
+    "unique_name" : "Aves",
+    "name" : "Aves",
+    "rank" : "class",
+    "ott_id" : 81461
+  },
+  "node_id" : "ott81461"
 }
 ```
 
