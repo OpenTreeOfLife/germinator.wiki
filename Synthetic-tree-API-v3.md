@@ -185,7 +185,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
     "node_id" : "ott81461"
   },
   "synth_id" : "opentree4.1",
-  "node_id" : "ott81461"
+  "node_id" : "ott81461"    # in v2 this was an integer
 }
 ```
 
