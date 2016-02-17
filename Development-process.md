@@ -13,20 +13,20 @@ There should be no incompatible changes (changes that could break a client)
 to a method in a particular API version.
 
 Any addition should follow these steps:
-* Develop proposal(s)
-* Obtain consensus - this should include project manager
-* Create documentation wiki page or google doc (if too complex to be included in github issue description)
-* Create github issue or (for simple things) extend an existing one
-* Implement tests
-* Implement features (tests passing)
-* Deploy to development server(s)
-* Test again
-* Create pull request for review by our usual process
-* Deploy to production server(s)
-* Update public documentation (reachable from [[Open Tree of Life Web APIs]])
-* Announce to opentreeoflife-announce list
+1. Develop proposal(s)
+1. Obtain consensus - this should include project manager
+1. Create documentation wiki page or google doc (if too complex to be included in github issue description)
+1. Create github issue or (for simple things) extend an existing one
+1. Implement tests
+1. Implement features (tests passing)
+1. Deploy to development server(s)
+1. Test again
+1. Create pull request for review by our usual process
+1. Deploy to production server(s)
+1. Update public documentation (reachable from [[Open Tree of Life Web APIs]])
+1. Announce to opentreeoflife-announce list
 
-These don't have to be heavyweight steps; 'develop proposal' and 'obtain consensus' might be done on a hangout. And the above does not preclude experimentation at any point.
+These don't have to be heavyweight steps; 'develop proposal' and 'obtain consensus' might be done on a hangout. And the above does not preclude experimentation at any point; you can implement before figuring out what to propose, just don't expect it to pass the consensus gate.
 
 The only incompatible public changes should be removals, i.e. the removal of formerly supported methods.  Removals should only follow a deprecation period (after the method's successor has been out for a while).  We should never have an incompatible change in the behavior of a method - one that could break a client - other than complete failure due to removal.  Note that advancing API versions is a compatible change, since the URLs change (all the methods are new).
 
