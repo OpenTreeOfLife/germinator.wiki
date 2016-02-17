@@ -136,7 +136,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
     "rank" : "class",
     "ott_id" : 81461
   },
-  "node_id" : "ott81461"
+  "node_id" : "ott81461"    # in v2 this was an integer
 }
 ```
 
