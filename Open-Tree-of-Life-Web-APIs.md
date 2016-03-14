@@ -1,7 +1,7 @@
 **_This is draft documentation for the not-yet-released v3 APIs. Maybe you are looking for the [current API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)?_**
 
 * [[Release notes for web API v3]] for users of v2
-* [V3 release plan](https://docs.google.com/document/d/17cGJMHBUpofow8-f9ezMyNnMhAwS33xkGlUwicsKNVM/edit#) (google doc)
+* [V3 spec](https://docs.google.com/document/d/1XcgoQGJVxSgk-yKB-NAayQNZ2_QUQuw9_RIvbR2LeTw/edit) (google doc)
 
 There are methods for the various OpenTree components:
 * [synthetic tree](#synthetic-tree-methods)
@@ -13,7 +13,7 @@ There are methods for the various OpenTree components:
 The base URL for all services:
 
 	https://api.opentreeoflife.org/v3/
-  
+
 ## Synthetic tree methods
 
 Methods for accessing the synthetic tree of life. For details, see the [[Synthetic tree API v3]] page, or click on any method name.

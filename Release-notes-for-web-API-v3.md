@@ -5,37 +5,75 @@ This page gives information for users of the [Open Tree of Life v2 web API](http
 Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 
 ## Major changes
-* The new base URL for all v3 services is `https://api.opentreeoflife.org/v3/`
-* for all `tree_of_life` methods that return a node ID for a node in the synthetic tree, the result is a string (not a long). These IDs should also either transfer well or fail gracefully for future versions of the tree (previously, some node IDs were re-minted for new versions of the tree and may have transferred poorly). 
-* All `graph/` methods are discontinued, not available even under their v2/ URLs, with no replacement (with the exception of `graph/node_info` which is now `tree_of_life/node_info`)
+* new base URL for all v3 services is `https://api.opentreeoflife.org/v3/`
+* for all `tree_of_life` methods that return a node ID for a node in the synthetic tree, the result is a string (not a long). These IDs will either transfer well or fail gracefully for future versions of the tree (previously, some node IDs were re-minted for new versions of the tree and may have transferred poorly).
+* all `graph/` methods are discontinued, not available even under their v2/ URLs, with no replacement (with the exception of `graph/node_info` which is now `tree_of_life/node_info`)
+* we are making public the method used to construct the visualization on the tree-of-life browser. This is `tree_of-life/subtree` with `format=arguson`
+* support and conflict: `tree_of_life/node_info` and `tree_of_life/subtree` now return information about the sources underlying a node
+* where method return information about a taxon, these fields are grouped into a dictionary with fields standardized across methods
 
 ## Other changes
+Here is a summary of the other changes. Please see the documetation of each method for details.
 
-* Rename `taxonomy/taxon` method to `taxonomy/taxon_info` for consistency with `tree_of_life/node_info`
-* Rename `taxonomy/lica` method to `taxonomy/mrca`
-* Parameter and output field names:
-    * `ott_id` rather than `ottID` (in `taxonomy/taxon_info`) and `ot:ottId` (in `tnrs/` methods)
-    * `name` or `tax_name` rather than `ot:ottTaxonName` (ArguSON currently uses `name`)
-    * `tax_sources` instead of `tax_source`
-    * `tax_rank` rather than `rank` in `taxonomy/taxon`, or else change `tax_rank` to `rank` ArguSON. Should be consistent
-    * `tree-of-life/node_info`: the sources are returned as `tax_sources` whose value is a list of strings (in v2 it was  `tax_source` and a single string)
-    * nww boolean parameter `include_children` for the `taxonomy/taxon_info` method, returns `children` in result (list of taxon descriptions similar to `include_lineage`) 
-    * in all `tree_of_life` methods, `tree_id` refers to a source tree and `synth_id` refers to the version of the synthetic tree (previously, we used `tree_id` for both). 
+**tree_of_life methods**
+* `tree_of_life/about`
+  * renamed input parameter `study_list` to `include_source_list` and changed default to false
+  * output parameter `study_list` now a combination of `source_list` plus `source_id_map`
+  * now bundles all information about the root node into a standardized taxon dict
+  * new output parameters `synth-id`, `num_source_trees` and `filtered_flags`
+* `tree_of_life/node_info`
+  * replaces `graph_of_life/node_info`
+  * input parameter `node_id` is now a string, not a long int (and method returns a canonical `node_id` string)
+  * now returns information about source that support / conflict with the node
+  * output parameter `lineage` is now a list of standardized node dicts, not a list of strings
+  * if node is a taxon, all taxon fields grouped into a `taxon` dict
+  * output parameter `num_synth_tips` renamed to `num_tips`
+* `tree_of_life/mrca`
+  * input parameter `node_ids` is now a list of strings, not long ints
+  * information about the mrca node collected into a `mrca` dict with standardized node fields
+  * information about nearest taxon (if mrca is not a taxon) collected into a `nearest_taxon` dict
+  * invalid `ott_ids` or `node_ids` now return a 400 response
+* `tree_of_life/induced_subtree`
+  *  input parameter `node_ids` is now a list of strings, not long ints
+  * can control format of labels in newick string using input parameter `label_format`
+* `tree_of_life/subtree`
+  *  input parameter `node_ids` is now a list of strings, not long ints
+  * method now returns either a newick string or the custom 'arguson' format (controlled by the new input parameter `format`)
+  * can control format of labels in newick string using input parameter `label_format`
 
-## New features under consideration
-* It's proposed to split `date` in `tree_of_life/about` into `date_created` and `date_deployed` - are both pieces of information available now?
-* It's been suggested to write `taxon_id` instead of `ott_id`
-* Optional argument to `tree_of_life/` methods specifying which synthetic tree to use (currently there's only one, but in future there could be several) (this might already be implemented in tm-lite)
-* If a request cannot be satisfied, an HTTP 4xx response is returned instead of a 200 with `{"error":...}`. (In v2 we have a mix of the two conventions.)
-* what else?  see [google doc](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.4ivkyme9dyfw)
+**taxonomy methods**
+* `taxonomy/taxon_info` :
+  * renamed method from `taxonomy/taxon` for consistency with `tree_of_life/node_info`
+  * renamed output parameter `ot:ottId` to `ott_id`
+  * renamed output parameter `ot:ottTaxonName` to `name`
+* `taxonomy/mrca`:
+  * renamed method from `taxonomy/lica` for consistency with `tree_of_life/mrca`
+  * renamed return parameter `lica` to `mrca` and returned as standardized dict of taxon fields  
+* `taxonomy/subtree` return parameter `subtree` changed to `newick` for consistency with `tree_of_life/subtree`
+
+**tnrs methods**
+* `match_names`:
+  * renamed input parameter `include_dubious` to `include_suppressed`
+  * renamed output parameters `*_name_ids` to `*_names`
+  * `id` in results is now `name`
+  * the `matches` list groups all of the taxon fields into a standardized `taxon` dict, with some parameter name changes and also the addition of information about taxonomy sources
+* `autocomplete_name`
+  * renamed input parameter `include_dubious` to `include_suppressed`
+  * renamed output parameter `ot:ottId` to `ott_id`  
+  * renamed output parameter `is_dubious` to `is_suppressed`
+
+**study methods**
+* no changes
+
+**collection methods**
+* these methods, for finding and getting tree collections, are now public. They have not changed from the (undocumented) v2 format.
 
 ## Changes being proposed for next version (v4) of APIs
 
-This list just FYI, and should not be considered final. Feedback welcome, though!
+This list is just FYI, and should not be considered final. Feedback welcome, though!
 
 * use GET instead of POST where possible (for example, `study` methods)
-* new service for generating conflict report (we have one, but name and calling conventions are unsettled)
-* new study/tree index (OTI replacement; new searchable properties for studies and trees)
-* make official services for the previously-undocumented [["Arguson" format]]
-* Change phylesystem-api methods to underscores from camelCase for consistency
+* new service for generating a conflict report (we have one, but name and calling conventions are unsettled)
+* new study/tree index (OTI replacement; will allow searching over more properties)
+* Change phylesystem-api methods to underscored_names from camelCase for consistency
 * new service to translate between various taxonomy identifers (i.e. NCBI ID to GBIF ID)
