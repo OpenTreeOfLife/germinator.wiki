@@ -45,7 +45,7 @@ Returns summary information about the current draft tree of life, including info
 * `filtered_flags` : (list of strings) Taxa with these taxonomy flags were not used in construction of the tree
 * `root` : (dict) Describes the root node; see [node-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob) for details
 * `source_list` : (list of strings) Present if `include_source_list` is "true"; each item is a sourceid-string; length is `num_source_trees`; sourceid_map contains details for each string
-* `sourceid_map` : (dict) Present if `include_source_list` is "true"; keys are sourceid-strings from source_list; values are git_sha, treeid, studyid; see [sourceid_map](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#sourceid_map) for details
+* `source_id_map` : (dict) Present if `include_source_list` is "true"; keys are sourceid-strings from source_list; values are git_sha, treeid, studyid; see [sourceid_map](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#source-id-map) for details
 * `synth_id` : (string) The unique string for this version of the tree
 
 *Example command:*
