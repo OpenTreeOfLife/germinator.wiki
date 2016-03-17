@@ -7,7 +7,7 @@ The base URL for all services:
 
 	https://api.opentreeoflife.org/v3/
 
-	There are methods for the various OpenTree components:
+There are methods for the various OpenTree components:
 	* [synthetic tree](#synthetic-tree-methods)
 	* [taxonomy](#taxonomy-methods)
 	* [taxonomic name resolution (TNRS)](#tnrs-methods)
