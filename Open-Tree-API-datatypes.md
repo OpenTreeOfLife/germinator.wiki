@@ -22,12 +22,14 @@ The node-blob groups the following fields that describe a node in the synthetic 
 * `partial_path_of` : { … }  [support-blob](#support-blob)
 * `terminal` : { … }  [support-blob](#support-blob)
 
-For the five support/conflict properties, the support-blob values are always nonempty. If there are no conflicting (resolving, etc.) source nodes, then the blob has no conflicts_with (resolves, etc.) field rather than a field whose value is an empty dictionary {}.
+The support-blob values are always nonempty. If there are no conflicting (resolving, etc.) source nodes, then the blob has no conflicts_with (resolves, etc.) field rather than a field whose value is an empty dictionary {}.
 
 Whenever a node-blob is returned by a method, there is also (elsewhere in the method response) a [source-id-map](#source-id-map) (see below) so that the source tree ids in the support/conflict properties can be interpreted.
 
 ##support-blob
-The support-blob describes the source tree nodes that correspond to nodes in the synthetic tree. A support-blob is a dictionary keyed by source tree id (`sourceid-string`). The value is either a single nodeid-string, or a list of nodeid-strings, depending on whether the support/conflict relation involved is one-to-one or one-to-many. `supported_by`, `resolves`, and `terminal` are one-to-one; `partial_path_of` and `conflicts_with` are one-to-many.  Example:
+The support-blob describes the source tree nodes that correspond to nodes in the synthetic tree. A support-blob is a dictionary keyed by source tree id (`sourceid-string`). The value is either a single nodeid-string, or a list of nodeid-strings, depending on whether the support/conflict relation involved is one-to-one or one-to-many. `supported_by`, `resolves`, and `terminal` are one-to-one; `partial_path_of` and `conflicts_with` are one-to-many.  
+
+Example:
 
 ```json
     "supported_by" : {
@@ -58,11 +60,11 @@ A source-id-map object is a dictionary with sourceid-strings as keys. The value 
 ##extended-taxon-blob
 Certain taxonomy-related methods return taxon blobs that contain the additional taxon properties `flags`, `synonyms`, and `is_suppressed`.
 
-  `ott_id` : (int) the OTT ID
-  `name` : (string) taxon-name-string
-  `rank` : (string) rank-string
-  `unique_name` : (string) the string that uniquely identifies the taxon in OTT
-  `tax_sources` : (list of strings) an ordered list of identifiers for taxonomic sources, such as other taxonomies, that define taxa judged equivalent to this taxon. Each string in the list has a [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#s_datatypes) syntax, so this field might hold [“ncbi:9242”, “h2007:”, “http://dx.doi.org/10.9779/azhjj0”], for example.
-  `flags` : (list of strings) see the [taxonomy documentation](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags) for more info
-  `synonyms` : (list of strings) the synonyms for this taxon
-  `is_suppressed` : (boolean) whether the
+* `ott_id` : (int) the OTT ID
+* `name` : (string) taxon-name-string
+* `rank` : (string) rank-string
+* `unique_name` : (string) the string that uniquely identifies the taxon in OTT
+* `tax_sources` : (list of strings) an ordered list of identifiers for taxonomic sources, such as other taxonomies, that define taxa judged equivalent to this taxon. Each string in the list has a [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#s_datatypes) syntax, so this field might hold ``[“ncbi:9242”, “h2007:”, “http://dx.doi.org/10.9779/azhjj0”]``, for example.
+* `flags` : (list of strings) see the [taxonomy documentation](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags) for more info
+* `synonyms` : (list of strings) the synonyms for this taxon
+* `is_suppressed` : (boolean) ???
