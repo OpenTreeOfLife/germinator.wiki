@@ -2,7 +2,7 @@
 
 Methods to access information about and representations of the (current) draft synthetic tree of life. These methods do not accept taxon names as input, but instead require either:
 - Open Tree Taxonomy identifiers (OTT ids), which can be determined by using the [taxonomic name resolution services](#tnrs), or
-- synthetic tree node ids, which can be determined using various methods such as [mrca](#mrca).
+- synthetic tree node ids, which can be determined using various methods such as [mrca](#mrca) or from the [tree browser](http://tree.opentreeoflife.org).
 
 The base URL for all services:
 
@@ -21,9 +21,9 @@ Detailed descriptions for each method follow below the summary table.
 |[`/tree_of_life/subtree`](#subtree_tree) | POST | Return the complete subtree below a given node. |
 |[`/tree_of_life/induced_subtree`](#induced_subtree) | POST | Return the induced subtree on the draft tree that relates a set of nodes. |
 
-### <a name="about_tree"></a>about (tree of life)
+## <a name="about_tree"></a>about (tree of life)
 
-*Return information about the current draft tree itself.*
+*Return information about the current draft tree.*
 
 ```
 POST    /tree_of_life/about
@@ -31,36 +31,74 @@ POST    /tree_of_life/about
 
 Returns summary information about the current draft tree of life, including information about the list of source trees and the taxonomy used to build it.
 
-##### Parameters:
-
+**Input parameters**  
 *Parameters with bold type definitions are required.*
 
-```source_list``` : boolean<br/>
-Return an ordered list of source trees (default = false)
+* `include_source_list` : (boolean) Return an ordered list of source trees; default = false
 
-```synth_id``` : string<br/>
-The identifier for the synthesis tree. We currently only support a single draft tree in the db at a time, so this argument is superfluous and may be safely ignored.
+**Output parameters**
+
+* `date_created` : (string) The creation date of the tree
+* `num_source_studies` : (int) The number of studies (publications) used as sources
+* `num_source_trees` : (int) The number of trees used as sources (may be >1 tree per study)
+* `taxonomy_version` : (string) The Open Tree Taxonomy version used as a source
+* `filtered_flags` : (list of strings) Taxa with these taxonomy flags were not used in construction of the tree
+* `root` : (dict) Describes the root node; see [node-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob) for details
+* `source_list` : (list of strings) Present if `include_source_list` is "true"; each item is a sourceid-string; length is `num_source_trees`; sourceid_map contains details for each string
+* `sourceid_map` : (dict) Present if `include_source_list` is "true"; keys are sourceid-strings from source_list; values are git_sha, treeid, studyid; see [sourceid_map](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#sourceid_map) for details
+* `synth_id` : (string) The unique string for this version of the tree
 
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json" -d '{"source_list":false}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json" -d '{"source_list":true}'
 
 ```
 
-*Example result:*    
+*Example result:*  (source list abbreviated)  
 ```json
 {
-  "synth_id" : "opentree4.1",
-  "root_node_id" : "ott93302",    # in v2 this was an integer
-  "num_source_trees" : 484,
-  "date_completed" : "2016-02-09 18:14:43",
-  "taxonomy_version" : "2.9draft12",
-  "num_tips" : 2424255,
-  "root_taxon_name" : "cellular organisms",
-  "num_source_studies" : 478,
-  "filtered_flags" : [ "major_rank_conflict", "major_rank_conflict_inherited", "environmental", "unclassified_inherited", "unclassified", "viral", "barren", "not_otu", "incertae_sedis", "incertae_sedis_inherited", "extinct_inherited", "extinct", "hidden", "unplaced", "unplaced_inherited", "was_container", "inconsistent", "hybrid", "merged" ],
-  "root_ott_id" : 93302
+	"date_created" : "2016-02-09 18:14:43",
+	"num_source_studies" : 484,
+	"num_source_trees" : 484,
+	"taxonomy_version" : "2.9draft12",
+	"filtered_flags" : [ "major_rank_conflict", "major_rank_conflict_inherited", "environmental", "unclassified_inherited", "unclassified", "viral", "barren", "not_otu", "incertae_sedis", "incertae_sedis_inherited", "extinct_inherited", "extinct", "hidden", "unplaced", "unplaced_inherited", "was_container", "inconsistent", "hybrid" ],
+	"root" : {
+		"taxon" : {
+				"tax_sources" : [ "ncbi:13157"],
+				"unique_name" : "cellular_organisms",
+				"name" : "cellular_organisms",
+				"rank" : "no rank",
+				"ott_id" : 93302
+		},
+		"num_tips" : 2424255,
+		"node_id" : "ott93302",
+	},
+	"source_list" : [ "ot_157@tree1",  "pg_479@tree636" , "pg_2661@tree6198", ..., "pg_1131@tree2265" ],
+	"source_id_map" : {
+		"ot_157@tree1" : {
+			"git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
+			"tree_id" : "tree1",
+			"study_id" : "ot_157",
+		},
+		"pg_479@tree636" : {
+			"git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
+			"tree_id" : "tree636",
+			"study_id" : "pg_479",
+		},
+		"pg_2661@tree6198" : {
+			"git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
+			"tree_id" : "tree6198",
+			"study_id" : "pg_2661",
+		},
+		...
+		"pg_1131@tree2265" : {
+			"git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
+			"tree_id" : "tree2265",
+			"study_id" : "pg_1131",
+		},
+	},
+	"synth_id" : "opentree4.1",
 }
 ```
 
@@ -74,18 +112,31 @@ POST    /tree_of_life/node_info
 
 Returns summary information about a node in the graph. The node of interest may be specified using *either* a node id or an taxon id, **but not both**. If the specified node or OTT id is not in the graph, an error will be returned.
 
-##### Parameters:
+##### Input parameters:
 
 *Parameters with bold type definitions are required.*
 
-```node_id``` : string<br/>
+`node_id` : string<br/>
 The node id of the node of interest. This argument may not be combined with `ott_id`.
 
-```ott_id``` : long<br/>
+`ott_id` : long<br/>
 The ott id of the node of interest. This argument may not be combined with `node_id`.
 
-```include_lineage``` : boolean<br/>
+`include_lineage` : boolean<br/>
 Include the ancestral lineage of the node in the draft tree. If this argument is `true`, then a list of all the ancestors of this node in the draft tree, down to the root of the tree itself, will be included in the results. Higher list indices correspond to more inclusive (i.e. deeper) ancestors, with the immediate parent of the specified node occupying position 0 in the list.
+
+#### Output parameters
+
+`node_id`: (string) <br>
+The canonical identifier of the node. This may be different than the input node_id.
+
+`num_tips`: (int)<br>
+The number of descendent tips
+
+`taxon` : (dict)<br>
+Taxonomy fields (ott_id, name, rank : rank-string, unique_name, tax_sources), if the node is a taxon. See taxon-blob for details.
+
+
 
 *Example command:*
 
@@ -96,20 +147,22 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
 *Example result:*    
 ```json
 {
+	"node_id" : "mrcaott234ott568",
+	"num_tips" :
   "synth_data" : {
     "partial_path_of" : {
-      "pg_2573_tree5959" : "node1011373"
+      "pg_2573@tree5959" : "node1011373"
     },
     "supported_by" : {
       "taxonomy" : "2.9draft12"
     },
     "source_id_map" : {
-      "pg_2573_tree5959" : {
+      "pg_2573@tree5959" : {
         "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
         "tree_id" : "tree5959",
         "study_id" : "pg_2573"
       },
-      "pg_2822_tree6569" : {
+      "pg_2822@tree6569" : {
         "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
         "tree_id" : "tree6569",
         "study_id" : "pg_2822"
@@ -120,7 +173,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
       }
     },
     "terminal" : {
-      "pg_2822_tree6569" : "ott696271"
+      "pg_2822@tree6569" : "ott696271"
     },
     "tip_descendants" : 14302,
     "synth_id" : "opentree4.1"
@@ -137,7 +190,6 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
     "rank" : "class",
     "ott_id" : 81461
   },
-  "node_id" : "ott81461"    # in v2 this was an integer
 }
 ```
 
