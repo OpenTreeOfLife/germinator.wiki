@@ -1,5 +1,7 @@
 The APIs use a number of standardized dictionaries to group fields in the output parameters. This doc describes these custom datatypes.
 
+This page is part of the [[Open Tree of Life Web APIs]].
+
 ##taxon-blob
 
 The taxon-blob groups fields about a taxon. It is used in the tree-of-life and taxonomy methods. A taxon blob has the following fields (a field is absent if no value, not returned as empty string):
