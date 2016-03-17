@@ -1,31 +1,26 @@
 The APIs use a number of standardized dictionaries to group fields in the output parameters. This doc describes these custom datatypes.
 
 ##taxon-blob
+
 The taxon-blob groups fields about a taxon. It is used in the tree-of-life and taxonomy methods. A taxon blob has the following fields (a field is absent if no value, not returned as empty string):
 
-  `ott_id` : (int) the OTT ID
-
-  `name` : (string) taxon-name-string
-
-  `rank` : (string) rank-string
-
-  `unique_name` : (string) the string that uniquely identifies the taxon in OTT
-  
-  `tax_sources` : (list of strings) an ordered list of identifiers for taxonomic sources, such as other taxonomies, that define taxa judged equivalent to this taxon. Each string in the list has a [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#s_datatypes) syntax, so this field might hold [“ncbi:9242”, “h2007:”, “http://dx.doi.org/10.9779/azhjj0”], for example.
+* `ott_id` : (int) the OTT ID
+* `name` : (string) taxon-name-string
+* `rank` : (string) rank-string
+* `unique_name` : (string) the string that uniquely identifies the taxon in OTT
+* `tax_sources` : (list of strings) an ordered list of identifiers for taxonomic sources, such as other taxonomies, that define taxa judged equivalent to this taxon. Each string in the list has a [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#s_datatypes) syntax, so this field might hold ``[“ncbi:9242”, “h2007:”, “http://dx.doi.org/10.9779/azhjj0”]``, for example.
 
 ##node-blob
 The node-blob groups the following fields that describe a node in the synthetic tree:
 
-    `node_id` : (string) the ID of the synthetic tree node, e.g. “mrcaott3504ott396446”
-    `taxon` : { }  a [taxon-blob](#taxon-blob); present only if the node is a taxon
-    `num_tips` : (int) the number of tips in the synthetic tree reachable tipward from the specified node; zero if the node is itself a synthetic tree tip.
-    `supported_by` : [support-blob](#support-blob)  e.g. {
-          "pg_1944@tree3959" : "node741000"
-    }
-    `conflicts_with` : { … }  [support-blob](#support-blob)
-    `resolves` :  { … }  [support-blob](#support-blob)
-    `partial_path_of` : { … }  [support-blob](#support-blob)
-    `terminal` : { … }  [support-blob](#support-blob)
+* `node_id` : (string) the ID of the synthetic tree node, e.g. “mrcaott3504ott396446”
+* `taxon` : { }  a [taxon-blob](#taxon-blob); present only if the node is a taxon
+* `num_tips` : (int) the number of tips in the synthetic tree reachable tipward from the specified node; zero if the node is itself a synthetic tree tip.
+* `supported_by` : [support-blob](#support-blob)
+* `conflicts_with` : { … }  [support-blob](#support-blob)
+* `resolves` :  { … }  [support-blob](#support-blob)
+* `partial_path_of` : { … }  [support-blob](#support-blob)
+* `terminal` : { … }  [support-blob](#support-blob)
 
 For the five support/conflict properties, the support-blob values are always nonempty. If there are no conflicting (resolving, etc.) source nodes, then the blob has no conflicts_with (resolves, etc.) field rather than a field whose value is an empty dictionary {}.
 
