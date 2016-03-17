@@ -3,16 +3,18 @@
 * [[Release notes for web API v3]] for users of v2
 * [V3 spec](https://docs.google.com/document/d/1XcgoQGJVxSgk-yKB-NAayQNZ2_QUQuw9_RIvbR2LeTw/edit) (google doc)
 
-There are methods for the various OpenTree components:
-* [synthetic tree](#synthetic-tree-methods)
-* [taxonomy](#taxonomy-methods)
-* [taxonomic name resolution (TNRS)](#tnrs-methods)
-* [studies (phylesystem)](#study-methods)
-* [tree collections](#tree-collection-methods)
-
 The base URL for all services:
 
 	https://api.opentreeoflife.org/v3/
+
+	There are methods for the various OpenTree components:
+	* [synthetic tree](#synthetic-tree-methods)
+	* [taxonomy](#taxonomy-methods)
+	* [taxonomic name resolution (TNRS)](#tnrs-methods)
+	* [studies (phylesystem)](#study-methods)
+	* [tree collections](#tree-collection-methods)
+
+As well as a detailed description of the [[Open Tree API datatypes]] (standardized sets of fields returned by some methods).
 
 ## Synthetic tree methods
 
