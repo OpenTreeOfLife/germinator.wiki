@@ -145,6 +145,8 @@ POST    /tree_of_life/subtree
 
 Given a node, return the subtree of the synthetic tree descended from that node, either in newick or [ArguSON](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) format. The start node may be specified using *either* a node id or an ott id, **but not both**. If the specified node is not in the synthetic tree (or is entirely absent from the graph), an error will be returned. There are size limits on this method: for format=newick, maxtips = 25000 and for format=arguson, limit=??
 
+If any of the node_ids does not designate a node, or if any of the ott_ids does not designate a taxon, the method yields a 400 response.
+
 **Input parameters**
 
 *Parameters with bold type definitions are required.*
@@ -154,8 +156,6 @@ Given a node, return the subtree of the synthetic tree descended from that node,
 * `format` : (string) Defines the tree format; either "newick" or "arguson"; default="newick"
 * `label_format` : (string) For format=newick only; defines the label type; one of  “name”, “id”, or “name_and_id”; default = “name_and_id”
 * `height_limit` : (int) maximum number of nodes between root and tips; limits the depth of the subtree; default = 3 with format=arguson; default = -1 (no limit) with format=newick
-
-If any of the node_ids does not designate a node, or if any of the ott_ids does not designate a taxon, the method yields a 400 response.
 
 **Output parameters**
 
@@ -186,6 +186,8 @@ POST    /tree_of_life/induced_subtree
 
 Return a tree with tips corresponding to the nodes identified in the input set(s), that is consistent with topology of the current draft tree. This tree is equivalent to the minimal subtree induced on the draft tree by the set of identified nodes. Any combination of node ids and ott ids may be used as input. Nodes or ott ids that do not correspond to any found nodes in the graph, or which are in the graph but are absent from the synthetic tree, will be identified in the output (but will of course not be present in the resulting induced tree). Branch lengths in the result may be arbitrary, and the leaf labels of the tree may either be taxonomic names or (for nodes not corresponding directly to named taxa) node ids.
 
+If any of the node_ids does not designate a node, or if any of the ott_ids does not designate a taxon, the method yields a 400 response.
+
 **WARNING: there is currently a known bug if any of the input nodes is the parent of another, the returned tree may be incorrect.** Please avoid this input case.
 
 **Input parameters**
@@ -195,8 +197,6 @@ Return a tree with tips corresponding to the nodes identified in the input set(s
 * `node_ids` : (strings) A list of node id strings
 * `ott_ids` : (int) set of ott id integers
 * `label_format` : (string) For format=newick only; defines the label type; one of  “name”, “id”, or “name_and_id”; default = “name_and_id”
-
-If any of the node_ids does not designate a node, or if any of the ott_ids does not designate a taxon, the method yields a 400 response.
 
 **Output parameters**
 
