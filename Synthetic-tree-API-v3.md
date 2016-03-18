@@ -1,7 +1,7 @@
 **_This is draft documentation for the not-yet-released v3 APIs. Maybe you are looking for the [current API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)?_**
 
 Methods to access information about and representations of the (current) draft synthetic tree of life. These methods do not accept taxon names as input, but instead require either:
-- Open Tree Taxonomy identifiers (OTT ids), which can be determined by using the [taxonomic name resolution services](#tnrs), or
+- Open Tree Taxonomy identifiers (OTT ids), which can be determined by using the [taxonomic name resolution services](https://github.com/OpenTreeOfLife/germinator/wiki/TNRS-API-v3), or
 - synthetic tree node ids, which can be determined using various methods such as [mrca](#mrca) or from the [tree browser](http://tree.opentreeoflife.org).
 
 The base URL for all services:
