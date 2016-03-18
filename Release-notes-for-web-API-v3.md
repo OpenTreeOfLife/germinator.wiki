@@ -46,6 +46,7 @@ Here is a summary of the other changes. Please see the documetation of each meth
   * renamed method from `taxonomy/taxon` for consistency with `tree_of_life/node_info`
   * renamed output parameter `ot:ottId` to `ott_id`
   * renamed output parameter `ot:ottTaxonName` to `name`
+  * the `synonyms` list no longer includes the name of the taxon itself
 * `taxonomy/mrca`:
   * renamed method from `taxonomy/lica` for consistency with `tree_of_life/mrca`
   * renamed return parameter `lica` to `mrca` and returned as standardized dict of taxon fields  
@@ -57,6 +58,7 @@ Here is a summary of the other changes. Please see the documetation of each meth
   * renamed output parameters `*_name_ids` to `*_names`
   * `id` in results is now `name`
   * the `matches` list groups all of the taxon fields into a standardized `taxon` dict, with some parameter name changes and also the addition of information about taxonomy sources
+  * the `synonyms` list no longer includes the name of the taxon itself
 * `autocomplete_name`
   * renamed input parameter `include_dubious` to `include_suppressed`
   * renamed output parameter `ot:ottId` to `ott_id`  
