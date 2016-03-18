@@ -58,47 +58,6 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-
 *Example result:*  (source list abbreviated)  
 ```json
 {
-	"date_created" : "2016-02-09 18:14:43",
-	"num_source_studies" : 484,
-	"num_source_trees" : 484,
-	"taxonomy_version" : "2.9draft12",
-	"filtered_flags" : [ "major_rank_conflict", "major_rank_conflict_inherited", "environmental", "unclassified_inherited", "unclassified", "viral", "barren", "not_otu", "incertae_sedis", "incertae_sedis_inherited", "extinct_inherited", "extinct", "hidden", "unplaced", "unplaced_inherited", "was_container", "inconsistent", "hybrid" ],
-	"root" : {
-		"taxon" : {
-				"tax_sources" : [ "ncbi:13157"],
-				"unique_name" : "cellular_organisms",
-				"name" : "cellular_organisms",
-				"rank" : "no rank",
-				"ott_id" : 93302
-		},
-		"num_tips" : 2424255,
-		"node_id" : "ott93302",
-	},
-	"source_list" : [ "ot_157@tree1",  "pg_479@tree636" , "pg_2661@tree6198", ..., "pg_1131@tree2265" ],
-	"source_id_map" : {
-		"ot_157@tree1" : {
-			"git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
-			"tree_id" : "tree1",
-			"study_id" : "ot_157",
-		},
-		"pg_479@tree636" : {
-			"git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
-			"tree_id" : "tree636",
-			"study_id" : "pg_479",
-		},
-		"pg_2661@tree6198" : {
-			"git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
-			"tree_id" : "tree6198",
-			"study_id" : "pg_2661",
-		},
-		...
-		"pg_1131@tree2265" : {
-			"git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
-			"tree_id" : "tree2265",
-			"study_id" : "pg_1131",
-		},
-	},
-	"synth_id" : "opentree4.1",
 }
 ```
 
@@ -112,31 +71,22 @@ POST    /tree_of_life/node_info
 
 Returns summary information about a node in the graph. The node of interest may be specified using *either* a node id or an taxon id, **but not both**. If the specified node or OTT id is not in the graph, an error will be returned.
 
-##### Input parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-`node_id` : string<br/>
-The node id of the node of interest. This argument may not be combined with `ott_id`.
+* `node_id` : (string) The node id of the node of interest. This argument may not be combined with `ott_id`.
+* `ott_id` : (long int) The ott id of the node of interest. This argument may not be combined with `node_id`.
+* `include_lineage` : (boolean) Include the ancestral lineage of the node in the draft tree. If this argument is `true`, then a list of all the ancestors of this node in the draft tree, down to the root of the tree itself, will be included in the results. Higher list indices correspond to more inclusive (i.e. deeper) ancestors, with the immediate parent of the specified node occupying position 0 in the list.
 
-`ott_id` : long<br/>
-The ott id of the node of interest. This argument may not be combined with `node_id`.
+**Output parameters**
 
-`include_lineage` : boolean<br/>
-Include the ancestral lineage of the node in the draft tree. If this argument is `true`, then a list of all the ancestors of this node in the draft tree, down to the root of the tree itself, will be included in the results. Higher list indices correspond to more inclusive (i.e. deeper) ancestors, with the immediate parent of the specified node occupying position 0 in the list.
-
-#### Output parameters
-
-`node_id`: (string) <br>
-The canonical identifier of the node. This may be different than the input node_id.
-
-`num_tips`: (int)<br>
-The number of descendent tips
-
-`taxon` : (dict)<br>
-Taxonomy fields (ott_id, name, rank : rank-string, unique_name, tax_sources), if the node is a taxon. See taxon-blob for details.
-
-
+* `node_id`: (string) The canonical identifier of the node. This may be different than the input node_id.
+* `num_tips`: (int) The number of descendent tips
+* `taxon` : (dict) Taxonomy fields (ott_id, name, rank : rank-string, unique_name, tax_sources), if the node is a taxon. See [taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#taxon-blob) for details.
+* `synth_data` : (dict) the [support-blobs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#support-blob) that describe how input trees conflict with / support this node
+* `source_id_map` : (dict) Keys are sourceid-strings from support-blobs; values are git_sha, treeid, studyid; see [sourceid_map](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#source-id-map) for details
+* `lineage` : (list of [node-blobs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob))
 
 *Example command:*
 
@@ -147,49 +97,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
 *Example result:*    
 ```json
 {
-	"node_id" : "mrcaott234ott568",
-	"num_tips" :
-  "synth_data" : {
-    "partial_path_of" : {
-      "pg_2573@tree5959" : "node1011373"
-    },
-    "supported_by" : {
-      "taxonomy" : "2.9draft12"
-    },
-    "source_id_map" : {
-      "pg_2573@tree5959" : {
-        "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
-        "tree_id" : "tree5959",
-        "study_id" : "pg_2573"
-      },
-      "pg_2822@tree6569" : {
-        "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
-        "tree_id" : "tree6569",
-        "study_id" : "pg_2822"
-      },
-      "taxonomy" : {
-        "name" : "ott",
-        "version" : "2.9draft12"
-      }
-    },
-    "terminal" : {
-      "pg_2822@tree6569" : "ott696271"
-    },
-    "tip_descendants" : 14302,
-    "synth_id" : "opentree4.1"
-  },
-  "taxon" : {
-    "tax_sources" : {
-      "irmng" : "1142",
-      "worms" : "1836",
-      "gbif" : "212",
-      "ncbi" : "8782"
-    },
-    "unique_name" : "Aves",
-    "name" : "Aves",
-    "rank" : "class",
-    "ott_id" : 81461
-  },
+
 }
 ```
 
@@ -203,18 +111,17 @@ POST    /tree_of_life/mrca
 
 Get the MRCA of a set of nodes on the current draft tree. Accepts any combination of node ids and ott ids as input. Returns information about the most recent common ancestor (MRCA) node as well as the most recent taxonomic ancestor (MRTA) node (the smallest taxon that encompasses the query; the MRCA and MRTA may be the same node). Node ids that are not in the synthetic tree are dropped from the MRCA calculation. For a valid ott id that is not in the synthetic tree (i.e. it is not recovered as monophyletic from the source tree information), the taxonomic descendants of the node are used in the MRCA calculation. Returns any unmatched node ids / ott ids.
 
-##### Parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-```node_ids``` : strings<br/>
-A set of node ids (v2: integers)
+* `node_ids` : (strings) A list of node id strings
+* `ott_ids` : (int) set of ott id integers
 
-```ott_ids``` : ints<br/>
-A set of ott ids
+**Output parameters**
 
-```synth_id``` : string<br/>
-The identifier for the synthesis tree. We currently only support a single draft tree in the db at a time, so this argument is superfluous and may be safely ignored.
+* `mrca` : a node-blob that describes the node that is the mrca of the input ids
+* `nearest_taxon` : a taxon-blob that describes the mrta of the input ids; present only if the mrca is not a taxon
 
 *Example command:*
 
@@ -225,42 +132,35 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
 *Example result:*    
 ```json
 {
-  "node_ids_not_in_tree" : [ "ott501678" ],
-  "ott_ids_not_in_tree" : [ 10101010 ],
-  "nearest_taxon" : {
-    "unique_name" : "Aves",
-    "name" : "Aves",
-    "rank" : "class",
-    "ott_id" : 81461,
-    "node_id" : "ott81461"
-  },
-  "synth_id" : "opentree4.1",
-  "node_id" : "ott81461"    # in v2 this was an integer
 }
 ```
 
 ### <a name="subtree_tree"></a>subtree (tree of life)
 
-*Return the complete subtree below a given node.*
+*Return the subtree below a given node.*
 
 ```
 POST    /tree_of_life/subtree
 ```
 
-Return a complete subtree of the draft tree descended from some specified node. The node to use as the start node may be specified using *either* a node id or an ott id, **but not both**. If the specified node is not in the synthetic tree (or is entirely absent from the graph), an error will be returned.
+Given a node, return the subtree of the synthetic tree descended from that node, either in newick or [ArguSON](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) format. The start node may be specified using *either* a node id or an ott id, **but not both**. If the specified node is not in the synthetic tree (or is entirely absent from the graph), an error will be returned. There are size limits on this method: for format=newick, maxtips = 25000 and for format=arguson, limit=??
 
-##### Parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-```node_id``` : string  (v2: int)<br/>
-The node id of the node in the tree that should serve as the root of the tree returned. This argument may not be used in combination with `ott_id`.
+* `node_id` : (string) The node id of the node in the tree that should serve as the root of the tree returned. This argument may not be used in combination with `ott_id`.
+* `ott_id` : (long) The ott id of the node in the tree that should serve as the root of the tree returned. This argument may not be used in combination with `node_id`.
+* `format` : (string) Defines the tree format; either "newick" or "arguson"; default="newick"
+* `label_format` : (string) For format=newick only; defines the label type; one of  “name”, “id”, or “name_and_id”; default = “name_and_id”
+* `height_limit` : (int) maximum number of nodes between root and tips; limits the depth of the subtree; default = 3 with format=arguson; default = -1 (no limit) with format=newick
 
-```ott_id``` : long<br/>
-The ott id of the node in the tree that should serve as the root of the tree returned. This argument may not be used in combination with `node_id`.
+If any of the node_ids does not designate a node, or if any of the ott_ids does not designate a taxon, the method yields a 400 response.
 
-```synth_id``` : string<br/>
-The identifier for the synthesis tree. We currently only support a single draft tree in the db at a time, so this argument is superfluous and may be safely ignored.
+**Output parameters**
+
+* `newick` : (string) The subtree in newick format; present if format=newick
+* `arguson` : (dict) The subtree in arguson format; see [arguson documentation](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) for details
 
 *Example command:*
 
@@ -288,33 +188,28 @@ Return a tree with tips corresponding to the nodes identified in the input set(s
 
 **WARNING: there is currently a known bug if any of the input nodes is the parent of another, the returned tree may be incorrect.** Please avoid this input case.
 
-##### Parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-```node_ids``` : strings (v2: longs)<br/>
-Node ids indicating nodes to be used as tips in the induced tree
+* `node_ids` : (strings) A list of node id strings
+* `ott_ids` : (int) set of ott id integers
+* `label_format` : (string) For format=newick only; defines the label type; one of  “name”, “id”, or “name_and_id”; default = “name_and_id”
 
-```ott_ids``` : longs<br/>
-OTT ids indicating nodes to be used as tips in the induced tree
+If any of the node_ids does not designate a node, or if any of the ott_ids does not designate a taxon, the method yields a 400 response.
 
-```synth_id``` : string<br/>
-The identifier for the synthesis tree. We currently only support a single draft tree in the db at a time, so this argument is superfluous and may be safely ignored.
+**Output parameters**
+
+* `newick` : (string) The subtree in newick format
 
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/induced_subtree -H "content-type:application/json" -d '{"ott_ids":[292466, 501678, 267845, 666104, 316878, 102710, 176458]}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/induced_subtree -H "content-type:application/json" -d '{"ott_ids":[292466, 267845, 666104, 316878, 102710]}'
 ```
 
 *Example result:*    
 ```json
 {
-  "node_ids_not_in_tree" : [ ],
-  "node_ids_not_in_graph" : [ ],
-  "ott_ids_not_in_tree" : [ 501678, 176458 ],
-  "tree_id" : "opentree4.0",
-  "ott_ids_not_in_graph" : [ ],
-  "newick" : "(Struthio_ott292466,((Clangula_ott316878,Perdix_ott102710)Galloanserae_ott5839486,(Cinclus_ott267845,Setophaga_ott666104))Neognathae_ott241846)Aves_ott81461;"
 }
 ```

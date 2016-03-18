@@ -44,10 +44,10 @@ Example:
     }
 ```
 
-The `sourceid-string` is a short identifier for an source tree. The full description of a source tree consists of a study ID, a tree ID, and the SHA that identifies the version of the study. Because passing around this triple of information to refer to a study tree is cumbersome, many methods use a unique string to refer to a tree. These strings are given pseudo-type `sourceid-string`. Client code should treat this string as an opaque key and look up the full information in the the [source-id-map](#source-id-map), which provides the triple of information that fully describes each source tree.
+The `sourceid-string` is a short identifier for an source tree (or taxonomy). There are several properties required to uniquely identify a source, so we return the full description only once per result (in the [source-id-map](#source-id-map)) and simply return a unique string with pseudo-type `sourceid-string` in the support-blob. Client code should treat this string as an opaque key and look up the full information in the the [source-id-map](#source-id-map), which provides full information for each source.
 
 ##source-id-map
-A source-id-map object is a dictionary with sourceid-strings as keys. The value associated with each key is a blob with three properties: git_sha, tree_id, study_id. The values for each of these properties are strings. Example:
+The full description of a source tree consists of a study ID, a tree ID, and the SHA that identifies the version of the study. A source-id-map object is a dictionary with sourceid-strings as keys. The value associated with each key is a blob with three properties: git_sha, tree_id, study_id. The values for each of these properties are strings. The source-id-map can also list the taxonomy as a source, with name and version as properties. Example:
 
 ```json
 "source_id_map" : {
@@ -55,6 +55,12 @@ A source-id-map object is a dictionary with sourceid-strings as keys. The value 
         "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
         "tree_id" : "tree5959",
         "study_id" : "pg_2573"
+      },
+      {
+        "taxonomy" : {
+          "name" : "ott",
+          "version" : "2.9draft12"
+        }
       }
     }
 ```
