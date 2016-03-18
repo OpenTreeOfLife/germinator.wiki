@@ -155,7 +155,7 @@ If any of the node_ids does not designate a node, or if any of the ott_ids does 
 * `ott_id` : (long) The ott id of the node in the tree that should serve as the root of the tree returned. This argument may not be used in combination with `node_id`.
 * `format` : (string) Defines the tree format; either "newick" or "arguson"; default="newick"
 * `label_format` : (string) For format=newick only; defines the label type; one of  “name”, “id”, or “name_and_id”; default = “name_and_id”
-* `height_limit` : (int) maximum number of nodes between root and tips; limits the depth of the subtree; default = 3 with format=arguson; default = -1 (no limit) with format=newick
+* `height_limit` : (int) maximum number of edges on path between root and tips; limits the depth of the subtree; default = 3 with format=arguson; default = -1 (no limit) with format=newick
 
 **Output parameters**
 
