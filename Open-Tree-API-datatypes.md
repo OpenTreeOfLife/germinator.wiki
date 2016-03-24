@@ -47,29 +47,26 @@ Example:
     "taxonomy" : "2.9draft12"
   },
   "terminal" : {
-  "pg_2822@tree6569" : "ott240568"
+    "pg_2822@tree6569" : "ott240568"
   }
 ```
 
 The `sourceid-string` is a short identifier for an source tree (or taxonomy). There are several properties required to uniquely identify a source, so we return the full description only once per result (in the [source-id-map](#source-id-map)) and simply return a unique string with pseudo-type `sourceid-string` in the support-blob. Client code should treat this string as an opaque key and look up the full information in the the [source-id-map](#source-id-map), which provides full information for each source.
 
 ##source-id-map
-The full description of a source tree consists of a study ID, a tree ID, and the SHA that identifies the version of the study. A source-id-map object is a dictionary with sourceid-strings as keys. The value associated with each key is a blob with three properties: git_sha, tree_id, study_id. The values for each of these properties are strings. The source-id-map can also list the taxonomy as a source, with name and version as properties. Example:
+The full description of a source tree consists of a study ID, a tree ID, and the SHA that identifies the version of the study. A source-id-map object is a dictionary with sourceid-strings as keys. The value associated with each key is a blob with three properties: git_sha, tree_id, study_id. The values for each of these properties are strings. The source-id-map can also list the taxonomy as a source, with a simple id string. Example:
 
 ```json
 "source_id_map" : {
-      "pg_2573@tree5959" : {
-        "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
-        "tree_id" : "tree5959",
-        "study_id" : "pg_2573"
-      },
-      {
-        "taxonomy" : {
-          "name" : "ott",
-          "version" : "2.9draft12"
-        }
-      }
-    }
+  "pg_2573@tree5959" : {
+    "git_sha" : "c6ce2f9067e9c74ca7b1f770623bde9b6de8bd1f",
+    "tree_id" : "tree5969",
+    "study_id" : "pg_2573"
+  },
+  "ott2.9draft12" : {
+    "taxonomy" : "ott2.9draft12"
+  }
+}
 ```
 
 ##extended-taxon-blob
