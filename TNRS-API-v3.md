@@ -24,33 +24,42 @@ This page is part of the [[Open Tree of Life Web APIs]].
 POST    /tnrs/match_names
 ```
 
-Accepts one or more taxonomic names and returns information about potential matches for these names to known taxa in OTT. This service uses taxonomic contexts to disambiguate homonyms and misspelled names; a context may be specified using the `context_name` parameter. If no context is specified, then the context will be inferred: the shallowest taxonomic context that contains all unambiguous names in the input set will be used. A name is considered unambiguous if it is not a synonym and has only one exact match to any taxon name in the entire taxonomy.
+Accepts one or more taxonomic names and returns information about potential matches for these names to known taxa in OTT. This service uses taxonomic contexts to disambiguate homonyms and misspelled names; a context may be specified using the `context_name` parameter. If no context is specified, then the context will be inferred: the shallowest taxonomic context that contains all unambiguous names in the input. A name is considered unambiguous if it is not a synonym and has only one exact match to any taxon name in the entire taxonomy.
 
-[Taxonomic contexts](#contexts) are uncontested higher taxa that have been selected to allow limits to be applied to the scope of TNRS searches (e.g. 'match names only within flowering plants'). Once a context has been identified (either user-specified or inferred), all taxon name matches will performed only against taxa within that context.
+[Taxonomic contexts](#contexts) are uncontested higher taxa that have been selected to allow limits to be applied to the scope of TNRS searches (e.g. 'match names only within flowering plants'). Once a context has been identified (either user-specified or inferred), all taxon name matches will performed only against taxa within that context. Using contexts increases both speed and accuracy of the service, so we highly recommending setting a context. For a list of available taxonomic contexts, see the [contexts](#contexts) service.
 
-For a list of available taxonomic contexts, see the [contexts](#contexts) service.
-
-##### Parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-**```names``` : strings**<br/>
-An array of taxon names to be queried. Currently limited to 1000 names.
+* `names` : (list of string) An array of taxon names to be queried. Currently limited to 1000 names.
+* `context_name` : (string) The name of the taxonomic context to be searched
+* `do_approximate_matching` : (boolean) Whether or not to perform approximate string (a.k.a. "fuzzy") matching. Will greatly improve speed if this is turned OFF (false). By default, however, it is on (true).
+* `include_suppressed` : (boolean) When true, we suppress taxa with certain flags from the TNRS service. The taxonomy documentation contains a [list of the is_suppressed flags](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs).
 
-```context_name``` : string<br/>
-The name of the taxonomic context to be searched
+**Output parameters**
 
-```do_approximate_matching``` : boolean<br/>
-A boolean indicating whether or not to perform approximate string (a.k.a. "fuzzy") matching. Will greatly improve speed if this is turned OFF (false). By default, however, it is on (true).
+* `governing_code` : (string)   e.g. "ICN"
+* `unambiguous_names` : (list of string) A list of the input names that are not synonyms and have only one exact match to any taxon name in the entire taxonomy.
+* `unmatched_names` : (list of string) A list of the input names that could not be matched.
+* `matched_names` : (list of string) A list of the input names that were matched.
+* `context` : (string) The context used for the search
+* `includes_approximate_matches` : (boolean)
+* `includes_deprecated_taxa` : (boolean) Whether or not the search included deprecated taxa.
+* `includes_suppressed_names` : (boolean) Whether or not the search included [suppressed taxa](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs).
+* `taxonomy` : (dict) Information about the taxonomy (same fields as [taxonomy/about](https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3#about_taxonomy)).
+* `results` : (list of dict) A list of the results for each input name:
+  * `name` : (string) The input name string being matched
+	* `matches` : (list of dict) A list of the matches for this name. Each match is a dictionary of fields that describe both the matched taxon and the match itself.
+     * `matched_name` : (string) The name matched to the input.
+		 * `search_string` : (string) The input name.
+     * `score` : (float) A score that represents the closeness of the match (perfect matches have score = 1.0).
+		 * `is_approximate_match` : (boolean) Whether this is an approximate match
+		 * `is_synonym` : (boolean) Whether match was via a synonym
+		 * `nomenclature_code` : (string)
+		 * `taxon` : (dict) an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob) with fields `ott_id`, `name`, `rank`, `unique_name`, `tax_sources` and `is_suppressed`
+}
 
-```ids``` : strings<br/>
-An array of ids to use for identifying names. These will be assigned to each name in the `names` array. If `ids` is provided, then `ids` and `names` must be identical in length.
-
-```include_deprecated``` : boolean<br/>
-A boolean indicating whether or not to include deprecated taxa in the search.
-
-```include_dubious``` : boolean<br/>
-Whether to include so-called 'dubious' taxa--those which are not accepted by OTT.
 
 *Example command:*
 
@@ -63,96 +72,6 @@ $ curl -X POST https://api.opentreeoflife.org/v2/tnrs/match_names \
 *Example result:*    
 ```json
 {
-  "governing_code" : "ICN",
-  "unambiguous_name_ids" : [ "Barnadesia", "Aster", "Erigeron", "Symphyotrichum" ],
-  "unmatched_name_ids" : [ ],
-  "matched_name_ids" : [ "Barnadesia", "Aster", "Erigeron", "Symphyotrichum" ],
-  "context" : "Asteraceae",
-  "includes_deprecated_taxa" : false,
-  "includes_dubious_names" : false,
-  "includes_approximate_matches" : true,
-  "taxonomy" : {
-    "weburl" : "https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-Taxonomy",
-    "author" : "open tree of life project",
-    "source" : "ott2.9draft12"
-  },
-  "results" : [ {
-    "id" : "Erigeron",
-    "matches" : [ {
-      "matched_node_id" : 3486540,
-      "synonyms" : [ "Trimorpha", "Erigeron" ],
-      "flags" : [ ],
-      "ot:ottTaxonName" : "Erigeron",
-      "search_string" : "erigeron",
-      "matched_name" : "Erigeron",
-      "is_synonym" : false,
-      "score" : 1.0,
-      "unique_name" : "Erigeron",
-      "ot:ottId" : 643717,
-      "is_deprecated" : false,
-      "nomenclature_code" : "ICN",
-      "is_approximate_match" : false,
-      "rank" : "",
-      "is_dubious" : false
-    } ]
-  }, {
-    "id" : "Symphyotrichum",
-    "matches" : [ {
-      "matched_node_id" : 3485744,
-      "synonyms" : [ "Symphyotrichum" ],
-      "flags" : [ ],
-      "ot:ottTaxonName" : "Symphyotrichum",
-      "search_string" : "symphyotrichum",
-      "matched_name" : "Symphyotrichum",
-      "is_synonym" : false,
-      "score" : 1.0,
-      "unique_name" : "Symphyotrichum",
-      "ot:ottId" : 1058735,
-      "is_deprecated" : false,
-      "nomenclature_code" : "ICN",
-      "is_approximate_match" : false,
-      "rank" : "",
-      "is_dubious" : false
-    } ]
-  }, {
-    "id" : "Barnadesia",
-    "matches" : [ {
-      "matched_node_id" : 3472412,
-      "synonyms" : [ "Barnadesia", "Barnadesia Mutis" ],
-      "flags" : [ ],
-      "ot:ottTaxonName" : "Barnadesia",
-      "search_string" : "barnadesia",
-      "matched_name" : "Barnadesia",
-      "is_synonym" : false,
-      "score" : 1.0,
-      "unique_name" : "Barnadesia",
-      "ot:ottId" : 515698,
-      "is_deprecated" : false,
-      "nomenclature_code" : "ICN",
-      "is_approximate_match" : false,
-      "rank" : "",
-      "is_dubious" : false
-    } ]
-  }, {
-    "id" : "Aster",
-    "matches" : [ {
-      "matched_node_id" : 3487640,
-      "synonyms" : [ "Borkonstia", "Virgulaster", "Conyzanthus", "Aster", "Chlamydites", "Weberaster" ],
-      "flags" : [ ],
-      "ot:ottTaxonName" : "Aster",
-      "search_string" : "aster",
-      "matched_name" : "Aster",
-      "is_synonym" : false,
-      "score" : 1.0,
-      "unique_name" : "Aster",
-      "ot:ottId" : 5507594,
-      "is_deprecated" : false,
-      "nomenclature_code" : "ICN",
-      "is_approximate_match" : false,
-      "rank" : "",
-      "is_dubious" : false
-    } ]
-  } ]
 }
 ```
 
@@ -164,24 +83,27 @@ $ curl -X POST https://api.opentreeoflife.org/v2/tnrs/match_names \
 POST    /tnrs/autocomplete_name
 ```
 
-Assumes the input is a taxon name that may be incomplete (i.e. the beginning of a taxon name such as 'Ast', which would match 'Astelia', 'Astilbe', 'Aster', 'Asteroidea', 'Asteraceae', 'Astrantia', etc.). If the input string is an exact string match to an existing taxon name, then only the exact match will be returned, (i.e. the input 'Aster' will produce a single result 'Aster').
+**Important** This service is optimized for autocompleting name fields on a form. If you are trying to resolve a list of taxonomic names, you should use the [match_names](#match_names) method, which takes into account synonyms, taxonomic contexts, and string matching throughout the input string.
+
+The `autocomplete_name` method assumes the input is a taxon name that may be incomplete (i.e. the beginning of a taxon name such as 'Ast', which would match 'Astelia', 'Astilbe', 'Aster', 'Asteroidea', 'Asteraceae', 'Astrantia', etc.). If the input string is an exact string match to an existing taxon name, then only the exact match will be returned, (i.e. the input 'Aster' will produce a single result 'Aster').
 
 If name expansion identifies a valid genus name, the results will not include species names from within that genus, but if a trailing space exists in the input following a valid genus name, then species names will be returned. For example, both 'Garcin' and 'Garcinia' will match the genus name 'Garcinia' itself but will not match any species names within the genus, but 'Garcinia ' (note the trailing space) will match all the species in the genus, and 'Garcinia m' with match all species names in Garcinia with a specific epithet that starts with 'm'.
 
-**IMPORTANT NOTE: This service should not be used for general purpose TNRS queries.** It is optimized for and (obviously) intended for use *only* with autocomplete boxes on web forms. For all name matching purposes other than autocompleting name fields on forms, use the [`match_names`](#match_names) service.
-
-##### Parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-**```name``` : string**<br/>
-A string containing a single name (or partial name prefix) to be queried against the db
+* `name` : (string) A string containing a single name (or partial name prefix) to be queried.
+* `context_name` : (string) The name of the [taxonomic context](#contexts) to be searched
+* `include_dubious` : (boolean) Whether or not [suppressed taxa](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs) should be included in the results. Defaults to false (suppressed taxa not included).
 
-```context_name``` : string<br/>
-The name of the [taxonomic context](#contexts) to be searched
+**Output parameters**
+The method returns a list of matches. Each match is a dict containing the following parameters:
 
-```include_dubious``` : boolean<br/>
-A boolean indicating whether or not suppressed taxa should be included in the results. Defaults to false (suppressed taxa are not included).
+* `ott_id` : (long) The OTT identifier for the taxon
+* `unique_name` : (string) The unique name of the taxon
+* `is_suppressed` : (boolean) Whether the taxon is suppressed
+* `is_higher` : (boolean) Whether the taxon is a higher taxon (vs a terminal)
 
 *Example command:*
 
@@ -193,19 +115,17 @@ $ curl -X POST https://api.opentreeoflife.org/v2/tnrs/autocomplete_name \
 
 *Example result:*    
 ```json
-[ {
-  "unique_name" : "Endoxyla (genus in Holozoa)",
-  "ot:ottId" : 1098009,
-  "is_dubious" : false,
-  "is_higher" : true,
-  "node_id" : 1380833
-}, {
-  "unique_name" : "Endoxyla (genus in Nucletmycea)",
-  "ot:ottId" : 307183,
-  "is_dubious" : false,
-  "is_higher" : true,
-  "node_id" : 2724733
-} ]
+	[ {
+	  "is_suppressed" : false,
+	  "unique_name" : "Endoxyla (genus in Holozoa)",
+	  "ott_id" : 1098009,
+	  "is_higher" : true
+	}, {
+	  "is_suppressed" : false,
+	  "unique_name" : "Endoxyla (genus in Nucletmycea)",
+	  "ott_id" : 307183,
+	  "is_higher" : true
+	} ]
 ```
 
 ### <a name="contexts"></a>contexts
@@ -218,9 +138,12 @@ POST    /tnrs/contexts
 
 Taxonomic contexts are available to limit the scope of TNRS searches. These contexts correspond to uncontested higher taxa such as 'Animals' or 'Land plants'. This service returns a list containing all available taxonomic context names, which may be used as input (via the `context_name` parameter) to limit the search scope of other services including [match_names](#match_names) and [autocomplete_name](#autocomplete_name).
 
-##### Parameters:
+**Input parameters**
 
-*Parameters with bold type definitions are required.*
+*None*
+
+**Output parameters**
+Returns a dictionary where each key is a context and each value is a list of higher taxa that are members of that context.
 
 *Example command:*
 
@@ -249,12 +172,16 @@ POST    /tnrs/infer_context
 
 Find the least inclusive [taxonomic context](#contexts) that includes all the unambiguous names in the input set. Unambiguous names are names with exact matches to non-homonym taxa. Ambiguous names (those *without* exact matches to non-homonym taxa) are indicated in results.
 
-##### Parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-**```names``` : strings**<br/>
-An array of taxon names to be queried.
+* `names` : (list of string) An array of taxon names to be queried.
+
+**Output parameters**
+* `context_name` : (string) The name of the context
+* `context_ott_id` : (long) The OTT ID of the context
+* `ambiguous_names` : (list of string) A list of names without exact matches that were not used in inferring the context. You can use the [match_name](#match_names) method to disambiguate names. 
 
 *Example command:*
 
