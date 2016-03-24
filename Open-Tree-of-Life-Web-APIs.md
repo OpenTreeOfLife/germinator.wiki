@@ -13,7 +13,6 @@ Links to methods for the various OpenTree components:
 * [taxonomy](#taxonomy-methods)
 * [taxonomic name resolution (TNRS)](#tnrs-methods)
 * [studies (phylesystem)](#study-methods)
-* [tree collections](#tree-collection-methods)
 
 As well as a detailed description of the [[Open Tree API datatypes]] (standardized sets of fields returned by some methods).
 
@@ -63,13 +62,3 @@ Methods for accessing published phylogenies in the phylesystem datastore. For de
 |[`/studies/properties`](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3#properties) | Return the list of properties that can be used to search studies and trees. |
 |[`/study/{STUDY_ID}`](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3#study) | Return a study. |
 |[`/study/{STUDY_ID}/tree/{TREE_ID}`](#tree) | Return a tree from within a study. |
-
-## Tree collection methods
-
-Methods for accessing collections - curated lists of study trees from phylesystem. For details, see the [[Tree Collections API v3]] page, or click on any method name.
-
-| URL                                        | Summary                |
-| -------------------------------------------|------------------------|
-|[`/collections/find_collections`](https://github.com/OpenTreeOfLife/germinator/wiki/Tree-collections-API-v3#find_collections) | Return a list of collections that match a given property. |
-|[`/collections/properties`](https://github.com/OpenTreeOfLife/germinator/wiki/Tree-collections-API-v3##properties) | Return a list of properties that can be used to search collections. |
-|[`/collection/{OWNER_ID}/{COLLECTION_NAME}`](https://github.com/OpenTreeOfLife/germinator/wiki/Tree-collections-API-v3##collection) | Return a collection. |
