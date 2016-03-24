@@ -18,7 +18,7 @@ This page is part of the [[Open Tree of Life Web APIs]].
 
 ### <a name="find_studies"></a>find_studies
 
-*Return a list of studies that match a given property. If no property provided, returns a list of all studies.*
+*Return a list of studies that match a given property.*
 
 ```
 POST    /studies/find_studies
@@ -26,26 +26,30 @@ POST    /studies/find_studies
 
 Perform a simple search for indexed studies. To find all studies, omit both the property and the value from your query.
 
-##### Parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-```exact``` : boolean<br/>
-Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
+* `exact` : (boolean) Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Note that fuzzy matching is only available for some string properties.
+* `property` : (string) The property to be searched. A list of searchable properties is available from the [properties](#properties) service (note that the 'find_studies' and 'find_trees' services have distinct search properties). To find all studies, omit both the property and the value from your query.
+* `value` : (string) The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value. To find all studies, omit both the property and the value from your query.
+* `verbose` : (boolean) Whether or not to include all metadata. By default, verbose=false and returns only the studyId
 
-```property``` : string<br/>
-The property to be searched on. A list of searchable properties is available from the [properties](#properties) service (note that the 'find_studies' and 'find_trees' services have distinct search properties). To find all studies, omit both the property and the value from your query.
-
-```value``` : string<br/>
-The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value. To find all studies, omit both the property and the value from your query.
-
-```verbose``` : boolean<br/>
-Whether or not to include all metadata. By default, only the nexson ids of elements will be returned.
+**Output parameters**
+* `ot:studyPublicationReference` : (string) The full publication reference for the study. Only returned if verbose=true.
+* `ot:curatorName` : (string) The name of the most recent curator. Only returned if verbose=true.
+* `ot:studyId` : (string) The study ID
+* `ot:studyYear` : (int) The publication year of the study. Only returned if verbose=true.
+* `ot:focalClade` : (long) The OTT Id of the focal clade. Only returned if verbose=true.
+* `is_deprecated`: (boolean) Whether or not a study holds the 'deprecated' flag. Ironically, this property is now deprecated. Only returned if verbose=true.
+* `ot:focalCladeOTTTaxonName` : (string) The taxon name of the focal clade. Only returned if verbose=true.
+* `ot:dataDeposit` : (string) The URL where data is permananently archived for this study (e.g. in TreeBASE, or Dryad, or some other data archive). Only returned if verbose=true.
+* `ot:studyPublication` : (string) The URL for the study (usually a DOI). Only returned if verbose=true.
 
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/studies/find_studies \
+$ curl -X POST https://api.opentreeoflife.org/v3/studies/find_studies \
 -H "content-type:application/json" -d \
 '{"property":"ot:studyId","value":"pg_719","verbose":true}'
 ```
@@ -77,34 +81,63 @@ POST    /studies/find_trees
 
 Perform a simple search for trees in indexed studies.
 
-##### Parameters:
+**Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-**```property``` : string**<br/>
-The property to be searched on. A list of searchable properties is available from the [properties](#properties) service (note that the 'find_studies' and 'find_trees' services have distinct search properties).
+* `property` : (string) The property to be searched on. A list of searchable properties is available from the [properties](#properties) service (note that the 'find_studies' and 'find_trees' services have distinct search properties).
+* `value` : (string) The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value.
+`exact` : (boolean) Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
+`verbose` : (boolean) Whether or not to include all metadata. By default, returns only minimal information to identify the study and tree
 
-**```value``` : string**<br/>
-The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value.
-
-```exact``` : boolean<br/>
-Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
-
-```verbose``` : boolean<br/>
-Whether or not to include all metadata. By default, only the nexson ids of elements will be returned.
+**Output parameters**
+* `ot:studyPublicationReference` : (string) The full publication reference for the study. Only returned if verbose=true.
+* `ot:curatorName` : (string) The name of the most recent curator. Only returned if verbose=true.
+* `ot:studyId` : (string) The study ID
+* `ot:studyYear` : (int) The publication year of the study. Only returned if verbose=true.
+* `ot:focalClade` : (long) The OTT Id of the focal clade. Only returned if verbose=true.
+* `is_deprecated`: (boolean) Whether or not a study holds the 'deprecated' flag. Ironically, this property is now deprecated. Only returned if verbose=true.
+* `ot:focalCladeOTTTaxonName` : (string) The taxon name of the focal clade. Only returned if verbose=true.
+* `ot:dataDeposit` : (string) The URL where data is permananently archived for this study (e.g. in TreeBASE, or Dryad, or some other data archive). Only returned if verbose=true.
+* `ot:studyPublication` : (string) The URL for the study (usually a DOI). Only returned if verbose=true.
+* `matched_trees` : (list of dict) A list of all matching trees in this study. Each match includes the following tree metadata: `ot:studyId`,  `ot:ottId`, `is_deprecated`, `ot:branchLengthMode`, `ot:originalLabel`, `oti_tree_id`, `ot:ottTaxonName`, and `ot:branchLengthDescription`
 
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/studies/find_trees \
+$ curl -X POST https://api.opentreeoflife.org/v3/studies/find_trees \
 -H "content-type:application/json" -d \
-'{"property":"ot:ottTaxonName","value":"Garcinia"}'
+'{"property":"ot:ottTaxonName","value":"Asterales"}'
 ```
 
 *Example result:*    
 ```json
 {
-  "matched_studies" : [ ]
+	"matched_studies" : [ {
+    "ot:studyId" : "pg_1926",
+    "matched_trees" : [ {
+      "oti_tree_id" : "pg_1926_tree3956",
+      "nexson_id" : "tree3956"
+    } ]
+  }, {
+    "ot:studyId" : "pg_24",
+    "matched_trees" : [ {
+      "oti_tree_id" : "pg_24_tree13",
+      "nexson_id" : "tree13"
+    } ]
+  }, {
+    "ot:studyId" : "pg_2899",
+    "matched_trees" : [ {
+      "oti_tree_id" : "pg_2899_tree6716",
+      "nexson_id" : "tree6716"
+    }, {
+      "oti_tree_id" : "pg_2899_tree6715",
+      "nexson_id" : "tree6715"
+    }, {
+      "oti_tree_id" : "pg_2899_tree6717",
+      "nexson_id" : "tree6717"
+    } ]
+  } ]
 }
 ```
 
@@ -118,14 +151,18 @@ POST    /studies/properties
 
 Get a list of properties that can be used to search for studies and trees.
 
-##### Parameters:
+**Input parameters**
 
-*Parameters with bold type definitions are required.*
+*None*
+
+**Output parameters**
+* `tree_properties` : (list of string) The list of searchable tree properties
+* `study_properties` : (list of string) The list of searchable study properties
 
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/studies/properties
+$ curl -X POST https://api.opentreeoflife.org/v3/studies/properties
 ```
 
 *Example result:*    
@@ -148,14 +185,11 @@ Given a studyID, return a JSON object. The 'data' property of that
 object will hold the [NexSON](http://purl.org/opentree/nexson) of that study.
 More detailed documentation of the possible arguments and return values (including as NeXML, NEXUS, or newick) are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md#fetch-a-study)
 
-##### Parameters:
-
-*Parameters with bold type definitions are required.*
 
 *Example command:*
 
 ```bash
-$ curl https://api.opentreeoflife.org/v2/study/pg_1144
+$ curl https://api.opentreeoflife.org/v3/study/pg_1144
 ```
 
 *Example result:*    
@@ -174,14 +208,10 @@ GET    /study/{STUDY_ID}/tree/{TREE_ID}
 
 Given a studyID and the ID of one of its trees, return a JSON object for the tree. More detailed documentation of the possible arguments and return values (including as NEXUS or newick) are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md#fine-grained-access-via-get)
 
-##### Parameters:
-
-*Parameters with bold type definitions are required.*
-
 *Example command:*
 
 ```bash
-$ curl https://api.opentreeoflife.org/v2/study/pg_1144/tree/tree2324
+$ curl https://api.opentreeoflife.org/v3/study/pg_1144/tree/tree2324
 ```
 
 *Example result:*    
