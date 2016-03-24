@@ -56,10 +56,8 @@ Accepts one or more taxonomic names and returns information about potential matc
      * `score` : (float) A score that represents the closeness of the match (perfect matches have score = 1.0).
 		 * `is_approximate_match` : (boolean) Whether this is an approximate match
 		 * `is_synonym` : (boolean) Whether match was via a synonym
-		 * `nomenclature_code` : (string)
-		 * `taxon` : (dict) an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob) with fields `ott_id`, `name`, `rank`, `unique_name`, `tax_sources` and `is_suppressed`
-}
-
+		 * `nomenclature_code` : (string) The code used for this match. 
+		 * `taxon` : (dict) an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob) with fields `ott_id`, `name`, `rank`, `unique_name`, `tax_sources` and `is_suppressed`.
 
 *Example command:*
 
@@ -181,7 +179,7 @@ Find the least inclusive [taxonomic context](#contexts) that includes all the un
 **Output parameters**
 * `context_name` : (string) The name of the context
 * `context_ott_id` : (long) The OTT ID of the context
-* `ambiguous_names` : (list of string) A list of names without exact matches that were not used in inferring the context. You can use the [match_name](#match_names) method to disambiguate names. 
+* `ambiguous_names` : (list of string) A list of names without exact matches that were not used in inferring the context. You can use the [match_name](#match_names) method to disambiguate names.
 
 *Example command:*
 
