@@ -32,8 +32,11 @@ Return metadata and information about the current version of the taxonomy.
 **Ouput parameters**
 
 * `weburl` : (string) The release page for this version of the taxonomy
-* `author` : (string) The author string, 'open tree of life project'
-* `source ` : (string) The version number of the taxonomy
+* `author` : (string) The author string
+* `name` : (string) The name of the taxonomy
+* `source ` : (string) The full identifying information for this version of the taxonomy
+* `version` : (string) The version number of the taxonomy
+
 
 *Example command:*
 
@@ -44,9 +47,11 @@ $ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/about
 *Example result:*    
 ```json
 {
-  "weburl" : "https://tree.opentreeoflife.org/about/taxonomy-version/ott2.9",
+	"weburl" : "https://tree.opentreeoflife.org/about/taxonomy-version/ott2.9",
   "author" : "open tree of life project",
-  "source" : "ott2.9draft12"
+  "name" : "ott",
+  "source" : "ott2.9draft12",
+  "version" : "2.9"
 }
 ```
 
