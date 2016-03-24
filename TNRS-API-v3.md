@@ -34,7 +34,7 @@ Accepts one or more taxonomic names and returns information about potential matc
 
 * `names` : (list of string) An array of taxon names to be queried. Currently limited to 1000 names.
 * `context_name` : (string) The name of the taxonomic context to be searched
-* `do_approximate_matching` : (boolean) Whether or not to perform approximate string (a.k.a. "fuzzy") matching. Will greatly improve speed if this is turned OFF (false). By default, however, it is on (true).
+* `do_approximate_matching` : (boolean) Whether or not to perform approximate string (a.k.a. "fuzzy") matching. Will greatly improve speed if false. Default = false.
 * `include_suppressed` : (boolean) When true, we suppress taxa with certain flags from the TNRS service. The taxonomy documentation contains a [list of the is_suppressed flags](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs).
 
 **Output parameters**
@@ -56,7 +56,7 @@ Accepts one or more taxonomic names and returns information about potential matc
      * `score` : (float) A score that represents the closeness of the match (perfect matches have score = 1.0).
 		 * `is_approximate_match` : (boolean) Whether this is an approximate match
 		 * `is_synonym` : (boolean) Whether match was via a synonym
-		 * `nomenclature_code` : (string) The code used for this match. 
+		 * `nomenclature_code` : (string) The code used for this match.
 		 * `taxon` : (dict) an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob) with fields `ott_id`, `name`, `rank`, `unique_name`, `tax_sources` and `is_suppressed`.
 
 *Example command:*
