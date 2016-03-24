@@ -122,6 +122,7 @@ Get the MRCA of a set of nodes on the current draft tree. Accepts any combinatio
 
 * `mrca` : a node-blob that describes the node that is the mrca of the input ids
 * `nearest_taxon` : a taxon-blob that describes the mrta of the input ids; present only if the mrca is not a taxon
+* `source_id_map` : (dict) Keys are sourceid-strings from support statements in the `mrca` node-blob; values are git_sha, treeid, studyid; see [sourceid_map](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#source-id-map) for details. 
 
 *Example command:*
 
