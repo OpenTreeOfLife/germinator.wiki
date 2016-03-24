@@ -62,7 +62,7 @@ Accepts one or more taxonomic names and returns information about potential matc
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/tnrs/match_names \
+$ curl -X POST https://api.opentreeoflife.org/v3/tnrs/match_names \
 -H "content-type:application/json" -d \
 '{"names":["Aster","Symphyotrichum","Erigeron","Barnadesia"]}'
 ```
@@ -106,7 +106,7 @@ The method returns a list of matches. Each match is a dict containing the follow
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/tnrs/autocomplete_name \
+$ curl -X POST https://api.opentreeoflife.org/v3/tnrs/autocomplete_name \
 -H "content-type:application/json" -d \
 '{"name":"Endoxyla","context_name":"All life"}'
 ```
@@ -146,7 +146,7 @@ Returns a dictionary where each key is a context and each value is a list of hig
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/tnrs/contexts
+$ curl -X POST https://api.opentreeoflife.org/v3/tnrs/contexts
 ```
 
 *Example result:*    
@@ -184,7 +184,7 @@ Find the least inclusive [taxonomic context](#contexts) that includes all the un
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v2/tnrs/infer_context \
+$ curl -X POST https://api.opentreeoflife.org/v3/tnrs/infer_context \
 -H "content-type:application/json" -d \
 '{"names":["Pan","Homo","Mus","Bufo","Drosophila"]}'
 ```
