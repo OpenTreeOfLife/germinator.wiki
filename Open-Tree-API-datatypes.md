@@ -16,32 +16,39 @@ The taxon-blob groups fields about a taxon. It is used in the tree-of-life and t
 The node-blob groups the following fields that describe a node in the synthetic tree:
 
 * `node_id` : (string) the ID of the synthetic tree node, e.g. “mrcaott3504ott396446”
-* `taxon` : { }  a [taxon-blob](#taxon-blob); present only if the node is a taxon
+* `taxon` : (dict)  a [taxon-blob](#taxon-blob); present only if the node is a taxon
 * `num_tips` : (int) the number of tips in the synthetic tree reachable tipward from the specified node; zero if the node is itself a synthetic tree tip.
-* `supported_by` : [support-blob](#support-blob)
-* `conflicts_with` : { … }  [support-blob](#support-blob)
-* `resolves` :  { … }  [support-blob](#support-blob)
-* `partial_path_of` : { … }  [support-blob](#support-blob)
-* `terminal` : { … }  [support-blob](#support-blob)
+* `supported_by` : (dict) a [support-blob](#support-blob)
+* `conflicts_with` : (dict) a [support-blob](#support-blob)
+* `resolves` :  (dict) a [support-blob](#support-blob)
+* `partial_path_of` : (dict) a [support-blob](#support-blob)
+* `terminal` : (dict) a [support-blob](#support-blob)
 
-The support-blob values are always nonempty. If there are no conflicting (resolving, etc.) source nodes, then the blob has no conflicts_with (resolves, etc.) field rather than a field whose value is an empty dictionary {}.
+The support-blob values are always nonempty - if there are no nodes in a particular category, then that category is simply absent rather than being an empty dictionary, {}.
 
 Whenever a node-blob is returned by a method, there is also (elsewhere in the method response) a [source-id-map](#source-id-map) (see below) so that the source tree ids in the support/conflict properties can be interpreted.
 
 ##support-blob
-The support-blob describes the source tree nodes that correspond to nodes in the synthetic tree. A support-blob is a dictionary keyed by source tree id (`sourceid-string`). The value is either a single nodeid-string, or a list of nodeid-strings, depending on whether the support/conflict relation involved is one-to-one or one-to-many. `supported_by`, `resolves`, and `terminal` are one-to-one; `partial_path_of` and `conflicts_with` are one-to-many.  
+The support-blob describes the source tree nodes that correspond to nodes in the synthetic tree. A support-blob is a dictionary keyed by source tree id (`sourceid-string`). The value is either a single nodeid-string, or a list of nodeid-strings, depending on whether the support/conflict relation involved is one-to-one or one-to-many.  The various support types are:
+
+* `terminal` - input tree nodes (one per tree) that are equivalent to this synthetic tree node (via an exact mapping, or the input tree terminal may be the only terminal descended from this synthetic tree node)
+* `supported_by` - input tree nodes (one per tree) that support this synthetic tree node
+* `partial_path_of` - the edge below this synthetic tree node is compatible with the edge below each of these input tree nodes (one per tree). This is not the only edge in the synthetic tree that maps to these nodes in the input trees; multiple synthetic tree edges are redundant with respect to the leaf set of each input tree.
+* `resolved_by` - input tree nodes (one or more per tree) resolved by this synthetic tree node. Each of these input tree nodes could be resolved in a manner that would display a node that corresponds to this synthetic tree node.
+* `conflicts_with` - input tree nodes (one or more per tree) that that conflict with this synthetic node.
 
 Example:
 
 ```json
-    "supported_by" : {
-      "pg_1944@tree3959" : "node741000",
-      "pg_2539@tree6294" : "node1094822"
-    }
-    {
-      "pg_1944@tree3959" : ["node741000", "node1094822"],
-     ...
-    }
+  "partial_path_of" : {
+    "pg_2573@tree5959" : "node1011373"
+  },
+  "supported_by" : {
+    "taxonomy" : "2.9draft12"
+  },
+  "terminal" : {
+  "pg_2822@tree6569" : "ott240568"
+  }
 ```
 
 The `sourceid-string` is a short identifier for an source tree (or taxonomy). There are several properties required to uniquely identify a source, so we return the full description only once per result (in the [source-id-map](#source-id-map)) and simply return a unique string with pseudo-type `sourceid-string` in the support-blob. Client code should treat this string as an opaque key and look up the full information in the the [source-id-map](#source-id-map), which provides full information for each source.
