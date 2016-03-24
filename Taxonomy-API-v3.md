@@ -67,7 +67,7 @@ Get information about a known taxon in the taxonomy.
 * `ott_id` : (long) The OTT id of the taxon of interest.
 * `include_children` : (boolean) Whether or not to include information about all the children of this taxon. By default, this option is set to false.
 * `include_lineage` : (boolean) Whether or not to include information about all the higher level taxa that include this taxon. By default, this option is set to false.
-* `list_terminal_descendants` : (boolean) Provide a list of terminal OTT ids contained by this taxon.
+* `include_terminal_descendants` : (boolean) Provide a list of terminal OTT ids contained by this taxon.
 
 **Output parameters**
 
@@ -81,7 +81,7 @@ Get information about a known taxon in the taxonomy.
 * `is_suppressed` : (boolean) Whether or not the taxon is suppressed from TNRS results
 * `lineage` : (list of dict)  All of the higher level taxa that include this taxon, with The least inclusive taxa at lower indices (i.e. higher indices are higher taxa). Each item is the list is an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob).
 * `children` : (list of dict) An array of the immediate children of this taxon. Each item is the list is an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob).
-* `terminal_descendents` : (list of long) An array of each terminal `ott_id` descended from this taxon.
+* `terminal_descendants` : (list of long) An array of each terminal `ott_id` descended from this taxon.
 
 *Example command:*
 
