@@ -37,6 +37,8 @@ The support-blob describes the source tree nodes that correspond to nodes in the
 * `resolved_by` - input tree nodes (one or more per tree) resolved by this synthetic tree node. Each of these input tree nodes could be resolved in a manner that would display a node that corresponds to this synthetic tree node.
 * `conflicts_with` - input tree nodes (one or more per tree) that that conflict with this synthetic node.
 
+For more detailed information on the support and conflict information, see the documentation on [Comparing trees](https://github.com/OpenTreeOfLife/germinator/wiki/Comparing-trees).
+
 Example:
 
 ```json
@@ -79,4 +81,4 @@ Certain taxonomy-related methods return taxon blobs that contain the additional 
 * `tax_sources` : (list of strings) an ordered list of identifiers for taxonomic sources, such as other taxonomies, that define taxa judged equivalent to this taxon. Each string in the list has a [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#s_datatypes) syntax, so this field might hold ``[“ncbi:9242”, “h2007:”, “http://dx.doi.org/10.9779/azhjj0”]``, for example.
 * `flags` : (list of strings) see the [taxonomy documentation](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags) for more info
 * `synonyms` : (list of strings) the synonyms for this taxon
-* `is_suppressed` : (boolean) ???
+* `is_suppressed` : (boolean) Whether or not the taxon is suppressed from TNRS results. See the [taxonomy documentation](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs) for a list of flags that lead to suppression.
