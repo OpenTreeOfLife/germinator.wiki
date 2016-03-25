@@ -21,6 +21,7 @@ The node-blob groups the following fields that describe a node in the synthetic 
 * `supported_by` : (dict) a [support-blob](#support-blob)
 * `conflicts_with` : (dict) a [support-blob](#support-blob)
 * `resolves` :  (dict) a [support-blob](#support-blob)
+* `resolved_by` : (dict) a [support-blob](#support-blob)
 * `partial_path_of` : (dict) a [support-blob](#support-blob)
 * `terminal` : (dict) a [support-blob](#support-blob)
 
@@ -34,7 +35,8 @@ The support-blob describes the source tree nodes that correspond to nodes in the
 * `terminal` - input tree nodes (one per tree) that are equivalent to this synthetic tree node (via an exact mapping, or the input tree terminal may be the only terminal descended from this synthetic tree node)
 * `supported_by` - input tree nodes (one per tree) that support this synthetic tree node
 * `partial_path_of` - the edge below this synthetic tree node is compatible with the edge below each of these input tree nodes (one per tree). This is not the only edge in the synthetic tree that maps to these nodes in the input trees; multiple synthetic tree edges are redundant with respect to the leaf set of each input tree.
-* `resolved_by` - input tree nodes (one or more per tree) resolved by this synthetic tree node. Each of these input tree nodes could be resolved in a manner that would display a node that corresponds to this synthetic tree node.
+* `resolves` - input tree nodes (one per tree) resolved by this synthetic tree node.  Each of these input tree nodes could be resolved in a manner that would display a node that corresponds to this synthetic tree node.
+* `resolved_by` - input tree nodes (one or more per tree) that resolve this synthetic tree node. 
 * `conflicts_with` - input tree nodes (one or more per tree) that that conflict with this synthetic node.
 
 For more detailed information on the support and conflict information, see the documentation on [Comparing trees](https://github.com/OpenTreeOfLife/germinator/wiki/Comparing-trees).
