@@ -51,13 +51,53 @@ Returns summary information about the current draft tree of life, including info
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json" -d '{"source_list":true}'
+$ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-type:application/json" -d '{"include_source_list":true}'
 
 ```
 
 *Example result:*  (source list abbreviated)  
 ```json
 {
+  "source_list" : [ "pg_2000@tree4098", "ot_167@tree1", "pg_2048@tree4220", "pg_2689@tree6241" ],
+  "date_created" : "2016-03-18 15:28:40",
+  "root" : {
+    "taxon" : {
+      "tax_sources" : [ "ncbi:131567" ],
+      "unique_name" : "cellular organisms",
+      "name" : "cellular organisms",
+      "rank" : "no rank",
+      "ott_id" : 93302
+    },
+    "num_tips" : 2424255,
+    "node_id" : "ott93302"
+  },
+  "num_source_trees" : 485,
+  "taxonomy_version" : "2.9draft12",
+  "source_id_map" : {
+    "pg_2000@tree4098" : {
+      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "tree_id" : "tree4098",
+      "study_id" : "pg_2000"
+    },
+    "ot_167@tree1" : {
+      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "tree_id" : "tree1",
+      "study_id" : "ot_167"
+    },
+    "pg_2048@tree4220" : {
+      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "tree_id" : "tree4220",
+      "study_id" : "pg_2048"
+    },
+    "pg_2689@tree6241" : {
+      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "tree_id" : "tree6241",
+      "study_id" : "pg_2689"
+    },
+  },
+  "num_source_studies" : 479,
+  "filtered_flags" : [ "major_rank_conflict", "major_rank_conflict_inherited", "environmental", "unclassified_inherited", "unclassified", "viral", "barren", "not_otu", "incertae_sedis", "incertae_sedis_inherited", "extinct_inherited", "extinct", "hidden", "unplaced", "unplaced_inherited", "was_container", "inconsistent", "hybrid", "merged" ],
+  "synth_id" : "opentree4.1"
 }
 ```
 
@@ -97,7 +137,40 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
 *Example result:*    
 ```json
 {
-
+  "partial_path_of" : {
+    "pg_2573@tree5959" : "node1011373"
+  },
+  "supported_by" : {
+    "taxonomy" : "2.9draft12"
+  },
+  "source_id_map" : {
+    "pg_2573@tree5959" : {
+      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "tree_id" : "tree5959",
+      "study_id" : "pg_2573"
+    },
+    "taxonomy" : {
+      "name" : "ott",
+      "version" : "2.9draft12"
+    },
+    "pg_2822@tree6569" : {
+      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "tree_id" : "tree6569",
+      "study_id" : "pg_2822"
+    }
+  },
+  "taxon" : {
+    "tax_sources" : [ "ncbi:8782", "worms:1836", "gbif:212", "irmng:1142" ],
+    "unique_name" : "Aves",
+    "name" : "Aves",
+    "rank" : "class",
+    "ott_id" : 81461
+  },
+  "num_tips" : 14302,
+  "terminal" : {
+    "pg_2822@tree6569" : "ott240568"
+  },
+  "node_id" : "ott81461"
 }
 ```
 
@@ -122,7 +195,7 @@ Get the MRCA of a set of nodes on the current draft tree. Accepts any combinatio
 
 * `mrca` : a node-blob that describes the node that is the mrca of the input ids
 * `nearest_taxon` : a taxon-blob that describes the mrta of the input ids; present only if the mrca is not a taxon
-* `source_id_map` : (dict) Keys are sourceid-strings from support statements in the `mrca` node-blob; values are git_sha, treeid, studyid; see [sourceid_map](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#source-id-map) for details. 
+* `source_id_map` : (dict) Keys are sourceid-strings from support statements in the `mrca` node-blob; values are git_sha, treeid, studyid; see [sourceid_map](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#source-id-map) for details.
 
 *Example command:*
 
@@ -133,6 +206,42 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
 *Example result:*    
 ```json
 {
+  "mrca" : {
+    "partial_path_of" : {
+      "pg_2573@tree5959" : "node1011373"
+    },
+    "supported_by" : {
+      "taxonomy" : "2.9draft12"
+    },
+    "taxon" : {
+      "tax_sources" : [ "ncbi:8782", "worms:1836", "gbif:212", "irmng:1142" ],
+      "unique_name" : "Aves",
+      "name" : "Aves",
+      "rank" : "class",
+      "ott_id" : 81461
+    },
+    "num_tips" : 14302,
+    "terminal" : {
+      "pg_2822@tree6569" : "ott240568"
+    },
+    "node_id" : "ott81461"
+  },
+  "source_id_map" : {
+    "pg_2573@tree5959" : {
+      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "tree_id" : "tree5959",
+      "study_id" : "pg_2573"
+    },
+    "taxonomy" : {
+      "name" : "ott",
+      "version" : "2.9draft12"
+    },
+    "pg_2822@tree6569" : {
+      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "tree_id" : "tree6569",
+      "study_id" : "pg_2822"
+    }
+  }
 }
 ```
 
@@ -169,11 +278,11 @@ If any of the node_ids does not designate a node, or if any of the ott_ids does 
 $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/subtree -H "content-type:application/json" -d '{"node_id":"ott803675"}'
 ```
 
-*Example result:*    
+*Example result:*  
+
 ```json
 {
-  "newick" : "(Gavia_stellata_ott1057044,((Gavia_arctica_ott1085739,Gavia_pacifica_ott651474),(Gavia_immer_ott1057518,Gavia_adamsii_ott90560)))Gavia_ott803675;",
-  "synth_id" : "opentree4.1"
+  "newick" : "(Gavia_stellata_ott1057044,((Gavia_arctica_ott1085739,Gavia_pacifica_ott651474)mrcaott651474ott1085739,(Gavia_immer_ott1057518,Gavia_adamsii_ott90560)mrcaott90560ott1057518)mrcaott90560ott651474)Gavia_ott803675;"
 }
 ```
 
@@ -188,8 +297,6 @@ POST    /tree_of_life/induced_subtree
 Return a tree with tips corresponding to the nodes identified in the input set(s), that is consistent with topology of the current draft tree. This tree is equivalent to the minimal subtree induced on the draft tree by the set of identified nodes. Any combination of node ids and ott ids may be used as input. Nodes or ott ids that do not correspond to any found nodes in the graph, or which are in the graph but are absent from the synthetic tree, will be identified in the output (but will of course not be present in the resulting induced tree). Branch lengths in the result may be arbitrary, and the leaf labels of the tree may either be taxonomic names or (for nodes not corresponding directly to named taxa) node ids.
 
 If any of the node_ids does not designate a node, or if any of the ott_ids does not designate a taxon, the method yields a 400 response.
-
-**WARNING: there is currently a known bug if any of the input nodes is the parent of another, the returned tree may be incorrect.** Please avoid this input case.
 
 **Input parameters**
 
@@ -212,5 +319,5 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/induced_subtree -H
 *Example result:*    
 ```json
 {
-}
-```
+  "newick" : "(((Setophaga_ott666104,Cinclus_ott267845)mrcaott246ott3364,(Clangula_ott316878,Perdix_ott102710)Galloanserae_ott5839486)Neognathae_ott241846,Struthio_ott292466)Aves_ott81461;"
+}```
