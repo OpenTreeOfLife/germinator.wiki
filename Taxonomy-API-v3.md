@@ -84,9 +84,9 @@ Get information about a known taxon in the taxonomy.
 * `flags` : (list of strings) An array containing the OpenTree flags that pertain to this taxon. See [the taxonomy documentation](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags) for more information about flags.
 * `synonyms` : (list of strings) The list of names judged to be synonyms of this taxon.
 * `is_suppressed` : (boolean) Whether or not the taxon is suppressed from TNRS results
-* `lineage` : (list of dict)  All of the higher level taxa that include this taxon, with The least inclusive taxa at lower indices (i.e. higher indices are higher taxa). Each item is the list is an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob).
-* `children` : (list of dict) An array of the immediate children of this taxon. Each item is the list is an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob).
-* `terminal_descendants` : (list of long) An array of each terminal `ott_id` descended from this taxon.
+* `lineage` : (list of dict)  All of the higher level taxa that include this taxon, with the least inclusive taxa at lower indices (i.e. higher indices are higher taxa). Each item in the list is an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob).
+* `children` : (list of dict) An array of the immediate children of this taxon. Each item in the list is an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob).
+* `terminal_descendants` : (list of integer) An array with one OTT id for each terminal descendant of this taxon.
 
 *Example command:*
 
