@@ -10,7 +10,7 @@ The top-level properties of an ArguSON object are:
 * `children` : (list of dict) Each item in the list is a dictionary that describes the a child of the node. This is resursive, with each child item includes all of the fields in a [node blob](), plus another a `children` list up to the requested `max_height`.
 
 *Sample arguson*
-(lineage and children truncated to save space here)
+(lineage truncated to save space here)
 
 ```JSON
 {
