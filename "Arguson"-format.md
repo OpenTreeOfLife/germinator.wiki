@@ -7,7 +7,7 @@ An ArguSON payload is a nested JSON object reflecting the nested structure of th
 The top-level properties of an ArguSON object are:
 * the fields of a [node-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob) : `node_id`, `taxon` (a [taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#taxon-blob), if the node is a taxon), `num_tips`, and one or more of the [support-blobs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#support-blob) `supported_by`, `conflicts_with`, `resolved_by`, `partial_path_of`, and `terminal`
 * `lineage` : (list of dict) Each item in the list is a dictionary that describes a node on the path between the node and the root (root last). Each lineage item includes all of the fields in a [node blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob), plus (for non-taxon nodes), a list keyed by `descendant_name_list` that we use to label nodes without taxonomic names.  
-* `children` : (list of dict) Each item in the list is a dictionary that describes the a child of the node. This is resursive, with each child item includes all of the fields in a [node blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob), plus another a `children` list up to the requested `max_height`.
+* `children` : (list of dict) Each item in the list is a dictionary that describes the a child of the node. This is recursive, with each child item including all of the fields in a [node blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob), plus another a `children` list up to the requested `max_height`.
 
 *Sample arguson*
 (lineage truncated to save space here)
