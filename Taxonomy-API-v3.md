@@ -136,12 +136,22 @@ Yields 400 if any of the ott_ids does not designate a taxon
 ```bash
 $ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/lica \
 -H 'content-type:application/json' -d \
-'{"ott_ids":[515698,590452,409712,643717]}'
+'{"ott_ids":[515698,590452,643717]}'
 ```
 
 *Example result:*    
 ```json
 {
+  "mrca" : {
+    "is_suppressed" : false,
+    "tax_sources" : [ "ncbi:4209", "worms:234044", "gbif:414", "irmng:10011" ],
+    "unique_name" : "Asterales",
+    "synonyms" : [ ],
+    "name" : "Asterales",
+    "flags" : [ ],
+    "ott_id" : 1042120,
+    "rank" : "order"
+  }
 }
 ```
 
@@ -178,5 +188,6 @@ $ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/subtree \
 *Example result:*    
 ```json
 {
+  "newick" : "(Barnadesia_sp._1151_ott825484,Barnadesia_caryophylla_ott515696,Barnadesia_parviflora_ott503064,Barnadesia_odorata_ott503066,Barnadesia_glomerata_ott503056,Barnadesia_dombeyana_ott503058,(Barnadesia_lehmannii_var._lehmannii_ott1084324,Barnadesia_lehmannii_var._villosa_ott1084322)Barnadesia_lehmannii_ott503060,Barnadesia_jelskii_ott503062,Barnadesia_arborea_ott503052,Barnadesia_pycnophylla_ott503043,Barnadesia_polyacantha_ott503045,Barnadesia_sp._Palmer_180_ott124782,Barnadesia_spinosa_ott13308)Barnadesia_ott515698;"
 }
 ```
