@@ -319,5 +319,11 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/induced_subtree -H
 *Example result:*    
 ```json
 {
+<<<<<<< HEAD
   "newick" : "(((listophaga_ott666104,Cinclus_ott267845)mrcaott246ott3364,(Clangula_ott316878,Perdix_ott102710)Galloanserae_ott5839486)Neognathae_ott241846,Struthio_ott292466)Aves_ott81461;"
 }```
+=======
+  "newick" : "(((Setophaga_ott666104,Cinclus_ott267845)mrcaott246ott3364,(Clangula_ott316878,Perdix_ott102710)Galloanserae_ott5839486)Neognathae_ott241846,Struthio_ott292466)Aves_ott81461;"
+}
+```
+>>>>>>> refs/remotes/origin/master

@@ -34,7 +34,8 @@ The support-descriptor describes the source tree nodes that correspond to nodes 
 * `terminal` - input tree nodes (one per tree) that are equivalent to this synthetic tree node (via an exact mapping, or the input tree terminal may be the only terminal descended from this synthetic tree node)
 * `supported_by` - input tree nodes (one per tree) that support this synthetic tree node
 * `partial_path_of` - the edge below this synthetic tree node is compatible with the edge below each of these input tree nodes (one per tree). This is not the only edge in the synthetic tree that maps to these nodes in the input trees; multiple synthetic tree edges are redundant with respect to the leaf set of each input tree.
-* `resolved_by` - input tree nodes (one or more per tree) resolved by this synthetic tree node. Each of these input tree nodes could be resolved in a manner that would display a node that corresponds to this synthetic tree node.
+* `resolves` - input tree nodes (one per tree) resolved by this synthetic tree node.  Each of these input tree nodes could be resolved in a manner that would display a node that corresponds to this synthetic tree node.
+* `resolved_by` - input tree nodes (one or more per tree) that resolve this synthetic tree node.
 * `conflicts_with` - input tree nodes (one or more per tree) that that conflict with this synthetic node.
 
 For more detailed information on the support and conflict information, see the documentation on [Comparing trees](https://github.com/OpenTreeOfLife/germinator/wiki/Comparing-trees).
@@ -53,7 +54,7 @@ Example:
   }
 ```
 
-The `sourceid-string` is a short identifier for an source tree (or taxonomy). There are several properties required to uniquely identify a source, so we return the full description only once per result (in the [source-id-map](#source-id-map)) and simply return a unique string with pseudo-type `sourceid-string` in the support-descriptor. Client code should treat this string as an opaque key and look up the full information in the the [source-id-map](#source-id-map), which provides full information for each source.
+The `sourceid-string` is a short identifier for a source tree (or taxonomy). There are several properties required to uniquely identify a source, so we return the full description only once per result (in the [source-id-map](#source-id-map)) and simply return a unique string with pseudo-type `sourceid-string` in the support-blob. Client code should treat this string as an opaque key and look up the full information in the the [source-id-map](#source-id-map), which provides full information for each source.
 
 ##source-id-map
 The full description of a source tree consists of a study id, a tree id, and the SHA that identifies the version of the study. A source-id-map object is a dictionary with sourceid-strings as keys. The value associated with each key is a descriptor with three properties: git_sha, tree_id, study_id. The values for each of these properties are strings. The source-id-map can also list the taxonomy as a source, with a simple id string.

@@ -11,6 +11,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * we are making public the method used to construct the visualization on the tree-of-life browser. This is `tree_of-life/subtree` with `format=arguson`
 * support and conflict: `tree_of_life/node_info` and `tree_of_life/subtree` now return information about the sources underlying a node
 * where method return information about a taxon, these fields are grouped into a dictionary with fields standardized across methods
+* the `tnrs/match_names` method does not use fuzzy matching by default (previously, the default was fuzzy_matching = true). This is to increase efficiency of large queries. 
 
 ## Other changes
 Here is a summary of the other changes. Please see the documetation of each method for details.
