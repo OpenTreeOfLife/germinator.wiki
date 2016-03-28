@@ -1,6 +1,6 @@
 **_This is draft documentation for the not-yet-released v3 APIs. Maybe you are looking for the [current API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)?_**
 
-Source trees are associated with studies (publications), and one study can contain multiple trees. OpenTree uses a Git repository of NexSON files as the central datastore, called [phylesystem](https://github.com/OpenTreeOfLife/phylesystem). Code for an API for the OpenTree treestore is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api) and there is detailed [documentation of the datastore API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md). We also have a study index in neo4j that provides methods that search across studies.
+Source trees are associated with studies (publications), and one study can contain multiple trees. OpenTree uses a Git repository of NexSON files as the central document store, called [phylesystem](https://github.com/OpenTreeOfLife/phylesystem). Code for an API for the OpenTree treestore is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api) and there is detailed [documentation of the datastore API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md). We also have a [study index in neo4j](https://github.com/OpenTreeOfLife/oti) that provides methods that search across studies.
 
 The base URL for all services:
 
@@ -41,7 +41,6 @@ Perform a simple search for indexed studies. To find all studies, omit both the 
 * `ot:studyId` : (string) The study ID
 * `ot:studyYear` : (integer) The publication year of the study. Only returned if verbose=true.
 * `ot:focalClade` : (integer) The OTT Id of the focal clade. Only returned if verbose=true.
-* `is_deprecated`: (boolean) Whether or not a study holds the 'deprecated' flag. Ironically, this property is now deprecated. Only returned if verbose=true.
 * `ot:focalCladeOTTTaxonName` : (string) The taxon name of the focal clade. Only returned if verbose=true.
 * `ot:dataDeposit` : (string) The URL where data is permananently archived for this study (e.g. in TreeBASE, or Dryad, or some other data archive). Only returned if verbose=true.
 * `ot:studyPublication` : (string) The URL for the study (usually a DOI). Only returned if verbose=true.
@@ -63,7 +62,6 @@ $ curl -X POST https://api.opentreeoflife.org/v3/studies/find_studies \
     "ot:studyId" : "pg_719",
     "ot:studyYear" : 2011,
     "ot:focalClade" : 694622,
-    "is_deprecated" : false,
     "ot:focalCladeOTTTaxonName" : "Menyanthaceae",
     "ot:dataDeposit" : "http://purl.org/phylo/treebase/phylows/study/TB2:S11079",
     "ot:studyPublication" : "http://dx.doi.org/10.1600/036364411X605092"
@@ -96,11 +94,10 @@ Perform a simple search for trees in indexed studies.
 * `ot:studyId` : (string) The study ID
 * `ot:studyYear` : (integer) The publication year of the study. Only returned if verbose=true.
 * `ot:focalClade` : (integer) The OTT Id of the focal clade. Only returned if verbose=true.
-* `is_deprecated`: (boolean) Whether or not a study holds the 'deprecated' flag. Ironically, this property is now deprecated. Only returned if verbose=true.
 * `ot:focalCladeOTTTaxonName` : (string) The taxon name of the focal clade. Only returned if verbose=true.
 * `ot:dataDeposit` : (string) The URL where data is permananently archived for this study (e.g. in TreeBASE, or Dryad, or some other data archive). Only returned if verbose=true.
 * `ot:studyPublication` : (string) The URL for the study (usually a DOI). Only returned if verbose=true.
-* `matched_trees` : (list of dict) A list of all matching trees in this study. Each match includes the following tree metadata: `ot:studyId`,  `ot:ottId`, `is_deprecated`, `ot:branchLengthMode`, `ot:originalLabel`, `oti_tree_id`, `ot:ottTaxonName`, and `ot:branchLengthDescription`
+* `matched_trees` : (list of dict) A list of all matching trees in this study. Each match includes the following tree metadata: `ot:studyId`,  `ot:ottId`, `ot:branchLengthMode`, `ot:originalLabel`, `oti_tree_id`, `ot:ottTaxonName`, and `ot:branchLengthDescription`
 
 *Example command:*
 
@@ -119,14 +116,12 @@ $ curl -X POST https://api.opentreeoflife.org/v3/studies/find_trees \
     "ot:studyId" : "pg_1793",
     "matched_trees" : [ {
       "ot:studyId" : "pg_1793",
-      "is_deprecated" : false,
       "ot:branchLengthMode" : "ot:posteriorSupport",
       "oti_tree_id" : "pg_1793_tree3630",
       "ot:branchLengthDescription" : ""
     } ],
     "ot:studyYear" : 2006,
     "ot:focalClade" : 150786,
-    "is_deprecated" : false,
     "ot:focalCladeOTTTaxonName" : "Parasitiformes",
     "ot:dataDeposit" : "http://purl.org/phylo/treebase/phylows/study/TB2:S1707",
     "ot:studyPublication" : "http://dx.doi.org/10.1016/j.ympev.2006.10.024"
@@ -161,8 +156,8 @@ $ curl -X POST https://api.opentreeoflife.org/v3/studies/properties
 *Example result:*    
 ```json
 {
-  "tree_properties" : [ "ot:treebaseOTUId", "ot:nodeLabelMode", "ot:originalLabel", "oti_tree_id", "ot:ottTaxonName", "ot:inferenceMethod", "ot:tag", "ot:treebaseTreeId", "ot:comment", "ot:branchLengthDescription", "ot:treeModified", "ot:studyId", "ot:branchLengthTimeUnits", "ot:ottId", "is_deprecated", "ot:branchLengthMode", "ot:treeLastEdited", "ot:nodeLabelDescription" ],
-  "study_properties" : [ "ot:studyModified", "ot:focalClade", "ot:focalCladeOTTTaxonName", "ot:focalCladeOTTId", "ot:studyPublication", "ot:studyLastEditor", "ot:focalCladeTaxonName", "ot:tag", "ot:comment", "ot:studyLabel", "ot:authorContributed", "ot:studyPublicationReference", "ot:curatorName", "ot:studyId", "ot:studyUploaded", "ot:studyYear", "is_deprecated", "ot:dataDeposit" ]
+  "tree_properties" : [ "ot:treebaseOTUId", "ot:nodeLabelMode", "ot:originalLabel", "oti_tree_id", "ot:ottTaxonName", "ot:inferenceMethod", "ot:tag", "ot:treebaseTreeId", "ot:comment", "ot:branchLengthDescription", "ot:treeModified", "ot:studyId", "ot:branchLengthTimeUnits", "ot:ottId", "ot:branchLengthMode", "ot:treeLastEdited", "ot:nodeLabelDescription" ],
+  "study_properties" : [ "ot:studyModified", "ot:focalClade", "ot:focalCladeOTTTaxonName", "ot:focalCladeOTTId", "ot:studyPublication", "ot:studyLastEditor", "ot:focalCladeTaxonName", "ot:tag", "ot:comment", "ot:studyLabel", "ot:authorContributed", "ot:studyPublicationReference", "ot:curatorName", "ot:studyId", "ot:studyUploaded", "ot:studyYear", "ot:dataDeposit" ]
 }
 ```
 
@@ -175,14 +170,25 @@ GET    /study/{STUDY_ID}
 ```
 
 Given a studyID, return a JSON object. The 'data' property of that
-object will hold the [NexSON](http://purl.org/opentree/nexson) of that study.
+object will hold the [NexSON](http://purl.org/opentree/nexson) of that study. If the URL ends with a file extension, then the file type will be inferred for file conversion:
+
+    .nex -> NEXUS
+    .tre -> Newick
+    .nexml -> NeXML
+    .nexson, .json, or no extension -> NexSON
+
+For NEXUS and Newick formats, by default tip labels will be those from the originally uploaded study. Alternate labels can be accessed using tip_label argument. Values must be one of ot:originallabel, ot:ottid, or ot:otttaxonname.
+
 More detailed documentation of the possible arguments and return values (including as NeXML, NEXUS, or newick) are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md#fetch-a-study)
 
+*Example commands:*
 
-*Example command:*
+The first returns JSON, the others return NEXUS with two different label formats.
 
 ```bash
 $ curl https://api.opentreeoflife.org/v3/study/pg_1144
+$ curl https://api.opentreeoflife.org/v2/study/pg_1144.nex/?tip_label=ot:ottid
+$ curl https://api.opentreeoflife.org/v2/study/pg_1144.nex/?tip_label=ot:otttaxonname
 ```
 
 *Due to size of response, we don't show sample results here*    
@@ -195,7 +201,9 @@ $ curl https://api.opentreeoflife.org/v3/study/pg_1144
 GET    /study/{STUDY_ID}/tree/{TREE_ID}
 ```
 
-Given a studyID and the ID of one of its trees, return a JSON object for the tree. More detailed documentation of the possible arguments and return values (including as NEXUS or newick) are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md#fine-grained-access-via-get)
+Given a studyID and the ID of one of its trees, return a JSON object for the tree. As for the [study](#study) method, more detailed documentation of the possible arguments and return values (including as NEXUS or newick) are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md#fine-grained-access-via-get)
+
+NexSON supports fine-grained access to parts of the study (see below). NeXML can only be returned for the study. Newick and NEXUS formats can only return the full study, trees or subtrees.
 
 *Example command:*
 

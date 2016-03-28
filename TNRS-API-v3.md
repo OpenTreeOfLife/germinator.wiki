@@ -11,20 +11,20 @@ This page is part of the [[Open Tree of Life Web APIs]].
 
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
-|[`/tnrs/match_names`](#match_names) | POST | Returns a list of potential matches to known taxonomic names. Currently limited to 1000 names passed in the "names" argument. |
+|[`/tnrs/match_names`](#match_names) | POST | Returns a list of potential matches to known taxonomic names.  |
 |[`/tnrs/autocomplete_name`](#autocomplete_name) | POST | Given a partial (from the beginning) to complete taxonomic name, return a list of potential matches. |
 |[`/tnrs/contexts`](#contexts) | POST | Return a list of pre-defined taxonomic contexts (i.e. clades), which can be used to limit the scope of tnrs queries. |
 |[`/tnrs/infer_context`](#infer_context) | POST | Return a [taxonomic context](#contexts) given a list of taxonomic names. |
 
 ### <a name="match_names"></a>match_names
 
-*Returns a list of potential matches to known taxonomic names. Currently limited to 1000 names passed in the "names" argument.*
+*Returns a list of potential matches to known taxonomic names.*
 
 ```
 POST    /tnrs/match_names
 ```
 
-Accepts one or more taxonomic names and returns information about potential matches for these names to known taxa in OTT. This service uses taxonomic contexts to disambiguate homonyms and misspelled names; a context may be specified using the `context_name` parameter. If no context is specified, then the context will be inferred: the shallowest taxonomic context that contains all unambiguous names in the input. A name is considered unambiguous if it is not a synonym and has only one exact match to any taxon name in the entire taxonomy.
+Accepts one or more taxonomic names and returns information about potential matches for these names to known taxa in OTT. Currently limited to 10,000 names for non-fuzzy matching and 250 names for fuzzy matching. This service uses taxonomic contexts to disambiguate homonyms and misspelled names; a context may be specified using the `context_name` parameter. If no context is specified, then the context will be inferred: the shallowest taxonomic context that contains all unambiguous names in the input. A name is considered unambiguous if it is not a synonym and has only one exact match to any taxon name in the entire taxonomy.
 
 [Taxonomic contexts](#contexts) are uncontested higher taxa that have been selected to allow limits to be applied to the scope of TNRS searches (e.g. 'match names only within flowering plants'). Once a context has been identified (either user-specified or inferred), all taxon name matches will performed only against taxa within that context. Using contexts increases both speed and accuracy of the service, so we highly recommending setting a context. For a list of available taxonomic contexts, see the [contexts](#contexts) service.
 
@@ -35,7 +35,7 @@ Accepts one or more taxonomic names and returns information about potential matc
 * `names` : (list of string) An array of taxon names to be queried. Currently limited to 1000 names.
 * `context_name` : (string) The name of the taxonomic context to be searched
 * `do_approximate_matching` : (boolean) Whether or not to perform approximate string (a.k.a. "fuzzy") matching. Will greatly improve speed if false. Default = false.
-* `include_suppressed` : (boolean) When true, we suppress taxa with certain flags from the TNRS service. The taxonomy documentation contains a [list of the is_suppressed flags](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs).
+* `include_suppressed` : (boolean) When true, we suppress taxa with certain flags from the TNRS service. The taxonomy documentation contains a [list of the these flags](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs).
 
 **Output parameters**
 
@@ -48,7 +48,7 @@ Accepts one or more taxonomic names and returns information about potential matc
 * `includes_deprecated_taxa` : (boolean) Whether or not the search included deprecated taxa.
 * `includes_suppressed_names` : (boolean) Whether or not the search included [suppressed taxa](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs).
 * `taxonomy` : (dict) Information about the taxonomy (same fields as [taxonomy/about](https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3#about_taxonomy)).
-* `results` : (list of dict) A list of the results for each input name:
+* `results` : (list of dict) A list of the results for each input name. Each element in the list is a dictionary with following fields:
   * `name` : (string) The input name string being matched
 	* `matches` : (list of dict) A list of the matches for this name. Each match is a dictionary of fields that describe both the matched taxon and the match itself.
      * `matched_name` : (string) The name matched to the input.
@@ -151,7 +151,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tnrs/match_names \
 
 ### <a name="autocomplete_name"></a>autocomplete_name
 
-*Given a partial (from the beginning) to complete taxonomic name, return a list of potential matches.*
+*Given an input string, return a list of potential matches based on taxonomic names that begin with that string.*
 
 ```
 POST    /tnrs/autocomplete_name
@@ -169,7 +169,7 @@ If name expansion identifies a valid genus name, the results will not include sp
 
 * `name` : (string) A string containing a single name (or partial name prefix) to be queried.
 * `context_name` : (string) The name of the [taxonomic context](#contexts) to be searched
-* `include_dubious` : (boolean) Whether or not [suppressed taxa](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs) should be included in the results. Defaults to false (suppressed taxa not included).
+* `include_suppressed` : (boolean) Whether or not [suppressed taxa](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs) should be included in the results. Defaults to false (suppressed taxa not included).
 
 **Output parameters**
 The method returns a list of matches. Each match is a dict containing the following parameters:
@@ -210,7 +210,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tnrs/autocomplete_name \
 POST    /tnrs/contexts
 ```
 
-Taxonomic contexts are available to limit the scope of TNRS searches. These contexts correspond to uncontested higher taxa such as 'Animals' or 'Land plants'. This service returns a list containing all available taxonomic context names, which may be used as input (via the `context_name` parameter) to limit the search scope of other services including [match_names](#match_names) and [autocomplete_name](#autocomplete_name).
+Taxonomic contexts are available to limit the scope of TNRS searches. These contexts correspond to uncontested higher taxa such as 'Animals' or 'Land plants'. This service returns a dictionary containing all available taxonomic context names, which may be used as input (via the `context_name` parameter) to limit the search scope of other services including [match_names](#match_names) and [autocomplete_name](#autocomplete_name).
 
 **Input parameters**
 

@@ -14,7 +14,7 @@ Links to methods for the various OpenTree components:
 * [taxonomic name resolution (TNRS)](#tnrs-methods)
 * [studies (phylesystem)](#study-methods)
 
-As well as a detailed description of the [[Open Tree API datatypes]] (standardized sets of fields returned by some methods). Note that new fields may be added (and documented) in the future without versioning this API.
+There are detailed descriptions of the [[Open Tree API datatypes]] (standardized sets of fields returned by some methods). Note that new fields may be added (and documented) in the future without versioning this API.
 
 ## Synthetic tree methods
 
