@@ -39,8 +39,8 @@ Perform a simple search for indexed studies. To find all studies, omit both the 
 * `ot:studyPublicationReference` : (string) The full publication reference for the study. Only returned if verbose=true.
 * `ot:curatorName` : (string) The name of the most recent curator. Only returned if verbose=true.
 * `ot:studyId` : (string) The study ID
-* `ot:studyYear` : (int) The publication year of the study. Only returned if verbose=true.
-* `ot:focalClade` : (long) The OTT Id of the focal clade. Only returned if verbose=true.
+* `ot:studyYear` : (integer) The publication year of the study. Only returned if verbose=true.
+* `ot:focalClade` : (integer) The OTT Id of the focal clade. Only returned if verbose=true.
 * `is_deprecated`: (boolean) Whether or not a study holds the 'deprecated' flag. Ironically, this property is now deprecated. Only returned if verbose=true.
 * `ot:focalCladeOTTTaxonName` : (string) The taxon name of the focal clade. Only returned if verbose=true.
 * `ot:dataDeposit` : (string) The URL where data is permananently archived for this study (e.g. in TreeBASE, or Dryad, or some other data archive). Only returned if verbose=true.
@@ -94,8 +94,8 @@ Perform a simple search for trees in indexed studies.
 * `ot:studyPublicationReference` : (string) The full publication reference for the study. Only returned if verbose=true.
 * `ot:curatorName` : (string) The name of the most recent curator. Only returned if verbose=true.
 * `ot:studyId` : (string) The study ID
-* `ot:studyYear` : (int) The publication year of the study. Only returned if verbose=true.
-* `ot:focalClade` : (long) The OTT Id of the focal clade. Only returned if verbose=true.
+* `ot:studyYear` : (integer) The publication year of the study. Only returned if verbose=true.
+* `ot:focalClade` : (integer) The OTT Id of the focal clade. Only returned if verbose=true.
 * `is_deprecated`: (boolean) Whether or not a study holds the 'deprecated' flag. Ironically, this property is now deprecated. Only returned if verbose=true.
 * `ot:focalCladeOTTTaxonName` : (string) The taxon name of the focal clade. Only returned if verbose=true.
 * `ot:dataDeposit` : (string) The URL where data is permananently archived for this study (e.g. in TreeBASE, or Dryad, or some other data archive). Only returned if verbose=true.

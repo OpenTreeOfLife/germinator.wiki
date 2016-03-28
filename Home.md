@@ -52,7 +52,7 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
 * [opentree](../../opentree) - web application for tree curation and supertree browsing
     * [Phylografter (tree curation) user interviews](https://github.com/OpenTreeOfLife/opentree/wiki/Phylografter-user-interviews)
 * Supertree construction methods
-    * [treemachine](../../treemachine) - used to create the draft trees up to draftversion4
+    * [treemachine](../../treemachine) - used to create the synthetic trees up to draftversion4
     * [propinquity](https://github.com/mtholder/propinquity) - new method under development
     * [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
     * [Phylogenetic graph for finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)

@@ -1,6 +1,6 @@
 **_This is draft documentation for the not-yet-released v3 APIs. Maybe you are looking for the [current API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)?_**
 
-Methods for accessing information about the current Open Tree of Life taxonomy. These methods require Open Tree of Life Taxonomy identifiers (ott ids), which can be determined using the [tnrs](#tnrs) to match against taxon names.
+Methods for accessing information about the current Open Tree of Life taxonomy. These methods require Open Tree of Life Taxonomy identifiers (OTT ids), which can be determined using the [tnrs](#tnrs) to match against taxon names.
 
 The base URL for all services:
 
@@ -11,9 +11,9 @@ This page is part of the [[Open Tree of Life Web APIs]].
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/taxonomy/about`](#about_taxonomy) | POST | Return information about the taxonomy, including version. |
-|[`/taxonomy/mrca`](#mrca) | POST | Given a set of ott ids, get the taxon that is the most recent common ancestor (the MRCA) of all the identified taxa. |
-|[`/taxonomy/subtree`](#subtree_taxonomy) | POST | Given an ott id, return complete taxonomy subtree descended from specified taxon. |
-|[`/taxonomy/taxon_info`](#taxon_info) | POST | Given an ott id, return information about the specified taxon. |
+|[`/taxonomy/mrca`](#mrca) | POST | Given a set of OTT ids, get the taxon that is the most recent common ancestor (the MRCA) of all the identified taxa. |
+|[`/taxonomy/subtree`](#subtree_taxonomy) | POST | Given an OTT id, return complete taxonomy subtree descended from specified taxon. |
+|[`/taxonomy/taxon_info`](#taxon_info) | POST | Given an OTT id, return information about the specified taxon. |
 
 ### <a name="about_taxonomy"></a>about (taxonomy)
 
@@ -57,7 +57,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/about
 
 ### <a name="taxon_info"></a>taxon_info
 
-*Given an ott id, return information about the specified taxon.*
+*Given an OTT id, return information about the specified taxon.*
 
 ```
 POST    /taxonomy/taxon_info
@@ -69,14 +69,14 @@ Get information about a known taxon in the taxonomy.
 
 *Parameters with bold type definitions are required.*
 
-* `ott_id` : (long) The OTT id of the taxon of interest.
+* `ott_id` : (integer) The OTT id of the taxon of interest.
 * `include_children` : (boolean) Whether or not to include information about all the children of this taxon. By default, this option is set to false.
 * `include_lineage` : (boolean) Whether or not to include information about all the higher level taxa that include this taxon. By default, this option is set to false.
 * `include_terminal_descendants` : (boolean) Provide a list of terminal OTT ids contained by this taxon.
 
 **Output parameters**
 
-* `ott_id` : (long) The OTT id of the taxon of interest.
+* `ott_id` : (integer) The OTT id of the taxon of interest.
 * `name` : (string) The taxon name
 * `rank` : (string) Taxonomic rank
 * `tax_sources` : (list of strings) an ordered list of identifiers for taxonomic sources, such as other taxonomies, that define taxa judged equivalent to this taxon. Each string in the list has a [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#s_datatypes) syntax, so this field might hold ``[“ncbi:9242”, “h2007:”, “http://dx.doi.org/10.9779/azhjj0”]``, for example.
@@ -84,8 +84,8 @@ Get information about a known taxon in the taxonomy.
 * `flags` : (list of strings) An array containing the OpenTree flags that pertain to this taxon. See [the taxonomy documentation](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags) for more information about flags.
 * `synonyms` : (list of strings) The list of names judged to be synonyms of this taxon.
 * `is_suppressed` : (boolean) Whether or not the taxon is suppressed from TNRS results
-* `lineage` : (list of dict)  All of the higher level taxa that include this taxon, with The least inclusive taxa at lower indices (i.e. higher indices are higher taxa). Each item is the list is an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob).
-* `children` : (list of dict) An array of the immediate children of this taxon. Each item is the list is an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob).
+* `lineage` : (list of dict)  All of the higher level taxa that include this taxon, with The least inclusive taxa at lower indices (i.e. higher indices are higher taxa). Each item is the list is an [extended-taxon-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-descriptor).
+* `children` : (list of dict) An array of the immediate children of this taxon. Each item is the list is an [extended-taxon-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-descriptor).
 * `terminal_descendants` : (list of long) An array of each terminal `ott_id` descended from this taxon.
 
 *Example command:*
@@ -111,7 +111,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/taxon_info \
 
 ### <a name="mrca"></a>mrca
 
-*Given a set of ott ids, get the taxon that is the most recent common ancestor (the MRCA) of all the identified taxa.*
+*Given a set of OTT ids, get the taxon that is the most recent common ancestor (the MRCA) of all the identified taxa.*
 
 ```
 POST    /taxonomy/mrca
@@ -125,11 +125,11 @@ Yields 400 if any of the ott_ids does not designate a taxon
 
 *Parameters with bold type definitions are required.*
 
-* `ott_ids` : (list of long) The ott ids (in an array) for the taxa whose MRCA is to be found.
+* `ott_ids` : (list of long) The OTT ids (in an array) for the taxa whose MRCA is to be found.
 
 **Output parameters**
 
-* `mrca` : (dict) An [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob) with information about the MRCA taxon
+* `mrca` : (dict) An [extended-taxon-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-descriptor) with information about the MRCA taxon
 
 *Example command:*
 
@@ -157,7 +157,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/lica \
 
 ### <a name="subtree_taxonomy"></a>subtree (taxonomy)
 
-*Given an ott id, return complete taxonomy subtree descended from specified taxon.*
+*Given an OTT id, return complete taxonomy subtree descended from specified taxon.*
 
 ```
 POST    /taxonomy/subtree
@@ -165,14 +165,14 @@ POST    /taxonomy/subtree
 
 Extract and return the inclusive taxonomic subtree i.e. (a subset of the taxonomy) below a given taxon. The taxonomy subtree is returned in newick format.
 
-Yields 400 if any of the ott_ids does not designate a taxon
+Yields 400 if any of the OTT ids does not designate a taxon
 
 **Input parameters**
 
 *Parameters with bold type definitions are required.*
 
-* `ott_id` : (long) The OTT id of the taxon of interest.
-* `label_format` : (string) The format for the labels. If provided, this must be one of the options: ["name", "id", "name_and_id"], indicating whether the node labels should contain (respecitvely) just the cleaned name (i.e. with punctuation and whitespace replaced with underscores), just the ott id, or the cleaned name plus the ott id (default).
+* `ott_id` : (integer) The OTT id of the taxon of interest.
+* `label_format` : (string) The format for the labels. If provided, this must be one of "name", "id", or "name_and_id", indicating whether the node labels should contain (respectively) just the cleaned name (i.e. with punctuation and whitespace replaced with underscores), just the OTT id, or the cleaned name plus the OTT id (default).
 
 **Output parameters**
 

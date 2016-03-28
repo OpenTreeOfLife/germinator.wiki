@@ -2,34 +2,34 @@ The APIs use a number of standardized dictionaries to group fields in the output
 
 This page is part of the [[Open Tree of Life Web APIs]].
 
-##taxon-blob
+##taxon-descriptor
 
-The taxon-blob groups fields about a taxon. It is used in the tree-of-life and taxonomy methods. A taxon blob has the following fields (a field is absent if no value, not returned as empty string):
+The taxon-descriptor groups fields about a taxon. It is used in the tree-of-life and taxonomy methods. A taxon-descriptor has the following fields (a field is absent if no value, not returned as empty string):
 
-* `ott_id` : (int) the OTT ID
+* `ott_id` : (integer) the OTT id
 * `name` : (string) taxon-name-string
 * `rank` : (string) rank-string
 * `unique_name` : (string) the string that uniquely identifies the taxon in OTT
 * `tax_sources` : (list of strings) an ordered list of identifiers for taxonomic sources, such as other taxonomies, that define taxa judged equivalent to this taxon. Each string in the list has a [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#s_datatypes) syntax, so this field might hold ``[“ncbi:9242”, “h2007:”, “http://dx.doi.org/10.9779/azhjj0”]``, for example.
 
-##node-blob
-The node-blob groups the following fields that describe a node in the synthetic tree:
+##node-descriptor
+The node-descriptor groups the following fields that describe a node in the synthetic tree:
 
-* `node_id` : (string) the ID of the synthetic tree node, e.g. “mrcaott3504ott396446”
-* `taxon` : (dict)  a [taxon-blob](#taxon-blob); present only if the node is a taxon
-* `num_tips` : (int) the number of tips in the synthetic tree reachable tipward from the specified node; zero if the node is itself a synthetic tree tip.
-* `supported_by` : (dict) a [support-blob](#support-blob)
-* `conflicts_with` : (dict) a [support-blob](#support-blob)
-* `resolves` :  (dict) a [support-blob](#support-blob)
-* `partial_path_of` : (dict) a [support-blob](#support-blob)
-* `terminal` : (dict) a [support-blob](#support-blob)
+* `node_id` : (string) the id of the synthetic tree node, e.g. “mrcaott3504ott396446”
+* `taxon` : (dict)  a [taxon-descriptor](#taxon-descriptor); present only if the node is a taxon
+* `num_tips` : (integer) the number of tips in the synthetic tree reachable tipward from the specified node; zero if the node is itself a synthetic tree tip.
+* `supported_by` : (dict) a [support-descriptor](#support-descriptor)
+* `conflicts_with` : (dict) a [support-descriptor](#support-descriptor)
+* `resolves` :  (dict) a [support-descriptor](#support-descriptor)
+* `partial_path_of` : (dict) a [support-descriptor](#support-descriptor)
+* `terminal` : (dict) a [support-descriptor](#support-descriptor)
 
-The support-blob values are always nonempty - if there are no nodes in a particular category, then that category is simply absent rather than being an empty dictionary, {}.
+The support-descriptor values are always nonempty - if there are no nodes in a particular category, then that category is simply absent rather than being an empty dictionary, {}.
 
-Whenever a node-blob is returned by a method, there is also (elsewhere in the method response) a [source-id-map](#source-id-map) (see below) so that the source tree ids in the support/conflict properties can be interpreted.
+Whenever a node-descriptor is returned by a method, there is also (elsewhere in the method response) a [source-id-map](#source-id-map) (see below) so that the source tree ids in the support/conflict properties can be interpreted.
 
-##support-blob
-The support-blob describes the source tree nodes that correspond to nodes in the synthetic tree. A support-blob is a dictionary keyed by source tree id (`sourceid-string`). The value is either a single nodeid-string, or a list of nodeid-strings, depending on whether the support/conflict relation involved is one-to-one or one-to-many.  The various support types are:
+##support-descriptor
+The support-descriptor describes the source tree nodes that correspond to nodes in the synthetic tree. A support-descriptor is a dictionary keyed by source tree id (`sourceid-string`). The value is either a single nodeid-string, or a list of nodeid-strings, depending on whether the support/conflict relation involved is one-to-one or one-to-many.  The various support types are:
 
 * `terminal` - input tree nodes (one per tree) that are equivalent to this synthetic tree node (via an exact mapping, or the input tree terminal may be the only terminal descended from this synthetic tree node)
 * `supported_by` - input tree nodes (one per tree) that support this synthetic tree node
@@ -46,17 +46,17 @@ Example:
     "pg_2573@tree5959" : "node1011373"
   },
   "supported_by" : {
-    "taxonomy" : "2.9draft12"
+    "taxonomy" : "ott2.9draft12"
   },
   "terminal" : {
     "pg_2822@tree6569" : "ott240568"
   }
 ```
 
-The `sourceid-string` is a short identifier for an source tree (or taxonomy). There are several properties required to uniquely identify a source, so we return the full description only once per result (in the [source-id-map](#source-id-map)) and simply return a unique string with pseudo-type `sourceid-string` in the support-blob. Client code should treat this string as an opaque key and look up the full information in the the [source-id-map](#source-id-map), which provides full information for each source.
+The `sourceid-string` is a short identifier for an source tree (or taxonomy). There are several properties required to uniquely identify a source, so we return the full description only once per result (in the [source-id-map](#source-id-map)) and simply return a unique string with pseudo-type `sourceid-string` in the support-descriptor. Client code should treat this string as an opaque key and look up the full information in the the [source-id-map](#source-id-map), which provides full information for each source.
 
 ##source-id-map
-The full description of a source tree consists of a study ID, a tree ID, and the SHA that identifies the version of the study. A source-id-map object is a dictionary with sourceid-strings as keys. The value associated with each key is a blob with three properties: git_sha, tree_id, study_id. The values for each of these properties are strings. The source-id-map can also list the taxonomy as a source, with a simple id string.
+The full description of a source tree consists of a study id, a tree id, and the SHA that identifies the version of the study. A source-id-map object is a dictionary with sourceid-strings as keys. The value associated with each key is a descriptor with three properties: git_sha, tree_id, study_id. The values for each of these properties are strings. The source-id-map can also list the taxonomy as a source, with a simple id string.
 Example:
 
 ```json
@@ -72,10 +72,10 @@ Example:
   }
 ```
 
-##extended-taxon-blob
-Certain taxonomy-related methods return taxon blobs that contain the additional taxon properties `flags`, `synonyms`, and `is_suppressed`.
+##extended-taxon-descriptor
+Certain taxonomy-related methods return taxon-descriptors that contain the additional taxon properties `flags`, `synonyms`, and `is_suppressed`.
 
-* `ott_id` : (int) the OTT ID
+* `ott_id` : (integer) the OTT id
 * `name` : (string) taxon-name-string
 * `rank` : (string) rank-string
 * `unique_name` : (string) the string that uniquely identifies the taxon in OTT

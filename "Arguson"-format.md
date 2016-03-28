@@ -5,9 +5,9 @@ The [`tree_of_life/subtree`](https://github.com/OpenTreeOfLife/germinator/wiki/S
 An ArguSON payload is a nested JSON object reflecting the nested structure of the synthetic tree.
 
 The top-level properties of an ArguSON object are:
-* the fields of a [node-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob) : `node_id`, `taxon` (a [taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#taxon-blob), if the node is a taxon), `num_tips`, and one or more of the [support-blobs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#support-blob) `supported_by`, `conflicts_with`, `resolved_by`, `partial_path_of`, and `terminal`
-* `lineage` : (list of dict) Each item in the list is a dictionary that describes a node on the path between the node and the root (root last). Each lineage item includes all of the fields in a [node blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob), plus (for non-taxon nodes), a list keyed by `descendant_name_list` that we use to label nodes without taxonomic names.  
-* `children` : (list of dict) Each item in the list is a dictionary that describes the a child of the node. This is resursive, with each child item includes all of the fields in a [node blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-blob), plus another a `children` list up to the requested `max_height`.
+* the fields of a [node descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-descriptor) : `node_id`, `taxon` (a [taxon-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#taxon-descriptor), if the node is a taxon), `num_tips`, and one or more of the [support-descriptors](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#support-descriptor) `supported_by`, `conflicts_with`, `resolved_by`, `partial_path_of`, and `terminal`
+* `lineage` : (list of dict) Each item in the list is a dictionary that describes a node on the path between the node and the root (root last). Each lineage item includes all of the fields in a [node descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-descriptor), plus (for non-taxon nodes), a list keyed by `descendant_name_list` that we use to label nodes without taxonomic names.  
+* `children` : (list of dict) Each item in the list is a dictionary that describes the a child of the node. This is resursive, with each child item includes all of the fields in a [node descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-descriptor), plus another a `children` list up to the requested `max_height`.
 
 *Sample arguson*
 (lineage truncated to save space here)
@@ -17,7 +17,7 @@ The top-level properties of an ArguSON object are:
   "arguson" : {
     "lineage" : [ {
       "supported_by" : {
-        "taxonomy" : "2.9draft12"
+        "taxonomy" : "ott2.9draft12"
       },
       "taxon" : {
         "tax_sources" : [ "ncbi:30412", "worms:136996", "gbif:9312", "irmng:100635" ],
@@ -30,7 +30,7 @@ The top-level properties of an ArguSON object are:
       "node_id" : "ott928350"
     }, {
       "supported_by" : {
-        "taxonomy" : "2.9draft12"
+        "taxonomy" : "ott2.9draft12"
       },
       "taxon" : {
         "tax_sources" : [ "ncbi:30411", "worms:148793", "gbif:7192754", "irmng:10349" ],
@@ -45,7 +45,7 @@ The top-level properties of an ArguSON object are:
     ...
     {
       "supported_by" : {
-        "taxonomy" : "2.9draft12"
+        "taxonomy" : "ott2.9draft12"
       },
       "taxon" : {
         "tax_sources" : [ "silva:D11377/#1", "ncbi:2759" ],
@@ -69,7 +69,7 @@ The top-level properties of an ArguSON object are:
     } ],
     "children" : [ {
       "supported_by" : {
-        "taxonomy" : "2.9draft12"
+        "taxonomy" : "ott2.9draft12"
       },
       "taxon" : {
         "tax_sources" : [ "ncbi:37040", "worms:137188", "gbif:2481958", "irmng:10855603" ],
@@ -90,7 +90,7 @@ The top-level properties of an ArguSON object are:
         "descendant_name_list" : [ "Gavia arctica", "Gavia pacifica" ],
         "children" : [ {
           "supported_by" : {
-            "taxonomy" : "2.9draft12"
+            "taxonomy" : "ott2.9draft12"
           },
           "taxon" : {
             "tax_sources" : [ "ncbi:57069", "worms:137186", "gbif:2481959", "irmng:10934623" ],
@@ -107,7 +107,7 @@ The top-level properties of an ArguSON object are:
           "node_id" : "ott1085739"
         }, {
           "supported_by" : {
-            "taxonomy" : "2.9draft12"
+            "taxonomy" : "ott2.9draft12"
           },
           "taxon" : {
             "tax_sources" : [ "ncbi:85097", "gbif:2481955", "irmng:10589926" ],
@@ -132,7 +132,7 @@ The top-level properties of an ArguSON object are:
         "descendant_name_list" : [ "Gavia immer", "Gavia adamsii" ],
         "children" : [ {
           "supported_by" : {
-            "taxonomy" : "2.9draft12"
+            "taxonomy" : "ott2.9draft12"
           },
           "taxon" : {
             "tax_sources" : [ "ncbi:37039", "worms:137187", "gbif:2481962", "irmng:10190144" ],
@@ -149,7 +149,7 @@ The top-level properties of an ArguSON object are:
           "node_id" : "ott1057518"
         }, {
           "supported_by" : {
-            "taxonomy" : "2.9draft12"
+            "taxonomy" : "ott2.9draft12"
           },
           "taxon" : {
             "tax_sources" : [ "ncbi:372293", "worms:137185", "gbif:2481957", "irmng:10589925" ],
@@ -178,7 +178,7 @@ The top-level properties of an ArguSON object are:
       "node_id" : "mrcaott90560ott651474"
     } ],
     "supported_by" : {
-      "taxonomy" : "2.9draft12"
+      "taxonomy" : "ott2.9draft12"
     },
     "source_id_map" : {
       "pg_420@tree522" : {
@@ -203,7 +203,7 @@ The top-level properties of an ArguSON object are:
       },
       "taxonomy" : {
         "name" : "ott",
-        "version" : "2.9draft12"
+        "version" : "ott2.9draft12"
       },
       "pg_2822@tree6569" : {
         "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",

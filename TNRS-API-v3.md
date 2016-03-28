@@ -57,7 +57,7 @@ Accepts one or more taxonomic names and returns information about potential matc
 		 * `is_approximate_match` : (boolean) Whether this is an approximate match
 		 * `is_synonym` : (boolean) Whether match was via a synonym
 		 * `nomenclature_code` : (string) The code used for this match.
-		 * `taxon` : (dict) an [extended-taxon-blob](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-blob) with fields `ott_id`, `name`, `rank`, `unique_name`, `tax_sources` and `is_suppressed`.
+		 * `taxon` : (dict) an [extended-taxon-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#extended-taxon-descriptor) with fields `ott_id`, `name`, `rank`, `unique_name`, `tax_sources` and `is_suppressed`.
 
 *Example command:*
 
@@ -174,7 +174,7 @@ If name expansion identifies a valid genus name, the results will not include sp
 **Output parameters**
 The method returns a list of matches. Each match is a dict containing the following parameters:
 
-* `ott_id` : (long) The OTT identifier for the taxon
+* `ott_id` : (integer) The OTT identifier for the taxon
 * `unique_name` : (string) The unique name of the taxon
 * `is_suppressed` : (boolean) Whether the taxon is suppressed
 * `is_higher` : (boolean) Whether the taxon is a higher taxon (vs a terminal)
@@ -254,7 +254,7 @@ Find the least inclusive [taxonomic context](#contexts) that includes all the un
 
 **Output parameters**
 * `context_name` : (string) The name of the context
-* `context_ott_id` : (long) The OTT ID of the context
+* `context_ott_id` : (integer) The OTT id of the context
 * `ambiguous_names` : (list of string) A list of names without exact matches that were not used in inferring the context. You can use the [match_name](#match_names) method to disambiguate names.
 
 *Example command:*
