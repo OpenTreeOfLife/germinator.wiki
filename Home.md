@@ -54,7 +54,7 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
 * Supertree construction methods
     * [treemachine](../../treemachine) - used to create the synthetic trees up to draftversion4
     * [propinquity](https://github.com/mtholder/propinquity) - new method under development
-    * [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-v3)
+    * [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Conflict-and-synthesis-file-formats)
     * [Phylogenetic graph for finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
 * Reference taxonomy
     * [reference-taxonomy](../../reference-taxonomy) - taxonomy construction ("smasher")
