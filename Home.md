@@ -25,13 +25,15 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
 
 ## Documentation for programmers using the phylesystem and Open Tree services
 
-* Web API
-    * [Web API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs) - the web API enables access to the corpus, and provides other services
+* Web API v2
+    * [Web API v2 documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs) - the web API enables access to the corpus, and provides other services
     * [Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials) - how to do things with the APIs
 * Libraries (service bindings and wrappers, etc.)
     * [The peyotl phylesystem management library](http://opentreeoflife.github.io/peyotl/) - you can use it with the APIs or your own local clone of phylesystem
     * [rotl](https://github.com/ropensci/rotl) - an R package that wraps the OpenTree APIs
     * [Other libraries](https://github.com/OpenTreeOfLife/opentree/wiki/Libraries-for-working-with-opentree-in-various-languages-(service-bindings-and-wrappers,-etc.)) - packages in R, python, and Ruby developed at a 2014 hackathon
+* Web API v3
+    * [Web API v3 documentation](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs)
 * Static files
     * [Supertree downloads](http://files.opentreeoflife.org/trees)
     * [Taxonomy downloads](http://files.opentreeoflife.org/ott/)
