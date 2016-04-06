@@ -36,7 +36,7 @@ The support-descriptor describes the source tree nodes that correspond to nodes 
 * `partial_path_of` - the edge below this synthetic tree node is compatible with the edge below each of these input tree nodes (one per tree). This is not the only edge in the synthetic tree that maps to these nodes in the input trees; multiple synthetic tree edges are redundant with respect to the leaf set of each input tree.
 * `resolves` - input tree nodes (one per tree) resolved by this synthetic tree node.  Each of these input tree nodes could be resolved in a manner that would display a node that corresponds to this synthetic tree node.
 * `resolved_by` - input tree nodes (one or more per tree) that resolve this synthetic tree node.
-* `conflicts_with` - input tree nodes (one or more per tree) that that conflict with this synthetic node.
+* `conflicts_with` - input tree nodes (one or more per tree) that conflict with this synthetic node.
 
 For more detailed information on the support and conflict information, see the documentation on [Comparing trees](https://github.com/OpenTreeOfLife/germinator/wiki/Comparing-trees).
 
