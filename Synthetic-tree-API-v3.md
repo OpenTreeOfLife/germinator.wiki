@@ -44,7 +44,7 @@ Returns summary information about the current synthetic tree of life, including 
 * `taxonomy` : (string) The Open Tree Taxonomy version used as a source
 * `filtered_flags` : (list of strings) Taxa with these taxonomy flags were not used in construction of the tree
 * `root` : (dict) Describes the root node; see [node-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-descriptor) for details
-* `source_list` : (list of strings) Present if `include_source_list` is "true"; each item is a sourceid-string; length is `num_source_trees`; sourceid_map contains details for each string
+* `source_list` : (list of strings) Present if `include_source_list` is "true"; each item is a sourceid-string; length is `num_source_trees`; sourceid_map contains details for each string. The ordering is the precedence order for synthesis, with relationships from earlier trees in the list having priority over those from later trees in the list
 * `source_id_map` : (dict) Present if `include_source_list` is "true"; keys are sourceid-strings from source_list; values are git_sha, treeid, studyid; see [sourceid_map](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#source-id-map) for details
 * `synth_id` : (string) The unique string for this version of the tree
 
