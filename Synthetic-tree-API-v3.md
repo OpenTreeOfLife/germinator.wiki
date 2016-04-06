@@ -124,7 +124,7 @@ Returns summary information about a node in the graph. The node of interest may 
 * `node_id`: (string) The canonical identifier of the node. This may be different than the input node_id.
 * `num_tips`: (integer) The number of descendent tips
 * `taxon` : (dict) Taxonomy fields (ott_id, name, rank : rank-string, unique_name, tax_sources), present if the node is a taxon. See [taxon-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#taxon-descriptor) for details.
-* All the other fields of a [node-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-descriptor), including support/conflict information and `source_id_map`
+* All the other fields of a [node-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-descriptor) are output parameters, including support/conflict information and `source_id_map`
 * `lineage` : (list of [node-descriptors](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-descriptor)) The path going to the root of the tree, starting with this node's parent.
 
 *Example command:*
