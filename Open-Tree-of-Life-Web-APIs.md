@@ -1,7 +1,6 @@
-**_This is draft documentation for the not-yet-released v3 APIs. Maybe you are looking for the [current API documentation](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs)?_**
+This is the documentation of v3.0 of the Open Tree of Life APIs, released April 7, 2016. We plan to deprecate [version 2.0 APIs](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs) in June 2016. If you have trouble with either version of the APIs, please leave a [feedback issue](https://github.com/OpenTreeOfLife/feedback/issues) or contact us using one of the other methods on our [contact page](https://tree.opentreeoflife.org/contact).
 
 * [[Release notes for web API v3]] for users of v2
-* [V3 spec](https://docs.google.com/document/d/1XcgoQGJVxSgk-yKB-NAayQNZ2_QUQuw9_RIvbR2LeTw/edit) (google doc)
 
 The base URL for all services:
 
