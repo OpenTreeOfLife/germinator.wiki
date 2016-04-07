@@ -1,4 +1,4 @@
-**_this is work in progress_**
+Release date: April 7, 2016
 
 This page gives information for users of the [Open Tree of Life v2 web API](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs) regarding the transition to v3.
 
