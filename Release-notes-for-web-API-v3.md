@@ -66,7 +66,7 @@ Here is a summary of the other changes. Please see the documetation of each meth
   * renamed output parameter `is_dubious` to `is_suppressed`
 
 **study methods**
-* no changes
+* removed some fields from `find_trees` and `find_studies` result set
 
 **collection methods**
 * these methods, for finding and getting tree collections, are now public. They have not changed from the (undocumented) v2 format.
