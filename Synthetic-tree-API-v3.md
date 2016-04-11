@@ -252,9 +252,11 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
 POST    /tree_of_life/subtree
 ```
 
-Given a node, return the subtree of the synthetic tree descended from that node, either in newick or [ArguSON](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) format. The start node may be specified using *either* a node id or an ott id, **but not both**. If the specified node is not in the synthetic tree (or is entirely absent from the graph), an error will be returned. There are size limits on this method: for format=newick, maxtips = 25000 and for format=arguson, limit=??
+Given a node, return the subtree of the synthetic tree descended from that node, either in newick or [ArguSON](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) format. The start node may be specified using *either* a node id or an ott id, **but not both**. There are size limits on this method: for format=newick, maxtips = 25000 and for format=arguson, limit=??
 
-If any of the node_ids does not designate a node, or if any of the OTT ids does not designate a taxon, the method yields a 400 response.
+The leaf labels of the tree may be either taxonomic names, node ids, or the two combined as *name`_`id*, depending on the `label_format` parameter. Nodes in the result not corresponding directly to named taxa will be unlabeled. Branch lengths in the result, if present at all, may be arbitrary. 
+
+If any of the `node_id`s does not designate a node, or if any of the `ott_id`s does not designate a taxon, the method yields a 400 response.
 
 **Input parameters**
 
@@ -293,7 +295,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/subtree -H "conten
 POST    /tree_of_life/induced_subtree
 ```
 
-Return a tree with tips corresponding to the nodes identified in the input list(s), that is consistent with topology of the current synthetic tree. This tree is equivalent to the minimal subtree induced on the synthetic tree by the list of identified nodes. Any combination of node ids and OTT ids may be used as input. Branch lengths in the result may be arbitrary, and the leaf labels of the tree may either be taxonomic names or (for nodes not corresponding directly to named taxa) node ids.
+Return a tree with tips corresponding to the nodes identified in the input list(s), that is consistent with topology of the current synthetic tree. This tree is equivalent to the minimal subtree induced on the synthetic tree by the list of identified nodes. Any combination of node ids and OTT ids may be used as input. The Newick string is consistuted the same way as for the `subtree` method. 
 
 If any of the node ids does not designate a node, or if any of the OTT ids does not designate a taxon, the method yields a 400 response.
 
