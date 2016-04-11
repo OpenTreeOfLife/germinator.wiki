@@ -295,7 +295,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/subtree -H "conten
 POST    /tree_of_life/induced_subtree
 ```
 
-Return a tree with tips corresponding to the nodes identified in the input list(s), that is consistent with topology of the current synthetic tree. This tree is equivalent to the minimal subtree induced on the synthetic tree by the list of identified nodes. Any combination of node ids and OTT ids may be used as input. The Newick string is consistuted the same way as for the `subtree` method. 
+Return a tree with tips corresponding to the nodes identified in the input list(s), that is consistent with topology of the current synthetic tree. This tree is equivalent to the minimal subtree induced on the synthetic tree by the list of identified nodes. Any combination of node ids and OTT ids may be used as input. The Newick string is constituted the same way as for the `subtree` method. 
 
 If any of the node ids does not designate a node, or if any of the OTT ids does not designate a taxon, the method yields a 400 response.
 
