@@ -254,7 +254,7 @@ POST    /tree_of_life/subtree
 
 Given a node, return the subtree of the synthetic tree descended from that node, either in newick or [ArguSON](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) format. The start node may be specified using *either* a node id or an ott id, **but not both**. There are size limits on this method: for format=newick, maxtips = 25000 and for format=arguson, limit=??
 
-For Newick format results, the leaf labels of the tree may be either taxonomic names, node ids, or the two combined as *name`_`id*, depending on the value of the `label_format` parameter. Nodes in the result not corresponding directly to named taxa will be unlabeled. Branch lengths in the result, if present at all, may be arbitrary. 
+For Newick format results, the leaf labels of the tree may be either taxonomic names, node ids, or the two combined as *name`_`id*, depending on the value of the `label_format` parameter. Nodes in the result not corresponding directly to named taxa will be unlabeled.
 
 If any of the `node_id`s does not designate a node, or if any of the `ott_id`s does not designate a taxon, the method yields a 400 response.
 
