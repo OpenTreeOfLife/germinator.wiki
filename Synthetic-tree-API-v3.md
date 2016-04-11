@@ -208,7 +208,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
       "pg_2573@tree5959" : "node1011373"
     },
     "supported_by" : {
-      "taxonomy" : "ott2.9draft12"
+      "ott2.9draft12" : "ott81461"
     },
     "taxon" : {
       "tax_sources" : [ "ncbi:8782", "worms:1836", "gbif:212", "irmng:1142" ],
@@ -219,22 +219,21 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
     },
     "num_tips" : 14302,
     "terminal" : {
-      "pg_2822@tree6569" : "ott240568"
+      "pg_2822@tree6569" : "node1142003"
     },
     "node_id" : "ott81461"
   },
   "source_id_map" : {
+    "ott2.9draft12" : {
+      "taxonomy" : "ott2.9draft12"
+    },
     "pg_2573@tree5959" : {
-      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "git_sha" : "e262908a364e3b73ba5e8996fceba51e6997167a",
       "tree_id" : "tree5959",
       "study_id" : "pg_2573"
     },
-    "taxonomy" : {
-      "name" : "ott",
-      "version" : "ott2.9draft12"
-    },
     "pg_2822@tree6569" : {
-      "git_sha" : "e163a9245c15aefbba79defb685df98d5a73cab3",
+      "git_sha" : "e262908a364e3b73ba5e8996fceba51e6997167a",
       "tree_id" : "tree6569",
       "study_id" : "pg_2822"
     }
