@@ -179,9 +179,9 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
 POST    /tree_of_life/mrca
 ```
 
-Get the MRCA of a list of nodes on the current synthetic tree. Accepts any combination of node ids and OTT ids as input. Returns information about the most recent common ancestor (MRCA) node as well as the most recent taxonomic ancestor (MRTA) node (the smallest taxon that encompasses the query; the MRCA and MRTA may be the same node). Node ids that are not in the synthetic tree are dropped from the MRCA calculation. For a valid OTT id that is not in the synthetic tree (i.e. it is not recovered as monophyletic from the source tree information), the taxonomic descendants of the node are used in the MRCA calculation.
+Get the MRCA of a list of nodes on the current synthetic tree. Accepts any combination of node ids and OTT ids as input. Returns information about the most recent common ancestor (MRCA) node as well as the most recent taxonomic ancestor (MRTA) node (the smallest taxon that encompasses the query; the MRCA and MRTA may be the same node).
 
-If any of the node_ids does not designate a node, or if any of the OTT ids does not designate a taxon, the method yields a 400 response.
+If any of the `node_ids` does not designate a node in the synthetic tree, or if any of the `ott_ids` does not designate a taxon, the method yields a 400 response.
 
 
 **Input parameters**
@@ -256,7 +256,7 @@ Given a node, return the subtree of the synthetic tree descended from that node,
 
 For Newick format results, the leaf labels of the tree may be either taxonomic names, node ids, or the two combined as *name`_`id*, depending on the value of the `label_format` parameter. Nodes in the result not corresponding directly to named taxa will be unlabeled. The Newick string will have no branch lengths.
 
-If any of the `node_id`s does not designate a node, or if any of the `ott_id`s does not designate a taxon, the method yields a 400 response.
+If any of the `node_ids` does not designate a node, or if any of the `ott_ids` does not designate a taxon, the method yields a 400 response.
 
 **Input parameters**
 
