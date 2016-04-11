@@ -181,6 +181,9 @@ POST    /tree_of_life/mrca
 
 Get the MRCA of a list of nodes on the current synthetic tree. Accepts any combination of node ids and OTT ids as input. Returns information about the most recent common ancestor (MRCA) node as well as the most recent taxonomic ancestor (MRTA) node (the smallest taxon that encompasses the query; the MRCA and MRTA may be the same node). Node ids that are not in the synthetic tree are dropped from the MRCA calculation. For a valid OTT id that is not in the synthetic tree (i.e. it is not recovered as monophyletic from the source tree information), the taxonomic descendants of the node are used in the MRCA calculation.
 
+If any of the node_ids does not designate a node, or if any of the OTT ids does not designate a taxon, the method yields a 400 response.
+
+
 **Input parameters**
 
 *Parameters with bold type definitions are required.*
