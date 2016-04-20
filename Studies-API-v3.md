@@ -83,8 +83,8 @@ Perform a simple search for trees in indexed studies.
 
 * `property` : (string) The property to be searched on. A list of searchable properties is available from the [properties](#properties) service (note that the 'find_studies' and 'find_trees' services have distinct search properties).
 * `value` : (string) The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value.
-`exact` : (boolean) Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
-`verbose` : (boolean) Whether or not to include all metadata. By default, returns only minimal information to identify the study and tree
+* `exact` : (boolean) Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
+* `verbose` : (boolean) Whether or not to include all metadata. By default, returns only minimal information to identify the study and tree
 
 **Output parameters**
 * `ot:studyPublicationReference` : (string) The full publication reference for the study. Only returned if verbose=true.
