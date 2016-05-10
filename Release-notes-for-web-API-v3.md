@@ -51,6 +51,7 @@ Here is a summary of the other changes. Please see the documetation of each meth
 * `taxonomy/mrca`:
   * renamed method from `taxonomy/lica` for consistency with `tree_of_life/mrca`
   * renamed return parameter `lica` to `mrca` and returned as standardized dict of taxon fields  
+  * removed input parameter `include_lineage`.  to get the lineage, use the `taxonomy/taxon_info` method.
 * `taxonomy/subtree` return parameter `subtree` changed to `newick` for consistency with `tree_of_life/subtree`
 
 **tnrs methods**
