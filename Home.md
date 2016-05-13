@@ -69,3 +69,8 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
     * [Web API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
     * [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/master/deploy/README.md)
     * [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
+
+## Supertree method
+
+ * [Summarizing a taxonomy and multiple estimates of phylogenetic trees](http://phylo.bio.ku.edu/ot/summarizing-taxonomy-plus-trees.pdf)
+ * [Pipeline diagram](https://github.com/mtholder/propinquity#sketch)
