@@ -68,6 +68,7 @@ Get information about a known taxon in the taxonomy.
 *Parameters with bold type definitions are required.*
 
 * `ott_id` : (integer) The OTT id of the taxon of interest.
+* `source_id` : (string) A source taxonomy id of the taxon of interest, in the form `prefix:id`, for example `ncbi:9443`, `irmng:11338`.  Valid prefixes are currently `ncbi`, `gbif`, `worms`, `if`, and `irmng`.  Either `ott_id` or `source_id` must be given, but not both.
 * `include_children` : (boolean) Whether or not to include information about all the children of this taxon. By default, this option is set to false.
 * `include_lineage` : (boolean) Whether or not to include information about all the higher level taxa that include this taxon. By default, this option is set to false.
 * `include_terminal_descendants` : (boolean) Provide a list of terminal OTT ids contained by this taxon.
