@@ -33,7 +33,7 @@ Accepts one or more taxonomic names and returns information about potential matc
 * `names` : (list of string) An array of taxon names to be queried. Currently limited to 1000 names.
 * `context_name` : (string) The name of the taxonomic context to be searched
 * `do_approximate_matching` : (boolean) Whether or not to perform approximate string (a.k.a. "fuzzy") matching. Will greatly improve speed if false. Default = false.
-* `include_suppressed` : (boolean) When true, we suppress taxa with certain flags from the TNRS service. The taxonomy documentation contains a [list of the these flags](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs).
+* `include_suppressed` : (boolean) When false, we suppress taxa with certain flags from the TNRS service. The taxonomy documentation contains a [list of the these flags](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-flags#flags-leading-to-taxa-being-unavailable-for-tnrs).
 
 **Output parameters**
 
