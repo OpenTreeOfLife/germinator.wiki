@@ -9,9 +9,11 @@ The request looks something like this:
 ```
 {"taxa": [{"tag": tag, 
            "name": string, 
+           "name_derivation": from controlled vocabulary (pulldown),
            "rank": rank (optional), 
            "parent": ottid,
            "source": curieorIRI,
+           "source_type": from controlled vocabulary (pulldown),
            "comment": string},
           {"tag": tag, ...}],
  "study_id": the study id,
