@@ -33,7 +33,9 @@ Perform a simple search for indexed studies. To find all studies, omit both the 
 * `value` : (string) The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value. To find all studies, omit both the property and the value from your query.
 * `verbose` : (boolean) Whether or not to include all metadata. By default, verbose=false and returns only the studyId
 
-**Output parameters**
+**Output parameter**
+* `matched_studies`: (list) List of study descriptors, each with fields as follows:
+
 * `ot:studyPublicationReference` : (string) The full publication reference for the study. Only returned if verbose=true.
 * `ot:curatorName` : (string) The name of the most recent curator. Only returned if verbose=true.
 * `ot:studyId` : (string) The study ID
@@ -86,7 +88,9 @@ Perform a simple search for trees in indexed studies.
 * `exact` : (boolean) Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
 * `verbose` : (boolean) Whether or not to include all metadata. By default, returns only minimal information to identify the study and tree
 
-**Output parameters**
+**Output parameter**
+* `matched_studies`: (list) List of study descriptors, each with fields as follows:
+
 * `ot:studyPublicationReference` : (string) The full publication reference for the study. Only returned if verbose=true.
 * `ot:curatorName` : (string) The name of the most recent curator. Only returned if verbose=true.
 * `ot:studyId` : (string) The study ID
