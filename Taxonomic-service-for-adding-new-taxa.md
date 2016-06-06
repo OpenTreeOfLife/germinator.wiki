@@ -4,7 +4,7 @@ Our initial use case is from the curation webapp, using the modal popup shown he
 
 [[/images/new-taxa-popup.png|width=500px]]
 
-The request looks something like this:
+The request (from the webapp to the service) looks something like this: (VERY SKETCHY)
 
 ```
 {"taxa": [{"tag": tag, 
@@ -24,9 +24,13 @@ The purpose of the tags is just to match the metadata in the request with the ne
 
 The response looks something like this:
 ```
-{"id": additions id, "assignments": [{"tag": tag, "ott_id": ottid}, ...]}
+{"id": additions doc id, "assignments": [{"tag": tag, "ott_id": ottid}, ...]}
 ```
 
-The effect is to (a) create a new document that looks like the request with OTT ids added, and deposit it in a phylesystem-like github repository, (b) alert taxomachine that it needs to index the new taxa, (c) eventually tell smasher to add the new taxa to the next version of OTT.
+The effect is to 
+ 1. create a new additions document that looks like the request with OTT ids added
+ 1. deposit it in a phylesystem-like additions repository on github
+ 1. alert taxomachine that it needs to index the new taxa
+ 1. eventually tell smasher to add the new taxa to the next version of OTT (actually smasher will just read the whole additions repository)
 
-The additions id gives the file location in the repository.  It is provided in case someone wants to edit it later. If we're lucky we won't need this in the webapp right away.
+The additions doc id gives the file location in the repository.  It is provided in case someone wants to edit it later. If we're lucky we won't need this in the webapp right away, but it's easy to imagine a different client needing it, if only for debugging purposes.
