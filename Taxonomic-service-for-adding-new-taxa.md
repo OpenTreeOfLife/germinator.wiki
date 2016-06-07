@@ -1,3 +1,5 @@
+Mockups [here](https://opentreeoflife.mybalsamiq.com/projects/curatormockups/New%20taxon%20window)
+
 ### Use cases
 
 Our initial use case is from the curation webapp, using the modal popup shown here:
