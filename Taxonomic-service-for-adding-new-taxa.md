@@ -20,7 +20,7 @@ The request (from the webapp to the service) looks something like this: (VERY SK
  "curator": some manner of identifying the curator}
 ```
 
-The purpose of the tags is just to match the metadata in the request with the new OTT ids coming back in the response.
+The purpose of the tags is just to match the metadata in the request with the new OTT ids coming back in the response.  The webapp could use OTU ids as tags, but it wouldn't have to.
 
 The response looks something like this:
 ```
