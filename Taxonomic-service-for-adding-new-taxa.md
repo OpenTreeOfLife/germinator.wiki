@@ -31,14 +31,14 @@ The response looks something like this:
 ```
 
 The effect is to 
- 1. create a new additions document that looks like the request with OTT ids added
+ 1. create a new additions document that looks like the request but with OTT ids added
  1. deposit it in a phylesystem-like additions repository on github
  1. alert taxomachine that it needs to index the new taxa
  1. eventually tell smasher to add the new taxa to the next version of OTT (actually smasher will just read the whole additions repository)
 
 The additions doc id gives the file location in the repository.  It is provided in case someone wants to edit it later. If we're lucky we won't need this in the webapp right away, but it's easy to imagine a different client needing it, if only for debugging purposes.
 
-One way to build the additions doc id would be to get the lowest and highest numbered OTT ids defined in it, say x and y, and let the doc id be `x-y.json` or `addition-x-y.json`.
+The choice of additions doc is up to the service, but one way to build it would be to get the lowest and highest numbered OTT ids defined in it, say x and y, and let the doc id be `x-y.json` or `additions-x-y.json`.
 
 ### Additional features needed by smasher but not the webapp
 
