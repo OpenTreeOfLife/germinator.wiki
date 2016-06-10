@@ -17,7 +17,6 @@ The request (from the webapp to the service) looks something like this: (VERY SK
            "sources" : [{"source": curieorIRI,
                          "source_type": from controlled vocabulary (pulldown) },
                         ...],
-           "flags": [flag, ...] (optional),
            "comment": string (optional)},
           {"tag": tag, ...}],
  "study_id": the study id (optional),
@@ -44,12 +43,13 @@ One way to build the additions doc id would be to get the lowest and highest num
 ### Additional features needed by smasher
 
 * parent specified using a tag instead of an OTT id:  `"parent_tag": tag,`
-* flags (I don't think the webapp will need to use these)
-* synonyms.  These could be done as a new list at the top level of the response (sister to `"taxa"`): 
+* taxon flags: `"flags": [flag, ...],` (optional)
+* synonyms.  These could be done as a list at the top level of the response (sister to `"taxa"`): 
 
 ```
 {"taxa": ...,
- `"synonyms": [{"name": string, "type": string, "taxon": ottid}, ...]
+ "synonyms": [{"name": string, "type": string, "taxon": ottid, "sources": [...]},
+              ...],
  ...}
 ```
 
