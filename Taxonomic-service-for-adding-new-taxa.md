@@ -40,3 +40,17 @@ The effect is to
 The additions doc id gives the file location in the repository.  It is provided in case someone wants to edit it later. If we're lucky we won't need this in the webapp right away, but it's easy to imagine a different client needing it, if only for debugging purposes.
 
 One way to build the additions doc id would be to get the lowest and highest numbered OTT ids defined in it, say x and y, and let the doc id be `x-y.json` or `addition-x-y.json`.
+
+### Additional features needed by smasher
+
+* parent specified using a tag instead of an OTT id:  `"parent_tag": tag,`
+* flags (I don't think the webapp will need to use these)
+* synonyms.  These could be done as a new list at the top level of the response (sister to `"taxa"`): 
+
+```
+{"taxa": ...,
+ `"synonyms": [{"name": string, "type": string, "taxon": ottid}, ...]
+ ...}
+```
+
+where instead of `"taxon": ottid` one can write `"taxon_tag": tag`.
