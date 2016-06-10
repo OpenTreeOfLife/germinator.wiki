@@ -14,11 +14,13 @@ The request (from the webapp to the service) looks something like this: (VERY SK
            "name_derivation": from controlled vocabulary (pulldown),
            "rank": rank (optional), 
            "parent": ottid,
-           "source": curieorIRI,
-           "source_type": from controlled vocabulary (pulldown),
-           "comment": string},
+           "sources" : [{"source": curieorIRI,
+                         "source_type": from controlled vocabulary (pulldown) },
+                        ...],
+           "flags": [flag, ...] (optional),
+           "comment": string (optional)},
           {"tag": tag, ...}],
- "study_id": the study id,
+ "study_id": the study id (optional),
  "curator": some manner of identifying the curator}
 ```
 
@@ -36,3 +38,5 @@ The effect is to
  1. eventually tell smasher to add the new taxa to the next version of OTT (actually smasher will just read the whole additions repository)
 
 The additions doc id gives the file location in the repository.  It is provided in case someone wants to edit it later. If we're lucky we won't need this in the webapp right away, but it's easy to imagine a different client needing it, if only for debugging purposes.
+
+One way to build the additions doc id would be to get the lowest and highest numbered OTT ids defined in it, say x and y, and let the doc id be `x-y.json` or `addition-x-y.json`.
