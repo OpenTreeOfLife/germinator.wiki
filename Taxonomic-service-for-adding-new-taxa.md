@@ -13,7 +13,7 @@ The request (from the webapp to the service) looks something like this: (VERY SK
            "name": string, 
            "name_derivation": from controlled vocabulary (pulldown),
            "rank": rank (optional), 
-           "parent": ottid,
+           "parent": OTT id,
            "sources" : [{"source": curieorIRI,
                          "source_type": from controlled vocabulary (pulldown) },
                         ...],
@@ -40,15 +40,18 @@ The additions doc id gives the file location in the repository.  It is provided 
 
 One way to build the additions doc id would be to get the lowest and highest numbered OTT ids defined in it, say x and y, and let the doc id be `x-y.json` or `addition-x-y.json`.
 
-### Additional features needed by smasher
+### Additional features needed by smasher but not the webapp
 
-* parent specified using a tag instead of an OTT id:  `"parent_tag": tag,`
+* taxon's parent alternatively specified using a tag instead of an OTT id:  `"parent_tag": tag,`
 * taxon flags: `"flags": [flag, ...],` (optional)
 * synonyms.  These could be done as a list at the top level of the response (sister to `"taxa"`): 
 
 ```
 {"taxa": ...,
- "synonyms": [{"name": string, "type": string, "taxon": ottid, "sources": [...]},
+ "synonyms": [{"name": string,
+               "type": string,
+               "taxon": OTT id,
+               "sources": [... as above ...]},
               ...],
  ...}
 ```
