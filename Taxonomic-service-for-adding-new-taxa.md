@@ -27,7 +27,7 @@ The purpose of the tags is just to match the metadata in the request with the ne
 
 The response looks something like this:
 ```
-{"id": additions doc id, "assignments": [{"tag": tag, "ott_id": ottid}, ...]}
+{"id": additions doc id, "assignments": [{"tag": tag, "ott_id": OTT id}, ...]}
 ```
 
 The effect is to 
@@ -56,4 +56,4 @@ One way to build the additions doc id would be to get the lowest and highest num
  ...}
 ```
 
-where instead of `"taxon": ottid` one can write `"taxon_tag": tag`.
+where, as for `parent`, one can write either `"taxon": OTT id` or `"taxon_tag": tag`.
