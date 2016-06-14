@@ -252,7 +252,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -H "content-t
 POST    /tree_of_life/subtree
 ```
 
-Given a node, return the subtree of the synthetic tree descended from that node, either in Newick or [ArguSON](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) format. The start node may be specified using *either* a node id or an ott id, **but not both**. There are size limits on this method: for format=newick, maxtips = 25000 and for format=arguson, limit=??
+Given a node, return the subtree of the synthetic tree descended from that node, either in Newick or [ArguSON](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) format. The start node may be specified using *either* a node id or an ott id, **but not both**. There are size limits on this method: maxtips = 25000.
 
 For Newick format results, the leaf labels of the tree may be either taxonomic names, node ids, or the two combined as *name`_`id*, depending on the value of the `label_format` parameter. Nodes in the result not corresponding directly to named taxa will be unlabeled. The Newick string will have no branch lengths.
 
