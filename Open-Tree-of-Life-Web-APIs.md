@@ -60,4 +60,4 @@ Methods for accessing published phylogenies in the phylesystem datastore. For de
 |[`/studies/find_trees`](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3#find_trees) | Return trees (and containing studies) that match a given property. |
 |[`/studies/properties`](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3#properties) | Return the list of properties that can be used to search studies and trees. |
 |[`/study/{STUDY_ID}`](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3#study) | Return a study. |
-|[`/study/{STUDY_ID}/tree/{TREE_ID}`](#tree) | Return a tree from within a study. |
+|[`/study/{STUDY_ID}/tree/{TREE_ID}`](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3#tree) | Return a tree from within a study. |
