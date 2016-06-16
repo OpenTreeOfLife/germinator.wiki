@@ -37,6 +37,8 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
     * [Supertree downloads](http://files.opentreeoflife.org/trees)
     * [Taxonomy downloads](http://files.opentreeoflife.org/ott/)
     * Version 3 (v3) [[Open Tree of Life Web APIs]] - in preparation, not yet 'released'
+* Phylesystem API
+    * [Phylesystem v1 API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md) - not updated to v3 yet, but contains detailed information not found in the main API documentation
 
 ## System internals
 
