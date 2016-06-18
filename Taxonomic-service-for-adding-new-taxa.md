@@ -71,6 +71,8 @@ New method: `/v3/taxonomy/process_additions` (via POST)
 
 Input: `addition_document` - string.  The value is the text of an additions document.
 
+Output: none.  If there is a syntax error in the document, the method yields a 400 response.
+
 The effect of this call is to make the new taxa visible in `taxonomy` and `tnrs` service calls.  For example:
 
 ```
@@ -87,3 +89,5 @@ The effect of this call is to make the new taxa visible in `taxonomy` and `tnrs`
       "rank" : "species"
     }
 ```
+
+If an `ott_id` is already assigned to a taxon, the addition request for that id/taxon is silently ignored.  (Well maybe we should complain a little bit, but that's how the prototype works.)
