@@ -57,3 +57,33 @@ The choice of additions doc is up to the service, but one way to build it would 
 ```
 
 where, as for `parent`, one can write either `"taxon": OTT id` or `"taxon_tag": tag`.
+
+### Additions document
+
+The document stored in the repository is very similar to the request as described above, but with the following added:
+
+* `ott_id` (per taxon) - the new id assigned to the taxon, as an integer.
+* `id` (per document) - the addition document id assigned to the document, e.g. `"additions-99000030-99000031"` - this will be the same as the file name (not including trailing `.json`)
+
+### Indexing new taxa for the TNRS
+
+New method: `/v3/taxonomy/process_additions` (via POST)
+
+Input: `addition_document` - string.  The value is the text of an additions document.
+
+The effect of this call is to make the new taxa visible in `taxonomy` and `tnrs` service calls.  For example:
+
+```
+    curl -X POST http://localhost:7476/db/data/ext/taxonomy_v3/graphdb/taxon_info \
+         -H "content-type:application/json" -d '{"ott_id": 99000030}'
+    {
+      "is_suppressed" : false,
+      "tax_sources" : [ "additions-99000030-99000031:99000030" ],
+      "unique_name" : "Test taxon 1",
+      "synonyms" : [ ],
+      "name" : "Test taxon 1",
+      "flags" : [ ],
+      "ott_id" : 99000030,
+      "rank" : "species"
+    }
+```
