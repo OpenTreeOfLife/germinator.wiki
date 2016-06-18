@@ -1,12 +1,14 @@
 Mockups [here](https://opentreeoflife.mybalsamiq.com/projects/curatormockups/New%20taxon%20window)
 
-### Use cases
+### Use case
 
 Our initial use case is from the curation webapp, using the modal popup shown here:
 
 [[/images/new-taxa-popup.png|width=500px]]
 
-The request (from the webapp to the service) looks something like this: (VERY SKETCHY)
+### Addition request service
+
+The request (from the webapp to the service) looks something like this:
 
 ```
 {"taxa": [{"tag": tag, 
@@ -40,7 +42,9 @@ The additions doc id gives the file location in the repository.  It is provided 
 
 The choice of additions doc is up to the service, but one way to build it would be to get the lowest and highest numbered OTT ids defined in it, say x and y, and let the doc id be `x-y.json` or `additions-x-y.json`.
 
-### Additional features needed by smasher but not the webapp
+It seems likely that this new service will be implemented in phylesystem-api and peyotl.
+
+### Additional request features needed by smasher but not the webapp
 
 * taxon's parent alternatively specified using a tag instead of an OTT id:  `"parent_tag": tag,`
 * taxon flags: `"flags": [flag, ...],` (optional)
