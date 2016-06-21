@@ -11,18 +11,21 @@ Our initial use case is from the curation webapp, using the modal popup shown he
 The request (from the webapp to the service) looks something like this:
 
 ```
-{"taxa": [{"tag": tag, 
+{
+ "taxa": [{"tag": tag, 
            "name": string, 
            "name_derivation": from controlled vocabulary (pulldown),
            "rank": rank (optional), 
            "parent": OTT id,
-           "sources" : [{"source": curieorIRI,
+           "sources" : [{"source": curieOrURI,
                          "source_type": from controlled vocabulary (pulldown) },
                         ...],
            "comment": string (optional)},
           {"tag": tag, ...}],
  "study_id": the study id (optional),
- "curator": some manner of identifying the curator}
+ "curator": {"name": string, 
+             "login": string}
+}
 ```
 
 The purpose of the tags is just to match the metadata in the request with the new OTT ids coming back in the response.  The webapp could use OTU ids as tags, but it wouldn't have to.
@@ -66,6 +69,7 @@ where, as for `parent`, one can write either `"taxon": OTT id` or `"taxon_tag": 
 
 The document stored in the repository is very similar to the request as described above, but with the following added:
 
+* `date_created` (per document) - a date (ISO 8601 string) set by the server; this helps to clarify any electronic sources (URLs) that are subject to change over time.
 * `ott_id` (per taxon) - the new id assigned to the taxon, as an integer.
 * `id` (per document) - the addition document id assigned to the document, e.g. `"additions-99000030-99000031"` - this will be the same as the file name (not including trailing `.json`)
 
