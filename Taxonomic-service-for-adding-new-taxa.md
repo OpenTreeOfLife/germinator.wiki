@@ -24,7 +24,8 @@ The request (from the webapp to the service) looks something like this:
           {"tag": tag, ...}],
  "study_id": the study id (optional),
  "curator": {"name": string, 
-             "login": string}
+             "login": string,
+             "email": string}
 }
 ```
 
