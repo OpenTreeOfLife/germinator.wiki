@@ -25,7 +25,8 @@ The request (from the webapp to the service) looks something like this:
  "study_id": the study id (optional),
  "curator": {"name": string, 
              "login": string,
-             "email": string}
+             "email": string},
+"user_agent": string, with an expected values like "opentree-curation-webapp"
 }
 ```
 
