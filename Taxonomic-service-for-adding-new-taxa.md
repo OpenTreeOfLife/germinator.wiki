@@ -12,7 +12,7 @@ The request (from the webapp to the service) looks something like this:
 
 ```
 {
- "taxa": [{"tag": tag, 
+ "taxa": [{"tag": arbitrary *string* value (unique among the listed taxa), 
            "name": string (proper name for this taxon),
            "original_label": string, unchanged from the input tree / OTU (optional),
            "adjusted_label": string, as modified by regex or manual edits (optional),
