@@ -13,8 +13,10 @@ The request (from the webapp to the service) looks something like this:
 ```
 {
  "taxa": [{"tag": tag, 
-           "name": string, 
-           "name_derivation": from controlled vocabulary (pulldown),
+           "name": string (proper name for this taxon),
+           "original_name": string, unchanged from the input tree / OTU (optional),
+           "adjusted_name": string, as modified by regex or manual edits (optional),
+           "name_derivation": reason for name changes, from a controlled vocabulary (pulldown),
            "rank": rank (optional), 
            "parent": OTT id,
            "sources" : [{"source": curieOrURI,
