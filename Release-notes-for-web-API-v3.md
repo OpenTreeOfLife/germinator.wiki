@@ -8,7 +8,7 @@ Full documentation for the v3 web API is here: [[Open Tree of Life Web APIs]]
 * new base URL for all v3 services is `https://api.opentreeoflife.org/v3/`
 * for all `tree_of_life` methods that return a node ID for a node in the synthetic tree, the result is a string (not a long). These IDs will either transfer well or fail gracefully for future versions of the tree (previously, some node IDs were re-minted for new versions of the tree and may have transferred poorly).
 * all `graph/` methods are discontinued, not available even under their v2/ URLs, with no replacement (with the exception of `graph/node_info` which is now `tree_of_life/node_info`)
-* we are making public the method used to construct the visualization on the tree-of-life browser. This is `tree_of-life/subtree` with `format=arguson`
+* we are making public the method used to construct the visualization on the tree-of-life browser. This is `tree_of_life/subtree` with `format=arguson`
 * support and conflict: `tree_of_life/node_info` and `tree_of_life/subtree` now return information about the sources underlying a node
 * where method return information about a taxon, these fields are grouped into a dictionary with fields standardized across methods
 * the `tnrs/match_names` method does not use fuzzy matching by default (previously, the default was fuzzy_matching = true). This is to increase efficiency of large queries. 
