@@ -1,6 +1,12 @@
+## Update version information
+
+In the Makefile, update WHICH to a new draft, or to a new version draft 1.  If updating to a brand new version, also update PREV_WHICH and remove tax/prev_ott/:
+
+    rm -rf tax/prev_ott
+
 ## Update sources if desired
 
-In a reference-taxonomy clone (directory):
+(Optional) In a reference-taxonomy clone:
 
     make refresh-ncbi
 
@@ -10,11 +16,9 @@ In a reference-taxonomy clone (directory):
 
 Get all additions
 
-    cd {.../}amendments-1
-    git pull
-    git status | head -1
+    make refresh-amendments
 
-Then copy the commit id into the Makefile (should be scripted)
+Then copy the commit id in the output line beginning `commit ...` to update the value of AMENDMENTS_REFSPEC in the Makefile.
 
 ## Make a draft
 
@@ -24,15 +28,26 @@ Then copy the commit id into the Makefile (should be scripted)
 
 Open tax/ott/deprecated.tsv and check for a few things:
 
-1. If it's very large - more than a few thousand rows - that could signal a problem with the taxonomy inputs or method.
-1. Look at the lines that say 'id-retired'.  These represent OTUs in phylesystem that were formerly mapped, but aren't mapped now.  There are 22 of these in OTT 2.10 and each one has a story.  It's the number is way more than this, that could signal a problem with inputs or method.  It is possible to debug these but it requires knowledge of the code.
+1. If it's very large - more than one or two thousand rows - that could signal a problem with the taxonomy inputs or method.
+1. Look at the lines that say 'id-retired'.  These represent OTUs in phylesystem that were formerly mapped, but aren't mapped now.  There are 22 of these in OTT 2.10 and each one has a story.  If the number is way more than this, that could signal a problem with inputs or method.  It is possible to debug these, but it requires knowledge of the smasher code.
 
 ## Get final OTT ids
 
-TBD.  Request is in a file in reference-taxonomy/.  Use curl call.  Update commit id again.
+TBD.  The ids request is in a file addition-request.json.tmp in the reference-taxonomy clone.  Use curl call to invoke the additions service.  Repeat the "update additions" step above.
+
+## Generate taxonomy with final OTT ids
+
+    make works
+
+If `make works` generates an addition request, something is wrong; you'll need to repeat the "get final OTT ids" and "update additions" steps.  But this shouldn't happen.
 
 ## Put taxonomy on files.opentreeoflife.org
 
+This supposes that
+
+    time scp -p tarballs/ott2.10draft6.tgz files:files.opentreeoflife.org/ott/ott2.10/
+
+(about a minute.)
 
 ## Create taxomachine neo4j database
 
@@ -110,10 +125,12 @@ and check for funniness.
 
 ## Install everything on api.opentreeoflife.org
 
+The copy and push.sh commands are same as above, but with 'api' substituted for 'devapi'.
+
 ## Ensure that all taxonomy sources are archived
 
     scp -p feed/ncbi/in/taxdump.tgz files:files.opentreeoflife.org/ncbi/ncbi-YYYYMMDD/ncbi-YYYYMMDD.tgz
 
 Then update NCBI_URL in the Makefile to match.
 
-## Commit changes to reference-taxonomy repository, and create a tag
+## Commit and push changes to reference-taxonomy repository, and create a tag
