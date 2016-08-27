@@ -80,6 +80,8 @@ This took 20 minutes on a recent attempt.
     cd ../germinator/deploy
     ./push.sh -c ../../deployed-systems/development/devapi.config install-db downloads/taxomachine-20160516.db.tgz taxomachine
 
+(about 11 minutes)
+
 ## Sanity check: inspect using taxonomy browser
 
 Visit:
