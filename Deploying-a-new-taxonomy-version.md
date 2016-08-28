@@ -34,7 +34,7 @@ Then copy the commit id in the output line beginning `commit ...` to update the 
 Open tax/ott/deprecated.tsv and check for a few things:
 
 1. If it's very large - more than one or two thousand rows - that could signal a problem with the taxonomy inputs or method.
-1. Look at the lines that say 'id-retired'.  These represent OTUs in phylesystem that were formerly mapped, but aren't mapped now.  There are 22 of these in OTT 2.10 and each one has a story.  If the number is way more than this, that could signal a problem with inputs or method.  It is possible to debug these, but it requires knowledge of the smasher code.
+1. Look at the lines that say 'id-retired'.  These represent OTUs in phylesystem that were formerly mapped, but aren't mapped now.  There are 22 of these in OTT 2.10 and each one has a story; if all goes well there really is no appropriate node in the new taxonomy to map these ids to, but as often as not these reflect some kind of error.  If the number is way more than about 20, that could signal a problem with inputs or method (e.g. Mammals wrongly placed under Magnoliophyta).  It is possible to debug these, but it requires knowledge of the smasher code.
 
 ## Get final OTT ids
 
@@ -58,7 +58,7 @@ This supposes version 2.10 and draft 6; substitute as needed.  If the directory 
 
 Recommended: do this on varela.csail.mit.edu. `ssh varela` to log in to your own account, not the 'opentree' account.  The reason to run on varela is that transferring the database file to AWS (devapi, api) is probably faster than transferring from wherever you were thinking of transferring from.
 
-The database creation script (in the taxomachine repository's Makefile) looks for the taxonomy in the `ott` directory (or symlink) in the taxomachachine repo.  The following command sets up and `ott` directory; run it from a taxomachine clone:
+The database creation script (in the taxomachine repository's Makefile) looks for the taxonomy in the `ott` directory (or symlink) in the taxomachachine repo.  The following command sets up an `ott` directory; run it from a taxomachine clone:
 
     cd {.../}taxomachine
     time tar xvf ~opentree/files.opentreeoflife.org/ott/ott2.10/ott2.10draft6.tgz
@@ -112,9 +112,9 @@ again substituting today's date for 20160827.
 
 ## Configure conflict service and restart it
 
-The conflict service looks in ~opentree/repo/reference-taxonomy/service/service.config to find out where the taxonomy and synthetic tree live.
+The conflict service looks in ~opentree/repo/reference-taxonomy/service/ for the taxonomy and synthetic tree.  The taxonomy is expected to be called `taxonomy` and the synthetic tree `synth.tre`.  These can be symbolic links.
 
-[TBD]
+Since the taxonomy doesn't otherwise reside on devapi (or api), it's necessary to download it from http://files.opentreeoflife.org/ott/ott2.10/ott2.10.tgz (or wherever), and unpack it.  Since it unpacks as `ott`, do `ln -s ott taxonomy`.
 
 After the links are in place, restart with
 
@@ -159,3 +159,5 @@ Then update NCBI_URL in the Makefile to match.
 ## Make the new taxonomy current
 
 Remove the ott/current directory and ... [TO BE WRITTEN]
+
+Also rename ott2.10draft6.tgz to ott2.10.tgz
