@@ -1,3 +1,8 @@
+1. Try out a release candidate
+1. Do a release
+
+# Try out a release candidate
+
 ## Update version information
 
 In the Makefile, update WHICH to a new draft, or to a new version draft 1.  If updating to a brand new version, also update PREV_WHICH and remove tax/prev_ott/:
@@ -18,7 +23,7 @@ Get all additions
 
     make refresh-amendments
 
-Then copy the commit id in the output line beginning `commit ...` to update the value of AMENDMENTS_REFSPEC in the Makefile.
+Then copy the commit id in the output line beginning `commit ...` to update the value of AMENDMENTS_REFSPEC in the Makefile.  AUTOMATION NEEDED
 
 ## Make a draft
 
@@ -33,7 +38,7 @@ Open tax/ott/deprecated.tsv and check for a few things:
 
 ## Get final OTT ids
 
-TBD.  The ids request is in a file addition-request.json.tmp in the reference-taxonomy clone.  Use curl call to invoke the additions service.  Repeat the "update additions" step above.
+TBD.  The ids request is in a file addition-request.json.tmp in the reference-taxonomy clone.  Use curl call to invoke the additions service.  Repeat the "update additions" step above.  AUTOMATION NEEDED
 
 ## Generate taxonomy with final OTT ids
 
@@ -43,7 +48,7 @@ If `make works` generates an addition request, something is wrong; you'll need t
 
 ## Put taxonomy on files.opentreeoflife.org
 
-This supposes that
+This supposes version 2.10 and draft 6; substitute as needed.  If the directory ott2.10 doesn't exist on files.opentreeoflife.org, you'll have to create it.
 
     time scp -p tarballs/ott2.10draft6.tgz files:files.opentreeoflife.org/ott/ott2.10/
 
@@ -51,34 +56,40 @@ This supposes that
 
 ## Create taxomachine neo4j database
 
-Recommended: do this on varela: `ssh varela` on your own account, not the 'opentree' account.  The reason to run on varela is that transferring the database file to AWS (devapi, api) is probably faster than transferring from wherever you were thinking of transferring from.
+Recommended: do this on varela.csail.mit.edu. `ssh varela` to log in to your own account, not the 'opentree' account.  The reason to run on varela is that transferring the database file to AWS (devapi, api) is probably faster than transferring from wherever you were thinking of transferring from.
 
-The database creation script (in the taxomachine repository Makefile) looks for the taxonomy in the `ott` directory (or symlink) in the taxomachachine repo.  The following command sets it up:
+The database creation script (in the taxomachine repository's Makefile) looks for the taxonomy in the `ott` directory (or symlink) in the taxomachachine repo.  The following command sets up and `ott` directory; run it from a taxomachine clone:
 
     cd {.../}taxomachine
     time tar xvf ~opentree/files.opentreeoflife.org/ott/ott2.10/ott2.10draft6.tgz
 
-Takes about a minute.
+(Takes about a minute.)
+
+Now create the neo4j graph database for taxomachine.
 
     git pull
     time make db
 
-`make db` takes about an hour and fifteen minutes on varela.
+(`make db` takes about an hour and fifteen minutes on varela.)
+
+Create tarball of the graph db:
 
     time make tarball
 
 ## Transfer database tarball to devapi.opentreeoflife.org
 
-Today's date will be in the name of the tarball file, e.g.
+Today's date will be in the name of the tarball file, so use that in an `scp` command, e.g.
 
       time scp -p taxomachine-20160827.db.tgz devapi:downloads/
 
-This took 20 minutes on a recent attempt.
+(This took 20 minutes on a recent attempt.)
 
 ## Extract the database and restart taxomachine services
 
+Back to your local machine now (not varela):
+
     cd ../germinator/deploy
-    ./push.sh -c ../../deployed-systems/development/devapi.config install-db downloads/taxomachine-20160516.db.tgz taxomachine
+    ./push.sh -c ../../deployed-systems/development/devapi.config install-db downloads/taxomachine-20160827.db.tgz taxomachine
 
 (about 11 minutes)
 
@@ -92,10 +103,12 @@ and explore a little bit, watching out for anything odd-looking.
 
 ## Reindex oti
 
-    ./push.sh -c ../../deployed-systems/development/devapi.config install-db downloads/taxomachine-20160516.db.tgz oti
+    ./push.sh -c ../../deployed-systems/development/devapi.config install-db downloads/taxomachine-20160827.db.tgz oti
     ./push.sh -c ../../deployed-systems/development/devapi.config index-db
 
-An hour?
+again substituting today's date for 20160827.
+
+(An hour?)
 
 ## Configure conflict service and restart it
 
@@ -121,9 +134,15 @@ Start the synthetic tree browser
 
 and check for funniness.
 
+# Do a release
+
 ## Prepare taxonomy release notes
 
+In germinator repo.
+
 ## Update statistics
+
+In opentree repo.
 
 ## Install everything on api.opentreeoflife.org
 
@@ -136,3 +155,7 @@ The copy and push.sh commands are same as above, but with 'api' substituted for 
 Then update NCBI_URL in the Makefile to match.
 
 ## Commit and push changes to reference-taxonomy repository, and create a tag
+
+## Make the new taxonomy current
+
+Remove the ott/current directory and ... [TO BE WRITTEN]
