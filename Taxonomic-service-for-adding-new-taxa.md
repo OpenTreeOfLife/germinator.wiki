@@ -49,7 +49,68 @@ The additions doc id gives the file location in the repository.  It is provided 
 
 The choice of additions doc is up to the service, but one way to build it would be to get the lowest and highest numbered OTT ids defined in it, say x and y, and let the doc id be `x-y.json` or `additions-x-y.json`.
 
-It seems likely that this new service will be implemented in phylesystem-api and peyotl.
+### An example service call
+**Update:** This new service has been implemented in [phylesystem-api](https://github.com/OpenTreeOfLife/phylesystem-api/blob/744992b92faa572370c4fa72594e02ef503b2588/controllers/default.py#L767-L789) and [peyotl](https://github.com/OpenTreeOfLife/peyotl/blob/3c32582e16be9dcf1029ce3d6481cdb09444890a/peyotl/amendments/amendments_umbrella.py#L126). The new-taxon UI makes early calls to `/v3/tnrs/match_names` (to check for duplicates) and `/v3/tnrs/autocomplete_name` (to help find the parent taxon), but the actual submission is done via POST to `/v3/amendment`. Here's an example call (with JSON formatted for clarity) using cURL:
+```bash
+curl 'https://devapi.opentreeoflife.org/v3/amendment?author_name=Jim+Allman&author_email=jim%40ibang.com&auth_token=8ad50b6960e725a87b45a16d3b6ada2229ca1d7b' \
+  -H 'Content-Type: application/json; charset=UTF-8' \
+  --data-binary '\
+  {
+    "user_agent":"opentree-curation-webapp",
+    "date_created":"2016-08-31T06:37:45.202Z",
+    "taxa":[
+      {
+        "tag":"otu388719",
+        "original_label":"Phytophthora taxon clade8a1 P10355",
+        "adjusted_label":"Phytophthora taxon KLAID8a1 P10355",
+        "name":"Phytophthora taxon clade8a1 P10355",
+        "name_derivation":"No change to original label",
+        "rank":"species",
+        "parent":933772,
+        "sources":[
+          {"source_type":"The taxon is described in this study",
+          "source":null}
+        ],
+        "comment":"IGNORE this test."
+      },
+      {
+        "tag":"otu388728",
+        "original_label":"Phytophthora taxon clade8a1 P3876",
+        "adjusted_label":"Phytophthora taxon KLAID8a1 P3876",
+        "name":"Phytophthora taxon clade8a1 P3876",
+        "name_derivation":"No change to original label",
+        "rank":"species",
+        "parent":933772,
+        "sources":[
+          {"source_type":"The taxon is described in this study",
+          "source":null}
+        ],
+        "comment":""
+      }
+    ],
+    "study_id":"pg_2606",
+    "curator":{
+      "name":"Jim Allman",
+      "login":"jimallman",
+      "email":"jim@ibang.com"
+    },
+    "new_ottids_required":2
+  } \
+  ' --compressed
+
+{
+  "description": "Updated document #additions-10000042-10000043", 
+  "branch_name": "master", 
+  "tag_to_ottid": {
+    "otu388728": 10000043, 
+    "otu388719": 10000042
+  }, 
+  "resource_id": "additions-10000042-10000043", 
+  "sha": "0a278cef003769afed0a44ba02b77d58a949f810", 
+  "merge_needed": false, 
+  "error": 0
+}
+```
 
 ### Additional request features needed by smasher but not the webapp
 
