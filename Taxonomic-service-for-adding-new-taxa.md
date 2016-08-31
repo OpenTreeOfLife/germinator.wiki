@@ -52,7 +52,7 @@ The choice of additions doc is up to the service, but one way to build it would 
 ### An example service call
 **Update:** This new service has been implemented in [phylesystem-api](https://github.com/OpenTreeOfLife/phylesystem-api/blob/744992b92faa572370c4fa72594e02ef503b2588/controllers/default.py#L767-L789) and [peyotl](https://github.com/OpenTreeOfLife/peyotl/blob/3c32582e16be9dcf1029ce3d6481cdb09444890a/peyotl/amendments/amendments_umbrella.py#L126). The new-taxon UI makes early calls to `/v3/tnrs/match_names` (to check for duplicates) and `/v3/tnrs/autocomplete_name` (to help find the parent taxon), but the actual submission is done via POST to `/v3/amendment`. Here's an example call (with JSON formatted for clarity) using cURL:
 ```bash
-curl 'https://devapi.opentreeoflife.org/v3/amendment?author_name=Jim+Allman&author_email=jim%40ibang.com&auth_token=8ad50b6960e725a87b45a16d3b6ada2229ca1d7b' \
+curl 'https://devapi.opentreeoflife.org/v3/amendment?author_name=Jim+Allman&author_email=jim%40ibang.com&auth_token=REDACTED' \
   -H 'Content-Type: application/json; charset=UTF-8' \
   --data-binary '\
   {
