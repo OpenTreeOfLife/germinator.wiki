@@ -29,7 +29,7 @@ Our ABI proposal describes 3 categories of enhancements for longer term work:
     a. scripts for pushing the synth tar ball, and loading it in the tmlite DB
     b. bolstering our monophyly tests
     c. perhaps extending the scripts that characterize what has changed between synth trees.
-  4. migrate web apps from web2py to Pyramid. Primarily MTH.
+  4. migrate web apps from web2py to Pyramid (this will reduce us from 2 python frameworks down to 1). Primarily MTH.
 
 
 
