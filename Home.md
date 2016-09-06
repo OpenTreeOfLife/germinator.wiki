@@ -11,6 +11,7 @@ This page is an annotated directory of documentation, software, and other produc
 * ["Synthesis of phylogeny and taxonomy into a comprehensive tree of life"](http://dx.doi.org/10.1073/pnas.1423041112) - PNAS article describing the project.
 * [Project blog](http://blog.opentreeoflife.org/)
 * [First grant proposal](http://opentree.wikispaces.com/Grant+Proposal)
+* [Project Roadmap](OpenTreeRoadmap)
 
 ## Web applications
 We have web applications for browsing the synthetic tree, browsing the Open Tree Taxonomy (OTT), and a curation application for browsing the phylesystem and imputting published phylogenies.
