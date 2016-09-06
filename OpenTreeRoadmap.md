@@ -30,6 +30,8 @@ Our ABI proposal describes 3 categories of enhancements for longer term work:
     b. bolstering our monophyly tests
     c. perhaps extending the scripts that characterize what has changed between synth trees.
   4. migrate web apps from web2py to Pyramid (this will reduce us from 2 python frameworks down to 1). Primarily MTH.
-  5. extend otindex and phylesystem-api to hide data in private data shards from unauthorized users.
+  5. extend otindex and phylesystem-api to hide data in private data shards from unauthorized users. KAC and MTH.
+  6. extend otcetera's tree annotation tool so that it can serve the tree of life parts of the API. This will reduce the memory footprint of the server and reduce the number of code repositories. MTH
+  7. extend otindex to serve the taxonomy API. this will reduce the number of code repositories and technologies involved (e.g. this and the previous step will remove our dependence on maven and neo4j).
 
 
