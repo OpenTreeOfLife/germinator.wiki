@@ -11,5 +11,6 @@ The short-term roadmap covers the remainder of the funding period, and the long-
   3. Finish migration to [otindex](https://github.com/OpenTreeOfLife/otindex) and deployment of that tool using Ansible. Primarily KAC.
   4. Integrate [tree-illustrator](https://github.com/OpenTreeOfLife/tree-illustrator) into the curator app. Jim Allman.
   5. Extend the otcetera tools to deal with _incertae sedis_ taxa so that we can also include them and fossil taxa into the synthetic tree. Primarily BR and MTH.
-  6. Revisit our storage of files uploaded during curation, so that is easier to deploy the curation app to a new server. Primarily JAR
+  6. Revisit our storage of files uploaded during curation, so that is easier to deploy the curation app to a new server. Primarily JAR.
+  7. Validation of the Physcraper tool. EJM.
   
