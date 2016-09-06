@@ -11,7 +11,6 @@ This page is an annotated directory of documentation, software, and other produc
 * ["Synthesis of phylogeny and taxonomy into a comprehensive tree of life"](http://dx.doi.org/10.1073/pnas.1423041112) - PNAS article describing the project.
 * [Project blog](http://blog.opentreeoflife.org/)
 * [First grant proposal](http://opentree.wikispaces.com/Grant+Proposal)
-* [Trello board for software development](https://trello.com/board/software/4fb665cce706648863c3cc90) - probably quite rusty
 
 ## Web applications
 We have web applications for browsing the synthetic tree, browsing the Open Tree Taxonomy (OTT), and a curation application for browsing the phylesystem and imputting published phylogenies.
@@ -76,3 +75,7 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
 
  * [Summarizing a taxonomy and multiple estimates of phylogenetic trees](http://phylo.bio.ku.edu/ot/summarizing-taxonomy-plus-trees.pdf)
  * [Pipeline diagram](https://github.com/mtholder/propinquity#sketch)
+
+
+## Old/deprecated resources
+* [Trello board for software development](https://trello.com/board/software/4fb665cce706648863c3cc90) - probably quite rusty
