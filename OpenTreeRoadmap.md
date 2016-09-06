@@ -5,3 +5,5 @@ Because of the uncertainty associated with the long-term funding status of the p
 The short-term roadmap covers the remainder of the funding period, and the long-term roadmap describes work that will take place after the current funding ends.
 
 ## Short-term Roadmap
+
+  1. Submit paper describing how OTT is built (drafts in [reference-taxonomy/doc/method](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/doc/method) on master and other branches of that repo. Primarily JAR and KAC 
