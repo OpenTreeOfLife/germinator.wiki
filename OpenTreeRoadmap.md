@@ -16,3 +16,13 @@ The short-term roadmap covers the remainder of the funding period, and the long-
   8. Refactoring JavaScript into modules to make it easier to share functionality between curator, tree browser and taxonomy browser. MTH and Jim Allman
 
 ## Long-term Roadmap
+Our ABI proposal describes 3 categories of enhancements for longer term work: 
+  (1) "low hanging fruit" that could increase the usability of the system without major structural changes,
+  (2) new algorithms to improve the quality of OTT and the synthetic tree given our inputs, and
+  (3) hardening/simplifying the code base to make it easier to maintain.
+
+
+
+
+
+
