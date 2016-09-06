@@ -13,5 +13,6 @@ The short-term roadmap covers the remainder of the funding period, and the long-
   5. Extend the otcetera tools to deal with _incertae sedis_ taxa so that we can also include them and fossil taxa into the synthetic tree. Primarily BR and MTH.
   6. Revisit our storage of files uploaded during curation, so that is easier to deploy the curation app to a new server. Primarily JAR.
   7. Validation of the Physcraper tool. EJM.
+  8. Refactoring JavaScript into modules to make it easier to share functionality between curator, tree browser and taxonomy browser. MTH and Jim Allman
 
 ## Long-term Roadmap
