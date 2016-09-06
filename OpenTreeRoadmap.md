@@ -30,6 +30,6 @@ Our ABI proposal describes 3 categories of enhancements for longer term work:
     b. bolstering our monophyly tests
     c. perhaps extending the scripts that characterize what has changed between synth trees.
   4. migrate web apps from web2py to Pyramid (this will reduce us from 2 python frameworks down to 1). Primarily MTH.
-
+  5. extend otindex and phylesystem-api to hide data in private data shards from unauthorized users.
 
 
