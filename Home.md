@@ -1,6 +1,6 @@
 # Open Tree of Life: Start here
 
-The Open Tree of Life project centers around a corpus of phylogenetic trees, called the 'phylesystem'.  All trees are aligned to a common reference taxonomy (OTT).  One application of the phylesystem is to provide the inputs for creating a 'supertree' covering all life.
+The goal of the Open Tree of Life project is to summarize and synthesize what is known about the phylogenetic relationships of life on Earth. The input data for the project centers around a corpus of phylogenetic trees, called the 'phylesystem'.  All trees are aligned to a common reference taxonomy (OTT).  One application of the phylesystem is to provide the inputs for creating a 'supertree' covering all life.
 
 This page is an annotated directory of documentation, software, and other products related to the project.
 
