@@ -8,4 +8,5 @@ The short-term roadmap covers the remainder of the funding period, and the long-
 
   1. Finish and submit paper describing how OTT is built (drafts in [reference-taxonomy/doc/method](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/doc/method) on master and other branches of that repo. Primarily JAR and KAC.
   2. Finish and submit paper describing propinquity and otcetera-based synthesis. Draft in [propinquity/doc](https://github.com/mtholder/propinquity/blob/master/doc/paper.lyx) in LyX format. BR and MTH.
-  3. Finish migration to [otindex](https://github.com/OpenTreeOfLife/otindex)
+  3. Finish migration to [otindex](https://github.com/OpenTreeOfLife/otindex) and deployment of that tool using Ansible. Primarily KAC.
+  
