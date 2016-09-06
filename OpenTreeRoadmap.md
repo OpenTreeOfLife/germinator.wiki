@@ -21,7 +21,8 @@ Our ABI proposal describes 3 categories of enhancements for longer term work:
   (2) new algorithms to improve the quality of OTT and the synthetic tree given our inputs, and
   (3) hardening/simplifying the code base to make it easier to maintain.
 
-
+### Infrastructure hardening/simplification
+  1. Add more unit tests to peyotl (this will also get peyotl ready for publication). Primarily MTH
 
 
 
