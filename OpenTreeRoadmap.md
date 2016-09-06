@@ -33,5 +33,5 @@ Our ABI proposal describes 3 categories of enhancements for longer term work:
   5. extend otindex and phylesystem-api to hide data in private data shards from unauthorized users. KAC and MTH.
   6. extend otcetera's tree annotation tool so that it can serve the tree of life parts of the API. This will reduce the memory footprint of the server and reduce the number of code repositories. MTH
   7. extend otindex to serve the taxonomy API. this will reduce the number of code repositories and technologies involved (e.g. this and the previous step will remove our dependence on maven and neo4j).
-
+  8. integrate trees from Physcraper as synthesis inputs and tweak tree browser to differentiate between support from published and unpublished (Physcraper) trees. EJM and Jim Allman.
 
