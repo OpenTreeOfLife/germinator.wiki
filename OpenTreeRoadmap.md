@@ -25,7 +25,11 @@ Our ABI proposal describes 3 categories of enhancements for longer term work:
 ### Infrastructure hardening/simplification
   1. Add more unit tests to peyotl (this will also get peyotl ready for publication). Primarily MTH.
   2. Move deployment system to Ansible. Primarily KAC.
-  3. Fully script the synthesis and deployment of a new synthetic tree. Primarily KAC (BR and MTH may need to change propinquity outputs).
+  3. Fully script the synthesis and deployment of a new synthetic tree. Primarily KAC (BR and MTH may need to change propinquity outputs). This will include:
+    a. scripts for pushing the synth tar ball, and loading it in the tmlite DB
+    b. bolstering our monophyly tests
+    c. perhaps extending the scripts that characterize what has changed between synth trees.
+
 
 
 
