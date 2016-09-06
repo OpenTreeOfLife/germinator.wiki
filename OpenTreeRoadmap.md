@@ -14,6 +14,7 @@ The short-term roadmap covers the remainder of the funding period, and the long-
   6. Revisit our storage of files uploaded during curation, so that is easier to deploy the curation app to a new server. Primarily JAR.
   7. Validation of the Physcraper tool. EJM.
   8. Refactoring JavaScript into modules to make it easier to share functionality between curator, tree browser and taxonomy browser. MTH and Jim Allman
+  9. Document the current deployment requirements/process (may be OK now, I have not looked in a while). Primarily JAR.
 
 ## Long-term Roadmap
 Our ABI proposal describes 3 categories of enhancements for longer term work: 
@@ -22,7 +23,8 @@ Our ABI proposal describes 3 categories of enhancements for longer term work:
   (3) hardening/simplifying the code base to make it easier to maintain.
 
 ### Infrastructure hardening/simplification
-  1. Add more unit tests to peyotl (this will also get peyotl ready for publication). Primarily MTH
+  1. Add more unit tests to peyotl (this will also get peyotl ready for publication). Primarily MTH.
+  2. Move deployment system to Ansible. Primarily KAC.
 
 
 
