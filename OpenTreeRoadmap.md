@@ -10,4 +10,5 @@ The short-term roadmap covers the remainder of the funding period, and the long-
   2. Finish and submit paper describing propinquity and otcetera-based synthesis. Draft in [propinquity/doc](https://github.com/mtholder/propinquity/blob/master/doc/paper.lyx) in LyX format. BR and MTH.
   3. Finish migration to [otindex](https://github.com/OpenTreeOfLife/otindex) and deployment of that tool using Ansible. Primarily KAC.
   4. Integrate [tree-illustrator](https://github.com/OpenTreeOfLife/tree-illustrator) into the curator app. Jim Allman.
+  5. Extend the otcetera tools to deal with _incertae sedis_ taxa so that we can also include them and fossil taxa into the synthetic tree. Primarily BR and MTH.
   
