@@ -55,11 +55,12 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
 * [opentree](../../opentree) - web application for tree curation and supertree browsing
     * [Phylografter (tree curation) user interviews](https://github.com/OpenTreeOfLife/opentree/wiki/Phylografter-user-interviews)
 * Supertree construction methods
-    * [treemachine](../../treemachine) - used to create the synthetic trees up to draftversion4
-    * [propinquity](https://github.com/mtholder/propinquity) - new method under development
-    * [Propinquity documentation: inputs, outputs, how to run](https://github.com/OpenTreeOfLife/propinquity/blob/master/README.md)
+    * [propinquity](https://github.com/mtholder/propinquity) - tool for making supertrees
+    * [Propinquity documentation: inputs, outputs, how to run](https://github.com/OpenTreeOfLife/propinquity
+/blob/master/README.md)
     * [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Conflict-and-synthesis-file-formats)
     * [Phylogenetic graph for finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
+    * [treemachine](../../treemachine) - used to create the synthetic trees up to draftversion4
 * Reference taxonomy
     * [reference-taxonomy](../../reference-taxonomy) - taxonomy construction ("smasher")
     * [reference-taxonomy wiki](../../reference-taxonomy/wiki) - taxonomy documentation
