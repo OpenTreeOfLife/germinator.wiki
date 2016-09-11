@@ -23,8 +23,6 @@ Get all additions
 
     make refresh-amendments
 
-Then copy the commit id in the output line beginning `commit ...` to update the value of AMENDMENTS_REFSPEC in the Makefile.  AUTOMATION NEEDED
-
 ## Make a draft
 
     make
