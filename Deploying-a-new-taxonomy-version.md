@@ -36,13 +36,17 @@ Open tax/ott/deprecated.tsv and check for a few things:
 
 ## Get final OTT ids
 
-TBD.  The ids request is in a file addition-request.json.tmp in the reference-taxonomy clone.  Use curl call to invoke the additions service.  Repeat the "update additions" step above.  AUTOMATION NEEDED
+If a block of new ids has not (yet) been reserved, the number of new ids required is stored in new_taxa/need_ids.json.
+
+To allocate a range of ids - AUTOMATION NEEDED - stop the webapp, refresh the amendments-1 clone, manually edit next_ott_id.json, commit and push, and relaunch the webapp (a new deployment is needed to refresh the clones that drive the phylesystem-api).
+
+If a block of new ids has been reserved, the range should be put in file new_taxa/range.json.  After smasher runs and the new ids get used, the id assignments will be stored in file new_taxa/addition-*-*.json.
 
 ## Generate taxonomy with final OTT ids
 
     make works
 
-If `make works` generates an addition request, something is wrong; you'll need to repeat the "get final OTT ids" and "update additions" steps.  But this shouldn't happen.
+If `make works` generates an addition request (need_ids.json), something is wrong; you'll need to repeat the "get final OTT ids" and "update additions" steps.  But this shouldn't happen.
 
 ## Put taxonomy on files.opentreeoflife.org
 
