@@ -74,7 +74,7 @@ Now create the neo4j graph database for taxomachine.
 
 (`make db` takes about an hour and fifteen minutes on varela.)
 
-Create tarball of the graph db:
+Create tarball of the graph db (about 25 minutes):
 
     time make tarball
 
