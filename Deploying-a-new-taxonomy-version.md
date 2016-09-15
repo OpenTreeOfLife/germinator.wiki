@@ -25,7 +25,7 @@ Get all additions
 
 ## Make a draft
 
-    make
+    make ott
 
 ## Check the draft
 
