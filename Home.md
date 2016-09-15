@@ -72,6 +72,8 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
     * [Web API testing](https://github.com/OpenTreeOfLife/germinator/blob/master/TESTING.md)
     * [Service deployment system](https://github.com/OpenTreeOfLife/germinator/blob/master/deploy/README.md)
     * [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
+* [Building and deploying a new synthetic tree](https://github.com/OpenTreeOfLife/germinator/blob/master/new_synthetic_tree.md)
+* [[Deploying a new taxonomy version]]
 
 ## Supertree method
 
