@@ -128,6 +128,12 @@ At this point it is highly desirable to make a new synthetic tree based on the n
 
 Notes elsewhere.
 
+## Flush the web2py cache
+
+Certain pages are cached by web2py.  To flush the cache and force new versions to be seen, simply restart apache.
+
+    ./push.sh -c ../../deployed-systems/development/devapi.config apache
+
 ## Try it out
 
 Start the synthetic tree browser
