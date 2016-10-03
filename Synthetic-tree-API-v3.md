@@ -272,6 +272,7 @@ If any of the `node_ids` does not designate a node, or if any of the `ott_ids` d
 
 * `newick` : (string) The subtree in newick format; present if format=newick
 * `arguson` : (dict) The subtree in arguson format; see [arguson documentation](https://github.com/OpenTreeOfLife/germinator/wiki/%22Arguson%22-format) for details
+* `supporting_studies` : (list of string) Study ids for studies that contribute trees that support nodes in the subtree (for newick format only, since the arguson format already includes this information)
 
 *Example command:*
 
@@ -310,6 +311,7 @@ If any of the node ids does not designate a node, or if any of the OTT ids does 
 **Output parameters**
 
 * `newick` : (string) The subtree in newick format
+* `supporting_studies` : (list of string) Study ids for studies that contribute trees that support nodes in the subtree
 
 *Example command:*
 
