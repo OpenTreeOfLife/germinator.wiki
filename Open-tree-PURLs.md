@@ -44,3 +44,16 @@ http://rs.gbif.org/datasets/backbone/backbone.zip
 * [http://purl.org/opentree/ott2.6-inputs/feed/irmng/in/IRMNG_DWC.zip](http://purl.org/opentree/ott2.6-inputs/feed/irmng/in/IRMNG_DWC.zip)
     (2014-01-13 version, no species)
 * [http://purl.org/opentree/ott/ott2.5.tgz](http://purl.org/opentree/ott/ott2.5.tgz)
+
+## Snapshot from purl.org admin UI, 2017-02-03
+
+```
+/opentree/data-sharing 	302 Found 	http://blog.opentreeoflife.org/data-sharing 	2013-08-28 20:41:40
+/opentree/nexson 	302 Found 	https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON 	2014-01-28 16:28:27
+/opentree/gbif-backbone-2013-07-02.zip 	302 Found 	http://rs.gbif.org/datasets/backbone/backbone.zip 	2014-05-28 10:49:48
+/opentree/ott2.6-inputs/ 	partial 	http://files.opentreeoflife.org/ott/2.6-inputs/ 	2014-05-28 11:30:08
+/opentree/ott/ott2.5.tgz 	302 Found 	http://files.opentreeoflife.org/ott/ott2.5.tgz 	2014-05-28 13:59:01
+/opentree/ott/ott2.6.tgz 	302 Found 	http://files.opentreeoflife.org/ott/ott2.6.tgz 	2014-05-28 14:05:11
+/opentree/ott2.8-inputs/ 	partial 	http://files.opentreeoflife.org/ott/ott2.8/inputs/ 	2014-11-26 11:28:25
+/opentree/ott/ott2.8/ 	partial 	http://files.opentreeoflife.org/ott/ott2.8/ 	2014-12-01 17:10:34
+```
