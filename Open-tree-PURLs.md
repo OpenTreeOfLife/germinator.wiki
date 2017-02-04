@@ -1,7 +1,8 @@
 Note
 
 * Do not create a PURL related to the open tree project without updating this file
-* Put all Open Tree related in http://purl.org/opentree/
+* Put all Open Tree related PURLs in http://purl.org/opentree/
+* It would be nice if the places were particular PURLs are used were recorded below
 * Currently Karen and Jonathan are able to make changes to the opentree domain on [purl.org](https://purl.org/)
 * We should have a script that checks them all for resolvability
 * Check that this is a complete list
