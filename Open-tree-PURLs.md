@@ -18,7 +18,7 @@ http://purl.org/opentree/data-sharing
 Describes prerequisites for submitting data to OpenTree.
 
 http://purl.org/opentree/nexson
-Link to NexSON overview.
+Link to NexSON [documentation - this URL is used in nexson files].
 
 ## Link to GBIF (not served by open tree)
 
