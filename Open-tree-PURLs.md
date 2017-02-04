@@ -1,24 +1,24 @@
 Note
 
 * Do not create a PURL related to the open tree project without updating this file
-* Currently Karen and Jonathan (who else? - hard to tell, the web site is acting up) are able to make changes to the opentree domain on [purl.org](https://purl.org/)
-* It would be to check that this is a complete list but the purl.org web site seems to flakey
-* Maybe we should have a script that checks them all for resolvability
+* Put all Open Tree related in http://purl.org/opentree/
+* Currently Karen and Jonathan are able to make changes to the opentree domain on [purl.org](https://purl.org/)
+* We should have a script that checks them all for resolvability
+* Check that this is a complete list
+* Need to update some of these links e.g. gbif
 
 ## Various
 
-See https://github.com/OpenTreeOfLife/opentree/issues/338. Jim Allman says:
+See https://github.com/OpenTreeOfLife/opentree/issues/338.  A quick search (via google) for "purl.org/opentree" yields a few:
 
-A quick search (via google) for "purl.org/opentree" yields a few:
+http://purl.org/opentree-terms  
+URI prefix for NexSON metadata; doesn't resolve as a destination.  Used in json blobs produced by peyotl?  This should be phased out in favor of http://purl.org/opentree/nexson; see [opentree#1119](https://github.com/OpenTreeOfLife/opentree/issues/1119)
 
-http://purl.org/opentree-terms
-URI prefix for NexSON metadata; doesn't resolve as a destination.
-
-http://purl.org/opentree/data-sharing
+http://purl.org/opentree/data-sharing  
 Describes prerequisites for submitting data to OpenTree.
 
-http://purl.org/opentree/nexson
-Link to NexSON [documentation - this URL is used in nexson files].
+http://purl.org/opentree/nexson  
+Link to NexSON [documentation - this URL is used in nexson files and currently links to https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON].
 
 ## Link to GBIF (not served by open tree)
 
