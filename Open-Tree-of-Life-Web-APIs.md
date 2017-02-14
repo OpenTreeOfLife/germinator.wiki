@@ -22,10 +22,10 @@ Methods for accessing the synthetic tree of life. For details, see the [[Synthet
 | URL                                        | Summary                |
 | -------------------------------------------|------------------------|
 |[`/tree_of_life/about`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3#about_tree) | Return information about the current synthetic tree. |
-|[`/tree_of_life/node_info`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3##node_info) | Return information about a node in the tree. |
-|[`/tree_of_life/mrca`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3##mrca) | Return the most recent common ancestor of a set of nodes in the synthetic tree. |
-|[`/tree_of_life/subtree`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3##subtree_tree) | Return the complete subtree below a given node. |
-|[`/tree_of_life/induced_subtree`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3##induced_subtree) | Return the induced subtree on the synthetic tree that relates a set of nodes. |
+|[`/tree_of_life/node_info`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3#node_info) | Return information about a node in the tree. |
+|[`/tree_of_life/mrca`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3#mrca) | Return the most recent common ancestor of a set of nodes in the synthetic tree. |
+|[`/tree_of_life/subtree`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3#subtree_tree) | Return the complete subtree below a given node. |
+|[`/tree_of_life/induced_subtree`](https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3#induced_subtree) | Return the induced subtree on the synthetic tree that relates a set of nodes. |
 
 ## Taxonomy methods
 
