@@ -133,7 +133,7 @@ Yields 400 if any of the ott_ids does not designate a taxon
 *Example command:*
 
 ```bash
-$ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/lica \
+$ curl -X POST https://api.opentreeoflife.org/v3/taxonomy/mrca \
 -H 'content-type:application/json' -d \
 '{"ott_ids":[515698,590452,643717]}'
 ```
