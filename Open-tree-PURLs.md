@@ -16,7 +16,7 @@ http://purl.org/opentree-terms
 URI prefix for NexSON metadata; doesn't resolve as a destination.  Used in json blobs produced by peyotl?  This should be phased out in favor of http://purl.org/opentree/nexson; see [opentree#1119](https://github.com/OpenTreeOfLife/opentree/issues/1119)
 
 http://purl.org/opentree/data-sharing  
-Describes prerequisites for submitting data to OpenTree.
+Describes prerequisites for submitting data to OpenTree. Referenced [here](https://www.nsf.gov/pubs/2017/nsf17523/nsf17523.htm?WT.mc_ev=click).
 
 http://purl.org/opentree/nexson  
 Link to NexSON [documentation - this URL is used in nexson files and currently links to https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON].
