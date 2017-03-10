@@ -61,8 +61,6 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
     * [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Conflict-and-synthesis-file-formats)
     * [Phylogenetic graph for finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
     * [treemachine](../../treemachine) - used to create the synthetic trees up to draftversion4
-* Supertree deployment
-    * [Building and deploying a new version of the synthetic tree](https://github.com/OpenTreeOfLife/germinator/blob/master/new_synthetic_tree.md)
 * Reference taxonomy
     * [reference-taxonomy](../../reference-taxonomy) - taxonomy construction ("smasher")
     * [reference-taxonomy wiki](../../reference-taxonomy/wiki) - taxonomy documentation
