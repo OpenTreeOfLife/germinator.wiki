@@ -67,7 +67,7 @@ Get information about a known taxon in the taxonomy.
 
 *Parameters with bold type definitions are required.*
 
-* `ott_id` : (integer) The OTT id of the taxon of interest.
+* `ott_id` : (integer) An OTT id for the taxon of interest.  (Ordinarily a taxon has only one OTT id, but occasionally it has a primary id and one or more aliases.)
 * `source_id` : (string) A source taxonomy id for the taxon of interest, in the form `prefix:id`, for example `ncbi:9443`, `irmng:11338`.  Valid prefixes are currently `ncbi`, `gbif`, `worms`, `if`, and `irmng`.  Either `ott_id` or `source_id` must be given, but not both.
 * `include_children` : (boolean) Whether or not to include information about all the children of this taxon. By default, this option is set to false.
 * `include_lineage` : (boolean) Whether or not to include information about all the higher level taxa that include this taxon. By default, this option is set to false.
@@ -75,7 +75,7 @@ Get information about a known taxon in the taxonomy.
 
 **Output parameters**
 
-* `ott_id` : (integer) The OTT id of the taxon of interest.
+* `ott_id` : (integer) The primary OTT id of the taxon of interest.  Usually this will be the same as the `ott_id` input parameter, but if the input OTT id is an alias, the returned OTT id is the primary id for the taxon.
 * `name` : (string) The taxon name
 * `rank` : (string) Taxonomic rank
 * `tax_sources` : (list of strings) an ordered list of identifiers for taxonomic sources, such as other taxonomies, that define taxa judged equivalent to this taxon. Each string in the list has a [CURIEorIRI](https://www.w3.org/TR/rdfa-syntax/#s_datatypes) syntax, so this field might hold ``[“ncbi:9242”, “h2007:”, “http://dx.doi.org/10.9779/azhjj0”]``, for example.
