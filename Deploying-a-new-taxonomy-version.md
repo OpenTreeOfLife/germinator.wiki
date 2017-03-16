@@ -29,6 +29,23 @@ Get all additions
 
     make ott
 
+## Check the transcript
+
+A lot of information is written to standard output, and also captured in tax/ott/transcript.out.  A few standard prefixes indicate the severity of a message:
+
+    `|` Informational.  Could be of interest for troubleshooting purposes.
+    '#' Debugging.
+    '*' A worrying situation, but probably not so serious that it demands attention.
+    '**' An error of some kind that should probably be remedied.
+
+For example, consider:
+
+    ** No such taxon: Myrmecia in Microthamniales (gbif)
+
+This comes from an alignment directive (.same) in adjustments.py (as is easily found using grep).
+Presumably this GBIF taxon existed in a past OTT build but doesn't now due to an update to GBIF.
+This particular error can be ignored, but ideally it would either be researched to make sure we aren't missing anything (maybe the GBIF taxon still exists and was renamed), or the directive should be commented out.
+
 ## Check the draft
 
 Open tax/ott/deprecated.tsv and check for a few things:
