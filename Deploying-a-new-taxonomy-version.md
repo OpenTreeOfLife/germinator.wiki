@@ -5,13 +5,15 @@
 
 ## Update version information
 
-In the Makefile, update WHICH to a new draft, or to a new version draft 1.  If updating to a brand new version, also update PREV_WHICH and remove tax/prev_ott/:
+In the Makefile, update WHICH to a new draft, or to a new version draft 1.  If updating to a brand new version, also update PREV_WHICH to name the previous released version.
+
+For a new version, remove tax/prev_ott/ to force retrieval of the correct previous version.
 
     rm -rf tax/prev_ott
 
 ## Update sources if desired
 
-(Optional) In a reference-taxonomy clone:
+(Optional) In your reference-taxonomy clone:
 
     make refresh-ncbi
 
@@ -32,15 +34,22 @@ Get all additions
 Open tax/ott/deprecated.tsv and check for a few things:
 
 1. If it's very large - more than one or two thousand rows - that could signal a problem with the taxonomy inputs or method.
-1. Look at the lines that say 'id-retired'.  These represent OTUs in phylesystem that were formerly mapped, but aren't mapped now.  There are 22 of these in OTT 2.10 and each one has a story; if all goes well there really is no appropriate node in the new taxonomy to map these ids to, but as often as not these reflect some kind of error.  If the number is way more than about 20, that could signal a problem with inputs or method (e.g. Mammals wrongly placed under Magnoliophyta).  It is possible to debug these, but it requires knowledge of the smasher code.
+1. Look at the lines that say `id-retired`.  These represent OTUs in phylesystem that were formerly mapped, but aren't mapped now.  There are 22 of these in OTT 2.10 and each one has a story; if all goes well there really is no appropriate node in the new taxonomy to map these ids to, but as often as not these reflect some kind of error, such as a missing synonym.  If the number is way more than about 20, that could signal a problem with inputs or method (e.g. Mammals wrongly placed under Magnoliophyta).  It is possible to debug these, but it requires knowledge of the smasher code.
 
 ## Get final OTT ids
 
 If a block of new ids has not (yet) been reserved, the number of new ids required is stored in new_taxa/need_ids.json.
 
-To allocate a range of ids - AUTOMATION NEEDED - stop the webapp, refresh the amendments-1 clone, manually edit next_ott_id.json, commit and push, and relaunch the webapp (a new deployment is needed to refresh the clones that drive the phylesystem-api).
+To allocate a range of ids: - AUTOMATION NEEDED 
 
-If a block of new ids has been reserved, the range should be put in file new_taxa/range.json.  After smasher runs and the new ids get used, the id assignments will be stored in file new_taxa/addition-*-*.json.
+1. stop the production phylesystem-api webapp (it suffices to stop apache: `sudo apache2ctl stop`)
+1. clone and/or refresh the amendments-1 repo
+1. manually edit next_ott_id.json (add at least the number in `new_taxa/need_ids.json`; add another 10% to the number of needed ids just for good measure)
+1. commit and push to github
+1. relaunch the production phylesystem-api webapp using `push.sh -c ... phylesystem-api` (a new deployment is required in order to refresh the clones that drive the phylesystem-api).
+1. store the id range in file `new_taxa/range.json`.
+
+After smasher runs and the new ids get used, the id assignments will be stored in file new_taxa/addition-*-*.json.
 
 ## Generate taxonomy with final OTT ids
 
@@ -150,7 +159,7 @@ In germinator repo.
 
 ## Update statistics
 
-In opentree repo.
+Edit [the OTT statistics file in the opentree repo](https://github.com/OpenTreeOfLife/opentree/blob/master/webapp/static/statistics/ott.json), and re-deploy the webapp so that this file is served.
 
 ## Install everything on api.opentreeoflife.org
 
@@ -158,14 +167,19 @@ The copy and push.sh commands are same as above, but with 'api' substituted for 
 
 ## Ensure that all taxonomy sources are archived
 
+    ssh files mkdir files.opentreeoflife.org/ncbi/ncbi-YYYYMMDD
     scp -p feed/ncbi/in/taxdump.tgz files:files.opentreeoflife.org/ncbi/ncbi-YYYYMMDD/ncbi-YYYYMMDD.tgz
 
-Then update NCBI_URL in the Makefile to match.
+Update NCBI_URL in the OTT Makefile to match.
+
+(If the files server moves to Amazon S3, these commands will need to change, as ssh and scp don't work with S3.  See https://github.com/OpenTreeOfLife/germinator/pull/127 .)
 
 ## Commit and push changes to reference-taxonomy repository, and create a tag
 
 ## Make the new taxonomy current
 
-Remove the ott/current directory and ... [TO BE WRITTEN]
+Change the ott/current symbolic link so that it points to the new taxonomy instead of the old one.
 
-Also rename ott2.10draft6.tgz to ott2.10.tgz
+    ssh files ln -sf files.opentreeoflife.org/ott/ottX.X files.opentreeoflife.org/ott/current
+
+Rename the draft number from the name of the final version, e.g. change ott2.10draft6.tgz to ott2.10.tgz
