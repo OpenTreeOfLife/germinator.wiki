@@ -200,3 +200,7 @@ Change the ott/current symbolic link so that it points to the new taxonomy inste
     ssh files ln -sf files.opentreeoflife.org/ott/ottX.X files.opentreeoflife.org/ott/current
 
 Rename the draft number from the name of the final version, e.g. change ott2.10draft6.tgz to ott2.10.tgz
+
+## Updating the synthetic tree
+
+While the system will work fine with taxonomy version N deployed in taxomachine and oti (or otindex) and a synthetic tree built using taxonomy version N-1 deployed in treemachine, users may occasionally come across certain anomalies that may be confusing.  It is therefore a good idea to make a new synthetic tree whenever the taxonomy changes.  The procedure for doing so is described [here](https://github.com/OpenTreeOfLife/germinator/blob/master/new_synthetic_tree.md).
