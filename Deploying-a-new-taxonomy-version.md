@@ -33,10 +33,10 @@ Get all additions
 
 A lot of information is written to standard output, and also captured in tax/ott/transcript.out.  A few standard prefixes indicate the severity of a message:
 
-    `|` Informational.  Could be of interest for troubleshooting purposes.
-    '#' Debugging.
-    '*' A worrying situation, but probably not so serious that it demands attention.
-    '**' An error of some kind that should probably be remedied.
+`|` Informational.  Could be of interest for troubleshooting purposes.  
+`#` Debugging.  
+`*` A worrying situation, but probably not so serious that it demands attention.  
+`**` An error of some kind that should probably be remedied before release.
 
 For example, consider:
 
