@@ -189,8 +189,8 @@ The first returns JSON, the others return NEXUS with two different label formats
 
 ```bash
 $ curl https://api.opentreeoflife.org/v3/study/pg_1144
-$ curl https://api.opentreeoflife.org/v2/study/pg_1144.nex/?tip_label=ot:ottid
-$ curl https://api.opentreeoflife.org/v2/study/pg_1144.nex/?tip_label=ot:otttaxonname
+$ curl https://api.opentreeoflife.org/v3/study/pg_1144.nex/?tip_label=ot:ottid
+$ curl https://api.opentreeoflife.org/v3/study/pg_1144.nex/?tip_label=ot:otttaxonname
 ```
 
 *Due to size of response, we don't show sample results here*    
