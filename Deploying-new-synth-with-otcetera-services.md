@@ -20,14 +20,16 @@ The schedule would be something like:
   1. periodically (e.g. monthly or as needed) bump "current" -> "previous" and "next" -> "current"
     1. this freezes the last PATCH what becomes the "current" tree.
     2. the previous "previous" tree is no longer served, but available as an archive.
-
+    3. Usually, this would roll the PATCH version to 0 and increment the MINOR version number. For big 
+       changes (or big taxonomy changes) this step would roll MINOR to 0 and increment the MAJOR.
+ 
+## Updating to the next in a PATCH
 Redeploying a tree should entail:
   1. building the tree with propinquity
   2. compressing the output
   3. `scp` archive to the api server. 
   4. nudge a private API method to tell the server to check for a new version of the synth tree.
 
-Bump
 
 ### implementation proposal
 #### building and pushing
