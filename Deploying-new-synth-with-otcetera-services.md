@@ -41,6 +41,8 @@ Redeploying a tree should entail:
 #### nudge API server
   1. `http://api.opentreeoflife.org/check_for_newly_deployed_tree` triggers a check of the local filesystem for the next version of the tree. If found it can
     * validate contents of archive
+    * launch a local instance of the otcetera web service on the appropriate port
+    * if that works, store in memory the mapping of version # to port #
     * push tar balls to files
     * write and push release notes
     * write and push new version of a [statistics](https://github.com/OpenTreeOfLife/opentree/blob/master/webapp/static/statistics/synthesis.json) file
