@@ -38,6 +38,8 @@ Redeploying a tree should entail:
   3. build as we currently do
   4. tar and compress as we currently do
   5. `scp propinquity-out.tar.gz api:~/uploading/opentree{#} && ssh -t api "mv ~/uploading/opentree{#} ~/staged/opentree{#}`
+
+
 #### nudge API server
   1. `http://api.opentreeoflife.org/check_for_newly_deployed_tree` triggers a check of the local filesystem for the next version of the tree. If found it can
     * validate contents of archive
