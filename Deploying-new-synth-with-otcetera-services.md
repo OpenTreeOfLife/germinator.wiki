@@ -7,3 +7,28 @@ The current steps for deploying a new tree are at https://github.com/OpenTreeOfL
   4. maintainability of the code (particularly wrt treemachine code which was originally the tree synth engine).
 
 
+## Sketch of desired pipeline
+It seems nice for users to be able to see "current", "previous", and "next" versions of the tree.
+
+The schedule would be something like:
+  1. frequently: build new candidate release. Visible to users as "next" tree with:
+    1. rapidly changing "PATCH" version numbers,
+    1. synth output tar ball only stored for current PATCH for a given MINOR version
+    1. complete store all needed SHAs for all PATCH versions
+    1. serve a diff log from previous MINOR version for each PATCH 
+    1. serve a diff log comparing to previous PATCH in this MINOR series
+  1. periodically (e.g. monthly or as needed) bump "current" -> "previous" and "next" -> "current"
+    1. this freezes the last PATCH what becomes the "current" tree.
+    2. the previous "previous" tree is no longer served, but available as an archive.
+
+Redeploying a tree should entail:
+  1. building the tree with propinquity
+  2. compressing the output
+  3. `scp` archive to the api server. 
+  4. nudge a private API method to tell the server to check for a new version of the synth tree.
+
+Bump
+
+### implementation proposal
+#### building and pushing
+  1. improve propinquity's version detection to bump to the next
