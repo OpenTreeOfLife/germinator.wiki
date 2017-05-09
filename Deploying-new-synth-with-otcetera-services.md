@@ -1,0 +1,1 @@
+The current steps for deploying a new tree are at https://github.com/OpenTreeOfLife/germinator/blob/master/new_synthetic_tree.md
