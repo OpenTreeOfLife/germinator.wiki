@@ -13,15 +13,15 @@ It seems nice for users to be able to see "current", "previous", and "next" vers
 The schedule would be something like:
 
   1. frequently: build new candidate release. Visible to users as "next" tree with:
-    1. rapidly changing "PATCH" version numbers,
-    1. synth output tar ball only stored for current PATCH for a given MINOR version
-    1. complete store all needed SHAs for all PATCH versions
-    1. serve a diff log from previous MINOR version for each PATCH 
-    1. serve a diff log comparing to previous PATCH in this MINOR series
+    * rapidly changing "PATCH" version numbers,
+    * synth output tar ball only stored for current PATCH for a given MINOR version
+    * complete store all needed SHAs for all PATCH versions
+    * serve a diff log from previous MINOR version for each PATCH 
+    * serve a diff log comparing to previous PATCH in this MINOR series
   1. periodically (e.g. monthly or as needed) bump "current" -> "previous" and "next" -> "current"
-    1. this freezes the last PATCH what becomes the "current" tree.
-    2. the previous "previous" tree is no longer served, but available as an archive.
-    3. Usually, this would roll the PATCH version to 0 and increment the MINOR version number. For big 
+    * this freezes the last PATCH what becomes the "current" tree.
+    * the previous "previous" tree is no longer served, but available as an archive.
+    * Usually, this would roll the PATCH version to 0 and increment the MINOR version number. For big 
        changes (or big taxonomy changes) this step would roll MINOR to 0 and increment the MAJOR.
  
 ## Updating to the next in a PATCH
