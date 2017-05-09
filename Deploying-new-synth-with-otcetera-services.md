@@ -12,7 +12,7 @@ It seems nice for users to be able to see "current", "previous", and "next" vers
 
 The schedule would be something like:
 
-  1. frequently: build new candidate release. Visible to users as "next" tree with:
+  1. frequently: build new PATCH-level candidate release. Visible to users as "next" tree with:
     * rapidly changing "PATCH" version numbers,
     * synth output tar ball only stored for current PATCH for a given MINOR version
     * complete store all needed SHAs for all PATCH versions
@@ -31,7 +31,12 @@ Redeploying a tree should entail:
   3. `scp` archive to the api server. 
   4. nudge a private API method to tell the server to check for a new version of the synth tree.
 
-
 ### implementation proposal
 #### building and pushing
-  1. improve propinquity's version detection to bump to the next
+  1. improve propinquity's version detection to call a (as yet unwritten) `http://api.opentreeoflife.org/get_next_synth_patch_version(bool bump_minor=False, bool bump_major=False)` web service call.
+  2. write this to the propinquity config file.
+  3. build as we currently do
+  4. tar and compress as we currently do
+  5. `scp propinquity-out.tar.gz api:~/uploading/opentree{#} && ssh -t api "mv ~/uploading/opentree{#} ~/staged/opentree{#}`
+#### nudge API server
+  1. `http://api.opentreeoflife.org/check_for_newly_deployed_tree` triggers a check of the local filesystem for the next version
