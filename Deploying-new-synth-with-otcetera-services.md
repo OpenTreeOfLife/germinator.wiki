@@ -11,6 +11,7 @@ The current steps for deploying a new tree are at https://github.com/OpenTreeOfL
 It seems nice for users to be able to see "current", "previous", and "next" versions of the tree.
 
 The schedule would be something like:
+
   1. frequently: build new candidate release. Visible to users as "next" tree with:
     1. rapidly changing "PATCH" version numbers,
     1. synth output tar ball only stored for current PATCH for a given MINOR version
