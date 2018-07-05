@@ -30,7 +30,7 @@ http://rs.gbif.org/datasets/backbone/backbone.zip
 ## Mentioned in the OTT 2.8 release notes
 
 * [http://purl.org/opentree/ott/ott2.8/ott2.8.tgz](http://purl.org/opentree/ott/ott2.8/ott2.8.tgz) (gzipped tar file, 119 Mbyte) 
-* [http://purl.org/opentree/ott/ott2.8/inputs/hibbett-20140313.tre](http://purl.oeg/opentree/ott/ott2.8/inputs/hibbett-20140313.tre)
+* [http://purl.org/opentree/ott/ott2.8/inputs/hibbett-20140313.tre](http://purl.org/opentree/ott/ott2.8/inputs/hibbett-20140313.tre)
 * [http://purl.org/opentree/ott/ott2.8/inputs/if-20140514.tgz](http://purl.org/opentree/ott/ott2.8/inputs/if-20140514.tgz)
 * [http://purl.org/opentree/ott/ott2.8/inputs/lamiales-20140118.tsv](http://purl.org/opentree/ott/ott2.8/inputs/lamiales-20140118.tsv)
 * [http://purl.org/opentree/ott/ott2.8/inputs/taxdump-20140611.tgz](http://purl.org/opentree/ott/ott2.8/inputs/taxdump-20140611.tgz)
