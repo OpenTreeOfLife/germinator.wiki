@@ -4,3 +4,6 @@ As of 2018 July 5:
 |-------|----------|---------|-------|
 | tree  | ot14     | AWS     | primary frontend |
 | api   | ot20     | AWS     | primary backend |
+| devtree  | ot16     | AWS     | code-testing frontend |
+| devapi   | ot28     | AWS     | code-testing backend |
+
