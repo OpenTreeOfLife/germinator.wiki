@@ -8,8 +8,6 @@ As of 2018 July 5, the machines we use (all with .opentreeoflife.org as the doma
 | devapi   | ot28     | AWS     | code-testing backend. Soon to be devmachine for Jim |
 | files | | MIT | serves some static artifacts |
 | otindex | ot31 | AWS | dev sandbox for otindex |
-| | ot32 | AWS | testing ubuntu machine **Soon to be shutdown** |
-| | ot36 | AWS | testing ubuntu machine **Soon to be shutdown** | 
 | | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
 | | ot38 | KU | dev machine for MTH |
 | | ot39 | KU | dev machine for BDR |
