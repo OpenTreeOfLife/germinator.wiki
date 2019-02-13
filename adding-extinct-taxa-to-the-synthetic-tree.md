@@ -26,7 +26,12 @@ This seems to add 300 leaves (see below).
   8. run propinquity, and don't forget to cross your fingers!
 
 ## issues
-Spot checks indicates that we'd had the following 300 tips:
+Spot checks indicates that we'd added the 300 tips shown below. Unfortunately, we end up with a weird result in _Homo sapiens_ as a species because (for reasons that are not clear to me) _H. sapiens sapiens_ is `hidden` (so the tree just ends up containing Denisovans and Neanderthals as subsp of Homo). https://tree.opentreeoflife.org/taxonomy/browse?id=770315
+I suspect that the reason behind hiding the subspecies is the fact that when extinct taxa were pruned humans would just be a monotypic taxon, so we should probably not show the subspecies name in that context.
+
+This issue can probably be dealt with simply by removing the `hidden` flag from _H. sapiens sapiens_ whenever we build with extinct taxa included. (or have a general mechanism for hiding the sole subspecies for a monotypic species).
+
+The new tips:
 
     6523, 20881, 45812, 45818, 81069, 84218, 102587, 106258, 124432, 196162, 200067,
     208456, 211375, 220186, 222067, 271376, 303038, 306515, 365642, 370488, 370492,
@@ -62,4 +67,3 @@ Spot checks indicates that we'd had the following 300 tips:
     6145840, 6145853, 6145860, 6145868, 6145876, 6145894, 6145898, 6145900, 6145904,
     6146017, 6146167, 6151092, 6157964, 6157997
 
-Unfortunately, we end up with a weird result in _Homo sapiens_ as a species because (for reasons that are not clear to me) _H. sapiens sapiens_ is `hidden` (so the tree just ends up containing Denisovans and Neanderthals as subsp of Homo). https://tree.opentreeoflife.org/taxonomy/browse?id=770315
