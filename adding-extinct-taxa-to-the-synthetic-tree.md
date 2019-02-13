@@ -27,7 +27,9 @@ To that end, I've tried to attack the problem by pre-processing the taxonomy.
     otc-taxonomy-parser ott3.0draft6 -E --write-taxonomy=ott3.0.6-extinct-mod 2>err-extinction-mod-3.0.6.txt
 
   in the parent of the OTT dir (here the parent of `ott3.0draft6`) to create the modified OTT taxonomy flags
+
   7. point `ott3.0.6-extinct-mod` using `ott = %(home)s/ott/ott3.0.6-extinct-mod` in `~/.opentree`
+
   8. run propinquity, and don't forget to cross your fingers!
 
 ## issues
