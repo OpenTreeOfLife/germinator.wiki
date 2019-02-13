@@ -12,11 +12,15 @@ MTH has in early Feb, 2019. Implemented an (still not deployed nor thoroughly te
 This seems to add some leaves (need to check how many are from changes to the input tree)
 
 Specifics:
-  1. propinquity branch
-  2. otcetera branch
-  3. peyotl branch
+  1. propinquity `fossil_taxa` branch on mtholder fork: https://github.com/mtholder/propinquity/tree/fossil_taxa
+  2. otcetera `extinct-to-incert-sed` branch on mtholder fork: https://github.com/mtholder/otcetera/tree/extinct-to-incert-sed
+  3. peyotl `python3` branch on mtholder fork: https://github.com/mtholder/peyotl/tree/python3
   4. build otcetera
-  5. run 
+  5. create virtualenv using python 3.6 (or greater probably works)
+  6. run:
 
     otc-taxonomy-parser ott3.0draft6 -E --write-taxonomy=ott3.0.6-extinct-mod 2>err-extinction-mod-3.0.6.txt
 
+  in the parent of the OTT dir (here the parent of `ott3.0draft6`) to create the modified OTT taxonomy flags
+  7. point `ott3.0.6-extinct-mod` using `ott = %(home)s/ott/ott3.0.6-extinct-mod` in `~/.opentree`
+  8. run propinquity, and don't forget to cross your fingers!
