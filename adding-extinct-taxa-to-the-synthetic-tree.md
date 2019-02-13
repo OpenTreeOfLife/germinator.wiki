@@ -9,12 +9,17 @@ MTH has in early Feb, 2019. Implemented an (still not deployed nor thoroughly te
 
   4. rebuilding the tree
 
-This seems to add 300 leaves (see below).
+This seems to add 300 leaves (see below) because we don't have many trees with fossil taxa.
+
+We could change the logic in propinquity/otcetera tools to treat extinct taxa as _incertae sedis_, but that feels like a bit of a hack because the concept of "extinct" is certainly distinct from "_incertae sedis_".
+Thus, I'd prefer for the treatment of fossil taxa as _incertae sedis_ to be "shallow" in the software architecture.
+Hopefully, we could make the taxonomy richer such that those fossil taxa which are _incertae sedis_ are labelled as such.
+To that end, I've tried to attack the problem by pre-processing the taxonomy.
 
 ## Specifics:
   1. propinquity `fossil_taxa` branch on mtholder fork: https://github.com/mtholder/propinquity/tree/fossil_taxa
   2. otcetera `extinct-to-incert-sed` branch on mtholder fork: https://github.com/mtholder/otcetera/tree/extinct-to-incert-sed
-  3. peyotl `python3` branch on mtholder fork: https://github.com/mtholder/peyotl/tree/python3
+  3. peyotl `python3` branch on mtholder fork: https://github.com/mtholder/peyotl/tree/python3 Hopefully all of the code involved would work on Python2.7 too, but I have not tested that.
   4. build otcetera
   5. create virtualenv using python 3.6 (or greater probably works)
   6. run:
