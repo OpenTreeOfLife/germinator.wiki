@@ -62,4 +62,4 @@ Spot checks indicates that we'd had the following 300 tips:
     6145840, 6145853, 6145860, 6145868, 6145876, 6145894, 6145898, 6145900, 6145904,
     6146017, 6146167, 6151092, 6157964, 6157997
 
-Unfortunately, we end up with a weird result in _Homo sapiens_ as a species because (for reasons that are not clear to me) _H. sapiens sapiens_ is `hidden` (so the tree just ends up containing Denisovans and Neanderthals as subsp of Homo).
+Unfortunately, we end up with a weird result in _Homo sapiens_ as a species because (for reasons that are not clear to me) _H. sapiens sapiens_ is `hidden` (so the tree just ends up containing Denisovans and Neanderthals as subsp of Homo). https://tree.opentreeoflife.org/taxonomy/browse?id=770315
