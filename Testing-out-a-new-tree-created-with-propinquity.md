@@ -1,12 +1,13 @@
 # Testing out a new tree created with propinquity
 
+These are hacking draft instructions by BDR outlining some of the steps for deploying a test version of the synthesis tree on ot39.  They are not really executable as is.  Possibly you could replace ot39 with ot38 and it would work, but I have not tried it.
 
 ```
 VERSION=10.5
 OPENTREE_LOCAL=$HOME/Devel/OpenTree
-PROPINQUITY_OUT_DIR=${OPENTREE_LOCAL}/synth-runs/10.5
+ARTIFACT_DIR=${OPENTREE_LOCAL}/synth-runs/10.5
 
-#1. Build a tree using propinquity/build_at_dir.sh <config> ${PROPINQUITY_OUT_DIR}
+#1. Build a tree using propinquity/build_at_dir.sh <config> ${ARTIFACT_DIR}
 The config file must specify a version that is newer than all other versions currently
 being served by ot39.  Alternatively, you could delete the artifacts from the other
 versions, but lets not do that.
@@ -15,7 +16,7 @@ versions, but lets not do that.
 HOST=ot39.opentreeoflife.org
 OPENTREE_REMOTE=Applications/OpenTree
 SYNTH_PAR_REMOTE=${OPENTREE_REMOTE}/synth-par
-cp -a ${PROPINQUITY_OUT_DIR} opentree${VERSION}
+cp -a ${ARTIFACT_DIR} opentree${VERSION}
 tar -zcf opentree${VERSION}_output.tgz opentree${VERSION}
 scp opentreeVERSION_output.tgz ${HOST}:${SYNTH_PAR_REMOTE}/
 ssh ${HOST} "cd ${SYNTH_PAR_REMOTE}; tar -zxf opentree10.5_output.tgz"
