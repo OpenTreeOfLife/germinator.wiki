@@ -28,4 +28,4 @@ ssh ${HOST}
 cd repo/opentree/webapp/static/statistics
 nano synthesis.json # change the version of the latest update to ${VERSION}
 # That is how the webapp decides which version to serve.
-``
+```
