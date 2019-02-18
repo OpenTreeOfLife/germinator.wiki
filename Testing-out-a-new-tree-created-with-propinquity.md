@@ -1,6 +1,4 @@
-# Testing out a new tree created with propinquity
-
-These are hacking draft instructions by BDR outlining some of the steps for deploying a test version of the synthesis tree on ot39.  They are not really executable as is.  Possibly you could replace ot39 with ot38 and it would work, but I have not tried it.
+These are hacky draft instructions by BDR outlining some of the steps for deploying a test version of the synthesis tree on ot39.  They are not really executable as is.  Possibly you could replace ot39 with ot38 and it would work, but I have not tried it.
 
 ```
 VERSION=10.5
