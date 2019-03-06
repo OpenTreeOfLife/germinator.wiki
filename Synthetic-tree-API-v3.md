@@ -311,7 +311,7 @@ If any of the node ids does not designate a node, or if any of the OTT ids does 
 **Output parameters**
 
 * `newick` : (string) The subtree in newick format
-* `supporting_studies` : (list of string) Study ids for studies that contribute trees that support nodes in the subtree
+* `supporting_studies` : (list of string) Study and tree ids for studies that contribute trees that support nodes in the subtree, in the format "studyid@treeid", e.g. "ot_1046@tree1"
 
 *Example command:*
 
