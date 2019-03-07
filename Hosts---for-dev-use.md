@@ -1,4 +1,4 @@
-As of 2018 July 5, the machines we use (all with .opentreeoflife.org as the domain)
+As of 2019 March 7, the machines we use (all with .opentreeoflife.org as the domain)
 
 | alias | hostname | hosting | notes |
 |------:|----------|---------|-------|
