@@ -106,8 +106,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-
 ```
 POST    /tree_of_life/node_info
 ```
-
-Returns summary information about a node in the graph. The node of interest may be specified using *either* a node id or an taxon id, **but not both**. If the specified node or OTT id is not in the graph, an error will be returned.
+Returns summary information about a node in the summary tree (if given `node_id` or `ott_id`), or multiple nodes in the summary tree (if given `node_ids`). **Exactly one** of `ott_id`, `node_id`, or `node_ids` may be supplied. If a specified node or OTT id is not in the summary tree, an error will be returned.
 
 **Input parameters**
 
