@@ -98,7 +98,6 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-
   "synth_id" : "opentree4.1"
 }
 
-* 4/12/2019: Added `node_ids` input parameter. Added field `query` in response objects.
 ```
 
 ### <a name="node_info"></a>node_info
@@ -174,6 +173,7 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/node_info -H "cont
   "node_id" : "ott81461"
 }
 ```
+* 4/12/2019: Added `node_ids` input parameter. Added field `query` in response objects.
 
 ### <a name="mrca"></a>mrca
 
