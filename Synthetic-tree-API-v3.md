@@ -97,6 +97,8 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/about -H "content-
   "filtered_flags" : [ "major_rank_conflict", "major_rank_conflict_inherited", "environmental", "unclassified_inherited", "unclassified", "viral", "barren", "not_otu", "incertae_sedis", "incertae_sedis_inherited", "extinct_inherited", "extinct", "hidden", "unplaced", "unplaced_inherited", "was_container", "inconsistent", "hybrid", "merged" ],
   "synth_id" : "opentree4.1"
 }
+
+* 4/12/2019: Added `node_ids` input parameter. Added field `query` in response objects.
 ```
 
 ### <a name="node_info"></a>node_info
