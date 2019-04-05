@@ -121,6 +121,7 @@ Returns summary information about a node in the summary tree (if given `node_id`
 **Output parameters**
 
 * `node_id`: (string) The canonical identifier of the node. This may be different than the input node_id.
+* `query`: (string) The node id that resolved to this node.  This can differ from the `node_id` field if the query id is not canonical.
 * `num_tips`: (integer) The number of descendent tips
 * `taxon` : (dict) Taxonomy fields (ott_id, name, rank : rank-string, unique_name, tax_sources), present if the node is a taxon. See [taxon-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#taxon-descriptor) for details.
 * All the other fields of a [node-descriptor](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-API-datatypes#node-descriptor) are output parameters, including support/conflict information and `source_id_map`
