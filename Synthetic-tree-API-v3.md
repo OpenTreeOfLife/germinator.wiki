@@ -115,7 +115,7 @@ Returns summary information about a node in the graph. The node of interest may 
 
 * `node_id` : (string) The node id of the node of interest. This argument may not be combined with `ott_id` or `node_ids`.
 * `ott_id` : (long int) The ott id of the node of interest. This argument may not be combined with `node_id` or `node_ids`.
-* `node_ids`: (list of string) List of node ids. This argument may not be combined with `node_id` or `ott_id`. (Backwards-compatible addition, adding on 4/12/2019).
+* `node_ids`: (list of string) List of node ids. This argument may not be combined with `node_id` or `ott_id`. (Backwards-compatible addition, added on 4/12/2019).
 * `include_lineage` : (boolean) Include the ancestral lineage of the node in the synthetic tree. If this argument is `true`, then a list of all the ancestors of this node in the synthetic tree, down to the root of the tree itself, will be included in the results. Higher list indices correspond to more inclusive (i.e. deeper) ancestors, with the immediate parent of the specified node occupying position 0 in the list.
 
 **Output parameters**
