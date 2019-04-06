@@ -13,4 +13,5 @@ As of 2019 March 7, the machines we use (all with .opentreeoflife.org as the dom
 | tree  | ot41     | AWS     | primary frontend |
 | api   | ot43     | AWS     | primary backend |
 |otindexdev|       | AWS     | otindex development|
+|       |ot44       | AWS     | otindex ubuntu development|
  
