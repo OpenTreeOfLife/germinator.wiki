@@ -3,7 +3,8 @@ As of 2019 March 7, the machines we use (all with .opentreeoflife.org as the dom
 | alias | hostname | hosting | notes |
 |------:|----------|---------|-------|
 | devtree  | ot16     | AWS     | code-testing frontend. Soon to be devmachine for Jim |
-| devapi   | ot28     | AWS     | code-testing backend. Soon to be devmachine for Jim |
+| devapi   | o44     | AWS     | code-testing backend. Ubuntu 18.04.2 LTS
+Soon to be devmachine for Jim |
 | files | | MIT | serves some static artifacts |
 | otindex | ot31 | AWS | dev sandbox for otindex |
 | | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
@@ -12,6 +13,5 @@ As of 2019 March 7, the machines we use (all with .opentreeoflife.org as the dom
 | | ot40 | KU | dev machine for EJM |
 | tree  | ot41     | AWS     | primary frontend |
 | api   | ot43     | AWS     | primary backend |
-|otindexdev|       | AWS     | otindex development|
-|       |ot44       | AWS     | otindex ubuntu development|
+|       |ot45       | AWS     | nextapi dev EJM Ubuntu 18.04.2 LTS |
  
