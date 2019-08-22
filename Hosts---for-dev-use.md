@@ -10,7 +10,7 @@ Soon to be devmachine for Jim |
 | | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
 | | ot38 | KU | dev machine for MTH |
 | | ot39 | KU | dev machine for BDR |
-| | ot40 | KU | dev machine for EJM |
+| | ot40 | KU | to become files soon |
 | tree  | ot41     | AWS     | primary frontend |
 | api   | ot43     | AWS     | primary backend |
 | otindex|ot45       | AWS     | nextapi dev EJM Ubuntu 18.04.2 LTS |
