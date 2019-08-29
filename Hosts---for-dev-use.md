@@ -8,9 +8,9 @@ Soon to be devmachine for Jim |
 | prevfiles | | MIT | serves some static artifacts |
 | otindexdev | ot31 | AWS | dev sandbox for otindex Ubuntu 18.04.2 LTS |
 | | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
-| | ot38 | KU | dev machine for MTH |
+| | ot38 | KU | dev machine for MTH  + KAC|
 | | ot39 | KU | dev machine for BDR |
-| files | ot40 | KU | to become files soon |
+| files | ot40 | KU | |
 | tree  | ot41     | AWS     | primary frontend |
 | api   | pt43     | AWS     | primary backend |
 | otindex|ot45       | AWS     | nextapi dev EJM Ubuntu 18.04.2 LTS |
