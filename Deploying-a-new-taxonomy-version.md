@@ -66,7 +66,7 @@ To allocate a range of ids: - AUTOMATION NEEDED
 1. relaunch the production phylesystem-api webapp using `push.sh -c ... phylesystem-api` (a new deployment is required in order to refresh the clones that drive the phylesystem-api).
 1. store the id range in file `new_taxa/range.json`.
 
-After smasher runs and the new ids get used, the id assignments will be stored in file new_taxa/addition-*-*.json.
+After smasher runs and the new ids get used, the id assignments will be stored in file `new_taxa/addition-*-*.json`.
 
 ## Generate taxonomy with final OTT ids
 
