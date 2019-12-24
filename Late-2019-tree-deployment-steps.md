@@ -1,13 +1,13 @@
 
 # Deploying a new tree
 
-We need to get the deployment of a new synth tree more streamlined using ansible, but the sake of making that easier, this page memorializes the process for building and deploying 12.3 in December, 2019.
+We need to get the deployment of a new synth tree more streamlined using ansible (see [this card](https://github.com/orgs/OpenTreeOfLife/projects/1#card-30933569)), but the sake of making that easier, this page memorializes the process for building and deploying 12.3 in December, 2019.
 
 
 These notes use a variable `tree_version` for the major.minor numbers for the tree to deploy. Note that 
 `tree_version=12.3`. You'll need to replace `${tree_version}` with the appropriate #.# form in each step (until we get this in a script)
 
-## build the tree, and serve it on `nexttree` for some period of time for review
+## Build the tree, and serve it on `nexttree` for some period of time for review
 
 
     cd $OPENTREE_ROOT/ot-ansible/
@@ -23,7 +23,7 @@ Hand edit `next_synth_version` in `group_vars/all.yml` and (if needed `propinqui
     ansible-playbook --limit=nexttree playbk-serve-next-tree.yml
 
 
-## copy it to `files`
+## Copy it to `files`
 
 The next bounce off your local machine is done because the different deployed machines (nexttree and files in this case) don't have keys to allow them each to log in to the `opentree` user on each other.
 
@@ -59,7 +59,7 @@ As `opentree@files.opentreeoflife.org`:
     tar xfvz "opentree${tree_version}_tree.tgz"
 
 
-## copy it to `opentreeoflifebackup`
+## Copy it to `opentreeoflifebackup`
 
 
 From an account on `files.opentreeoflife.org` that is in the `filesreader` group and has environment configured to push to the opentreeoflifebackup.org S3 backup:
