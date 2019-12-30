@@ -77,6 +77,8 @@ In order to the 'About' links for the synth tree and the taxonomy to work correc
 * `germinator/doc/ot-synthesis-v${SYNTH_VERSION}.md`
 * `reference-taxonomy/doc/ott${OTT_VERSION}.md`
 
+I think that the version number for the latest synth on the `about` page is determined by the last entry in `synthesis.json`.  Therefore, you might want to wait to redeploy the opentree application until after the webservices are running for the new synth tree.
+
 ## Deploy to production
 
 ### Put `tree` into maintenance mode
