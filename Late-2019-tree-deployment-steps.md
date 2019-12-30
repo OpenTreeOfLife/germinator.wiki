@@ -68,6 +68,14 @@ From an account on `files.opentreeoflife.org` that is in the `filesreader` group
     cd /var/www/html
     aws s3 sync --exact-timestamps "synthesis/${tree_version}" "s3://opentreeoflifebackup.org/synthesis/${tree_version}"
 
+## Update statistics and log files
+
+In order to the 'About' links for the synth tree and the taxonomy to work correctly, you must update various files.
+
+* `opentree/webapp/static/statistics/ott.json`
+* `opentree/webapp/static/statistics/synthesis.json`
+* `germinator/doc/ot-synthesis-v${SYNTH_VERSION}.md`
+* `reference-taxonomy/doc/ott${OTT_VERSION}.md`
 
 ## Deploy to production
 
