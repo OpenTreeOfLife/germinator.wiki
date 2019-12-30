@@ -1,6 +1,6 @@
-The current steps for deploying a new tree are at https://github.com/OpenTreeOfLife/germinator/blob/master/new_synthetic_tree.md
-
 See [Late-2019-tree-deployment-steps](Late-2019-tree-deployment-steps)
+
+Steps for deploying a new tree from 2017 are at https://github.com/OpenTreeOfLife/germinator/blob/master/new_synthetic_tree.md
 
 @bredelings and @mtholder are working on reimplementation of tm-lite and conflict services focused on:
   1. low RAM requirements,
