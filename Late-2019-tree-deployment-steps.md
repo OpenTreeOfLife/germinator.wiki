@@ -70,7 +70,7 @@ From an account on `files.opentreeoflife.org` that is in the `filesreader` group
 
 ## Update statistics and log files
 
-In order to the 'About' links for the synth tree and the taxonomy to work correctly, you must update various files.
+In order for the 'About' links for the synth tree and the taxonomy to work correctly, you must update various files.
 
 * `opentree/webapp/static/statistics/ott.json`
 * `opentree/webapp/static/statistics/synthesis.json`
