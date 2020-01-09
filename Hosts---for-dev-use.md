@@ -15,4 +15,4 @@ Soon to be devmachine for Jim |
 | api   | pt43     | AWS     | primary backend |
 | otindex|ot45       | AWS     | nextapi dev EJM Ubuntu 18.04.2 LTS |
 | | ot46       | KU     | MTH dev machine (opentree user not installed) |
- 
+| backup | - | AWS | S3-backed static site https://opentreeoflifebackup.org/
