@@ -7,7 +7,7 @@ As of 2019 March 7, the machines we use (all with .opentreeoflife.org as the dom
 Soon to be devmachine for Jim |
 | prevfiles | | MIT | serves some static artifacts |
 | otindexdev | ot31 | AWS | dev sandbox for otindex Ubuntu 18.04.2 LTS |
-| | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
+| nexttree | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
 | | ot38 | KU | dev machine for MTH |
 | | ot39 | KU | dev machine for BDR  + KAC|
 | files | ot40 | KU | |
