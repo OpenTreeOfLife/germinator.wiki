@@ -10,6 +10,7 @@ As of 2020 May 7, the machines we use (all with .opentreeoflife.org as the domai
 | devapi   | o50     | AWS     | code-testing backend. Otcetera deploye, fwds to devotindex and dev phylesystemapi. Debian |
 | devotindex | ot55 | AWS | dev sandbox for otindex. Debian |
 | devphylesystemapi | ot56 | AWS | PhylesystemAPI, caching. Debian |
+| ot58 | ot58 | AWS | Ansible Deploy Dev (KAC) Debian |
 | prevfiles | | MIT | serves some static artifacts |
 | Down? | | |
 | nexttree | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
