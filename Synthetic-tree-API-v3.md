@@ -262,28 +262,28 @@ $ curl -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -d '{"node_id
 Example output:
 
 ```json
-    {
-     "node_ids": [
-      "mrcaott102ott8118",
-      "mrcaott102ott283439",
-      "ott816256",
-      "mrcaott102ott739",
-      "mrcaott42ott102",
-      "mrcaott42ott55942",
-      "mrcaott42ott45197",
-      "ott839752",
-      "ott7067181",
-      "mrcaott42ott254702",
-      "mrcaott42ott48903",
-      "mrcaott42ott38834",
-      "mrcaott42ott10477",
-      "ott864593",
-      "mrcaott42ott29157",
-      "ott392220",
-      "mrcaott42ott30082"
-     ],
-     "synth_id": "opentree12.3"
-    }
+{
+  "node_ids": [
+    "mrcaott102ott8118",
+    "mrcaott102ott283439",
+    "ott816256",
+    "mrcaott102ott739",
+    "mrcaott42ott102",
+    "mrcaott42ott55942",
+    "mrcaott42ott45197",
+    "ott839752",
+    "ott7067181",
+    "mrcaott42ott254702",
+    "mrcaott42ott48903",
+    "mrcaott42ott38834",
+    "mrcaott42ott10477",
+    "ott864593",
+    "mrcaott42ott29157",
+    "ott392220",
+    "mrcaott42ott30082"
+  ],
+  "synth_id": "opentree12.3"
+}
 ```
 
 The response `node_ids` will be a list starting with the MRCA of the `node_ids` argument passed to the call, then it's parent, then it's grandparent, _etc_ such that the last node listed in the `node_ids` list will be the deepest node that is **not** the ancestor of any OTT listed in the `excluded_node_ids`
@@ -300,13 +300,11 @@ HTTP/1.1 404 Not Found
 [clipped curl output]
 ```
 ```json
-    {
-        "message": "[/v3/tree_of_life/mrca] Error: Excluded taxa were nested within the include group!",
-        "reversals": [
-            "ott1068778"
-        ],
-        "synth_id": "opentree12.3"
-    }
+{
+  "message": "[/v3/tree_of_life/mrca] Error: Excluded taxa were nested within the include group!",
+  "reversals": ["ott1068778"],
+  "synth_id": "opentree12.3"
+}
 ```
 
 ### <a name="subtree_tree"></a>subtree (tree of life)
