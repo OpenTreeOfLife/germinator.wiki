@@ -286,12 +286,12 @@ Example output:
     }
 ```
 
-The response `node_ids` will be a list starting with the MRCA of the `node_ids` argument passed to the call, then it's parent, then it's grandparent, _etc_ such that the last node listed in the `node_ids` list will be the deepest node that is not the ancestor of any OTT listed in the `excluded_node_ids`
+The response `node_ids` will be a list starting with the MRCA of the `node_ids` argument passed to the call, then it's parent, then it's grandparent, _etc_ such that the last node listed in the `node_ids` list will be the deepest node that is **not** the ancestor of any OTT listed in the `excluded_node_ids`
 
 If one of the `excluded_node_ids` is a descendant of the MRCA of the input `node_ids`, then a 404 will be returned and the JSON body of the response will contain a `reversals` field that is a list of OTT identifiers that are descendants of this MRCA:
 
 ```bash
-$ curl -i -X POST https://devapi.opentreeoflife.org/v3/tree_of_life/mrca -d '{"node_ids": ["ott271578","ott1068778"], "excluded_node_ids": ["ott1068778", "ott913935"]}'
+$ curl -i -X POST https://api.opentreeoflife.org/v3/tree_of_life/mrca -d '{"node_ids": ["ott271578","ott1068778"], "excluded_node_ids": ["ott1068778", "ott913935"]}'
 ```
 
 outputs:
