@@ -215,7 +215,8 @@ Taxonomic contexts are available to limit the scope of TNRS searches. These cont
 *None*
 
 **Output parameters**
-Returns a dictionary where each key is a context and each value is a list of higher taxa that are members of that context.
+Returns a dictionary of concepts keyed by a few higher-level categories. Each value in the dictionary is a list of valid
+taxonomic contexts.
 
 *Example command:*
 
