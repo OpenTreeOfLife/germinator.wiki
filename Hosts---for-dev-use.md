@@ -10,8 +10,8 @@ As of 2020 May 7, the machines we use (all with .opentreeoflife.org as the domai
 | devapi   | o50     | AWS     | code-testing backend. Otcetera deploye, fwds to devotindex and dev phylesystemapi. Debian |
 | devotindex | ot55 | AWS | dev sandbox for otindex. Debian |
 | devphylesystemapi | ot62 | AWS | PhylesystemAPI, caching. Debian |
-| ot58 | ot58 | AWS | Ansible Deploy Dev (KAC) Debian |
-| prevfiles | | MIT | serves some static artifacts |
+| ot58 | ot58 | AWS | Ansible Deploy Dev (KAC) Debian **No longer needed?**|
+| prevfiles | | MIT | serves some static artifacts **No longer used** |
 | Down? | | |
 | nexttree | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
 | | ot38 | KU | dev machine for MTH |
@@ -19,3 +19,9 @@ As of 2020 May 7, the machines we use (all with .opentreeoflife.org as the domai
 | files | ot40 | KU | |
 | | ot46       | KU     | MTH dev machine (opentree user not installed) |
 | backup | - | AWS | S3-backed static site https://opentreeoflifebackup.org/
+
+Some old machines that are still online
+| alias | hostname | hosting | notes |
+|------:|----------|---------|-------|
+| ot58 | ot58 | AWS | Ansible Deploy Dev (KAC) Debian **No longer needed?**|
+| prevfiles | | MIT | serves some static artifacts **No longer used** |
