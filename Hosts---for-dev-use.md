@@ -6,7 +6,7 @@ As of 2020 May 7, the machines we use (all with .opentreeoflife.org as the domai
 | api   | ot54     | AWS     | primary backend. Otcetera deployed, fwds to otindex and phylesystemapi. Debian |
 | otindex | ot45 | AWS | Otindex, Ubuntu |
 | phylesystemapi | ot67 | AWS | PhylesystemAPI, caching |
-| devtree  | ot57     | AWS     | code-testing frontend. Debian |
+| devtree  | ot65     | AWS     | code-testing frontend. Debian |
 | devapi   | o50     | AWS     | code-testing backend. Otcetera deploye, fwds to devotindex and dev phylesystemapi. Debian |
 | devotindex | ot55 | AWS | dev sandbox for otindex. Debian |
 | devphylesystemapi | ot56 | AWS | PhylesystemAPI, caching. Debian |
