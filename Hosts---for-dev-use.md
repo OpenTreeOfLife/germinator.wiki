@@ -12,9 +12,8 @@ As of 2020 May 7, the machines we use (all with .opentreeoflife.org as the domai
 | devphylesystemapi | ot62 | AWS | PhylesystemAPI, caching. Debian |
 | ot58 | ot58 | AWS | Ansible Deploy Dev (KAC) Debian **No longer needed?**|
 | prevfiles | | MIT | serves some static artifacts **No longer used** |
-| Down? | | |
 | nexttree | ot37 | KU | soon to be _nexttree_ front+back end showing next candidate release of the tree| 
-| | ot38 | KU | dev machine for MTH |
+| aves | ot38 | KU | dev machine for MTH |
 | | ot39 | KU | dev machine for BDR  + KAC|
 | files | ot40 | KU | |
 | | ot46       | KU     | MTH dev machine (opentree user not installed) |
