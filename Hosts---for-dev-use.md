@@ -16,7 +16,7 @@ As of 2020 May 7, the machines we use (all with .opentreeoflife.org as the domai
 | aves | ot38 | KU | dev machine for MTH |
 | | ot39 | KU | dev machine for BDR  + KAC|
 | files | ot40 | KU | |
-| | ot46       | KU     | MTH dev machine (opentree user not installed) |
+| legumes | ot46 , ot68       | KU     | MTH dev machine (opentree user not installed) |
 | backup | - | AWS | S3-backed static site https://opentreeoflifebackup.org/
 
 Some old machines that are still online
