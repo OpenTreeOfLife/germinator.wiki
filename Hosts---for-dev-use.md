@@ -2,8 +2,8 @@ As of 2020 May 7, the machines we use (all with .opentreeoflife.org as the domai
 
 | alias | hostname | hosting | notes |
 |------:|----------|---------|-------|
-| | ot71 | AWS | ubuntu 24.04 will be tree once it is working | 
-| tree  | ot52     | AWS     | primary frontend |
+| tree | ot71 | AWS | primary frontend | 
+|   | ot52     | AWS     | former frontend |
 | api   | ot54     | AWS     | primary backend. Otcetera deployed, fwds to otindex and phylesystemapi. Debian |
 | otindex | ot45 | AWS | Otindex, Ubuntu |
 | phylesystemapi | ot67 | AWS | PhylesystemAPI, caching |
