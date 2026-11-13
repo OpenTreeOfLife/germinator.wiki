@@ -1,3 +1,4 @@
+**This process is no longer used.** The page is retained because it documents links in old archives
 Note
 
 * Do not create a PURL related to the open tree project without updating this file
