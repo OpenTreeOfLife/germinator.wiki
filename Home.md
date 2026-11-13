@@ -41,7 +41,6 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
 
 ## System internals
 
-* [Repository list](http://opentreeoflife.github.io/) - a more complete list of the repositories with a brief description of each
 * Phylesystem management
     * [Bioinformatics publication on  phylesystem](http://dx.doi.org/10.1093/bioinformatics/btv276)
     * [peyotl](../../peyotl) - library for phylesystem access and update
@@ -52,18 +51,11 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
     * [NeXML](http://nexml.org/) - XML document format on which Nexson is based.
     * [Document store requirements gathering](https://github.com/OpenTreeOfLife/opentree/wiki/Document-store-requirements-gathering) prepared in advance of implementing the phylesystem
 * [opentree](../../opentree) - web application for tree curation and supertree browsing
-    * [Phylografter (tree curation) user interviews](https://github.com/OpenTreeOfLife/opentree/wiki/Phylografter-user-interviews)
 * Supertree construction methods
     * [propinquity](https://github.com/mtholder/propinquity) - tool for making supertrees
-    * [Propinquity documentation: inputs, outputs, how to run](https://github.com/OpenTreeOfLife/propinquity
-/blob/master/README.md)
     * [Propinquity synthetic tree annotations and conflict relations](https://github.com/OpenTreeOfLife/opentree/wiki/Conflict-and-synthesis-file-formats)
     * [Phylogenetic graph for finding a supertree based on ranks](https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs)
-    * [treemachine](../../treemachine) - used to create the synthetic trees up to draftversion4
-* Reference taxonomy
-    * [reference-taxonomy](../../reference-taxonomy) - taxonomy construction ("smasher")
     * [reference-taxonomy wiki](../../reference-taxonomy/wiki) - taxonomy documentation
-    * [taxomachine](../../taxomachine) - taxonomic name resolver (TNRS)
     * [Taxonomy downloads](http://files.opentreeoflife.org/ott/)
 * [ArguSON](%22Arguson%22-format)
 * System integration
@@ -73,12 +65,3 @@ We have web applications for browsing the synthetic tree, browsing the Open Tree
     * [Caching results from common API calls](https://github.com/OpenTreeOfLife/opentree/wiki/Caching-results-from-common-API-calls)
 * [Building and deploying a new synthetic tree](https://github.com/OpenTreeOfLife/germinator/blob/master/new_synthetic_tree.md)
 * [[Deploying a new taxonomy version]]
-
-## Supertree method
-
- * [Summarizing a taxonomy and multiple estimates of phylogenetic trees](http://phylo.bio.ku.edu/ot/summarizing-taxonomy-plus-trees.pdf)
- * [Pipeline diagram](https://github.com/mtholder/propinquity#sketch)
-
-
-## Old/deprecated resources
-* [Trello board for software development](https://trello.com/board/software/4fb665cce706648863c3cc90) - probably quite rusty
