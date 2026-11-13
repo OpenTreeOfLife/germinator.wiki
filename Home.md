@@ -1,4 +1,5 @@
 # Open Tree of Life: Start here
+See https://opentreeoflife.github.io/ for the project's main documentation site. This wiki covers topics topics in more depth for developers involved in the project.
 
 The goal of the Open Tree of Life project is to summarize and synthesize what is known about the phylogenetic relationships of life on Earth. The input data for the project centers around a corpus of phylogenetic trees, called the 'phylesystem'.  All trees are aligned to a common reference taxonomy (called `OTT` for the Open Tree Taxonomy).  The comprehensive 'synthetic tree' covering all life is created by merging OTT and a well-curated subset of the trees in phylesystem.
 
